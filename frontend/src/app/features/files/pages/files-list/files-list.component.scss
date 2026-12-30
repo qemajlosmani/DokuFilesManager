@@ -1,0 +1,38 @@
+.files-action-btn--starred {
+  color: #f5a623;
+
+  &:hover {
+    background: #fff8ec;
+    border-color: #fde8b4;
+    color: #c77d00;
+  }
+}
+
+.sidebar-ctx-menu {
+  position: fixed;
+  z-index: 1060;
+  background: var(--bs-white);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+  min-width: 180px;
+  padding: 0.25rem 0;
+}
+
+.sidebar-ctx-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8125rem;
+  background: none;
+  border: none;
+  color: var(--bs-body-color);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary);
+  }
+}

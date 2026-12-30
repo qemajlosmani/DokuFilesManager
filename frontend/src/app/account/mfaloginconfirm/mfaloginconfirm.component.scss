@@ -1,0 +1,64 @@
+// ── Shield icon badge ─────────────────────────────────────────────────────────
+.mfa-modal-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #eef2ff;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ── Large centred code input ──────────────────────────────────────────────────
+.mfa-code-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.mfa-code-input {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.5rem;
+  text-align: center;
+  width: 100%;
+  max-width: 280px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &::placeholder {
+    color: #d1d5db;
+    letter-spacing: 0.4rem;
+    font-weight: 400;
+    font-size: 1.5rem;
+  }
+
+  &:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    outline: none;
+  }
+}
+
+// ── Progress dots ─────────────────────────────────────────────────────────────
+.mfa-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  transition: background 0.15s ease, transform 0.15s ease;
+
+  &--filled {
+    background: #4f46e5;
+    transform: scale(1.15);
+  }
+}
+
+// ── Modal shape ───────────────────────────────────────────────────────────────
+:host ::ng-deep .modal-content {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}

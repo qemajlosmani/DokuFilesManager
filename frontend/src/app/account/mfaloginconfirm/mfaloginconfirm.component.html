@@ -1,0 +1,74 @@
+<!-- ── Header ──────────────────────────────────────────────────────────────── -->
+<div class="modal-header border-0 pb-2">
+  <div class="d-flex align-items-center gap-3">
+    <div class="mfa-modal-icon">
+      <lucide-icon name="shield-check" size="20" strokeWidth="1.75"></lucide-icon>
+    </div>
+    <div>
+      <h6 class="modal-title mb-0">Two-Factor Authentication</h6>
+      <small class="text-muted">{{ maskedEmail }}</small>
+    </div>
+  </div>
+  <button type="button" class="btn-close" (click)="cancel()" aria-label="Close"></button>
+</div>
+
+<!-- ── Body ───────────────────────────────────────────────────────────────── -->
+<div class="modal-body py-3">
+
+  <!-- Pre-filled error from a previous failed attempt -->
+  <div *ngIf="!error && prefillError"
+       class="alert alert-warning d-flex align-items-center gap-2 py-2 mb-3"
+       style="font-size: 0.8rem;">
+    <lucide-icon name="triangle-alert" size="13" strokeWidth="2" class="flex-shrink-0"></lucide-icon>
+    {{ prefillError }} — please try the next code.
+  </div>
+
+  <p class="text-muted mb-4" style="font-size: 0.875rem;">
+    Open your authenticator app and enter the 6-digit code shown for this account.
+  </p>
+
+  <!-- Code input -->
+  <div class="mfa-code-wrapper mb-2">
+    <input #codeInput
+           type="text"
+           class="form-control auth-form-control mfa-code-input"
+           [value]="mfaCode"
+           (input)="onCodeInput($event)"
+           (keydown.enter)="submit()"
+           maxlength="6"
+           inputmode="numeric"
+           autocomplete="one-time-code"
+           placeholder="000 000"
+           spellcheck="false">
+  </div>
+
+  <!-- Inline error -->
+  <div *ngIf="error" class="text-danger small mt-1">
+    <lucide-icon name="circle-alert" size="13" strokeWidth="2" class="me-1"></lucide-icon>
+    {{ error }}
+  </div>
+
+  <!-- Progress dots -->
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <span *ngFor="let i of [0,1,2,3,4,5]"
+          class="mfa-dot"
+          [class.mfa-dot--filled]="mfaCode.length > i">
+    </span>
+  </div>
+
+</div>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<div class="modal-footer border-0 pt-0 gap-2">
+  <button type="button" class="btn btn-light border flex-fill"
+          (click)="cancel()">
+    Cancel
+  </button>
+  <button type="button"
+          class="btn auth-btn-primary flex-fill d-flex align-items-center justify-content-center gap-2"
+          (click)="submit()"
+          [disabled]="mfaCode.length < 6">
+    <lucide-icon name="shield-check" size="14" strokeWidth="2"></lucide-icon>
+    Verify
+  </button>
+</div>

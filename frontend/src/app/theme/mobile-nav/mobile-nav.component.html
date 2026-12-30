@@ -1,0 +1,60 @@
+<nav class="mobile-nav" aria-label="Main menu">
+  <a class="mobile-nav-item" routerLink="/" [class.active]="path === '/'">
+    <lucide-icon name="house" size="22" strokeWidth="2"></lucide-icon>
+    <span>Home</span>
+  </a>
+
+  <a class="mobile-nav-item" routerLink="/files" [class.active]="path.startsWith('/files')">
+    <lucide-icon name="folder" size="22" strokeWidth="2"></lucide-icon>
+    <span>Files</span>
+  </a>
+
+  <button type="button" class="mobile-nav-item mobile-nav-scan" *ngIf="can('files.Create')" (click)="scan()">
+    <span class="mobile-nav-scan-icon">
+      <lucide-icon name="scan-line" size="26" strokeWidth="2"></lucide-icon>
+    </span>
+    <span>Scan</span>
+  </button>
+
+  <button type="button" class="mobile-nav-item" *ngIf="can('files.Create')" (click)="upload()">
+    <lucide-icon name="upload" size="22" strokeWidth="2"></lucide-icon>
+    <span>Upload</span>
+  </button>
+
+  <button type="button" class="mobile-nav-item" [class.active]="menuOpen" (click)="menuOpen = true"
+    aria-haspopup="dialog" [attr.aria-expanded]="menuOpen">
+    <lucide-icon name="menu" size="22" strokeWidth="2"></lucide-icon>
+    <span>More</span>
+  </button>
+</nav>
+
+<app-bottom-sheet *ngIf="menuOpen" title="Menu" (closed)="menuOpen = false">
+  <button type="button" class="sheet-account" (click)="run(actions.openProfile.bind(actions))">
+    <lucide-icon name="circle-user" size="32" strokeWidth="1.5"></lucide-icon>
+    <span class="min-w-0">
+      <span class="d-block fw-semibold text-truncate">{{ userName }}</span>
+      <span class="d-block small text-muted text-truncate">{{ userEmail || 'Profile, password and security' }}</span>
+    </span>
+    <lucide-icon name="chevron-right" size="18" class="ms-auto text-muted"></lucide-icon>
+  </button>
+
+  <div class="sheet-grid">
+    <ng-container *ngFor="let item of shortcuts">
+      <button type="button" class="sheet-tile" *ngIf="can(item.policy)" (click)="open(item)">
+        <lucide-icon [name]="item.icon!" size="22" strokeWidth="2"></lucide-icon>
+        <span>{{ item.label }}</span>
+      </button>
+    </ng-container>
+    <button type="button" class="sheet-tile" *ngIf="can('settings.Read')"
+      (click)="run(actions.openSettings.bind(actions))">
+      <lucide-icon name="settings" size="22" strokeWidth="2"></lucide-icon>
+      <span>Settings</span>
+    </button>
+  </div>
+
+  <button type="button" class="btn btn-light w-100 text-danger d-flex align-items-center justify-content-center gap-2"
+    (click)="run(actions.logout.bind(actions))">
+    <lucide-icon name="log-out" size="18" strokeWidth="2"></lucide-icon>
+    Logout
+  </button>
+</app-bottom-sheet>

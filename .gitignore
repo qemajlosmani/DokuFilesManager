@@ -1,0 +1,43 @@
+# Secrets
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pubxml
+*.pubxml.user
+secrets.json
+
+# Data
+*.db
+*.db-shm
+*.db-wal
+/backend/DokuFilesManager.API/data/
+/backend/DokuFilesManager.API/storage/
+/storage/
+
+# OCR language files (large, see README)
+*.traineddata
+
+# .NET
+bin/
+obj/
+TestResults/
+.vs/
+*.user
+*.suo
+logs/
+backend/DokuFilesManager.Scanner/output/
+
+# Web app
+node_modules/
+dist/
+.angular/
+coverage/
+
+# System
+.idea/
+.DS_Store
+Thumbs.db
+
+# Private compose file for the own NAS
+docker-compose.nas.yml

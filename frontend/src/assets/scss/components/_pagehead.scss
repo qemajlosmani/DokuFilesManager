@@ -1,0 +1,141 @@
+// ─── Title row of a page ─────────────────────────────────────────────────────
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0.855rem 0;
+  padding: 14px 18px;
+  background: #fff;
+  border-radius: 12px;
+
+  h4 {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+.page-head-icon {
+  flex-shrink: 0;
+  color: $main-nav-item-color;
+}
+
+.page-head-text {
+  flex: 1;
+  min-width: 0;
+
+  small {
+    display: block;
+  }
+}
+
+.page-head-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dash-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dash-search {
+  max-width: 480px;
+}
+
+.dash-upload {
+  display: flex;
+}
+
+.dash-file-name {
+  max-width: 280px;
+}
+
+// ─── Icon button with a finger-sized target ──────────────────────────────────
+
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #536b9f;
+
+  &:active {
+    background: #eaf1ff;
+  }
+
+  &--plain {
+    border-color: transparent;
+    background: transparent;
+  }
+}
+
+.icon-btn-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: $primary;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  color: #667799;
+  text-align: center;
+
+  lucide-icon {
+    opacity: 0.75;
+  }
+
+  > lucide-icon {
+    margin-bottom: 8px;
+  }
+
+  h4,
+  p {
+    margin: 0;
+  }
+
+  .btn {
+    margin-top: 8px;
+  }
+}
+
+.is-starred,
+.is-starred svg {
+  color: #f5a623;
+  fill: #f5a623;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+// Things that only make sense with a mouse, such as a drop zone
+@media (hover: none) {
+  .touch-hide {
+    display: none !important;
+  }
+}

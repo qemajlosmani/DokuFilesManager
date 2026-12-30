@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <COMReference Include="WIA">
+      <WrapperTool>tlbimp</WrapperTool>
+      <VersionMinor>0</VersionMinor>
+      <VersionMajor>1</VersionMajor>
+      <Guid>94a0e92d-43c0-494e-ac29-fd45948a5221</Guid>
+      <Lcid>0</Lcid>
+      <Isolated>false</Isolated>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.8" />
+    <PackageReference Include="NAPS2.Images.Gdi" Version="1.6.1" />
+    <PackageReference Include="NAPS2.Sdk" Version="1.6.1" />
+    <PackageReference Include="NAPS2.Sdk.Worker.Win32" Version="1.6.1" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
+    <!-- Serilog asks for 11.0.0, which has a known security problem -->
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DokuFilesManager.Contracts\DokuFilesManager.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

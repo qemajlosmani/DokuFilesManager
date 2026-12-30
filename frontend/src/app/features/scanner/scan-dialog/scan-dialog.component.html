@@ -1,0 +1,391 @@
+<div class="modal-header border-bottom py-3 px-4">
+  <div class="d-flex align-items-center gap-2">
+    <div class="files-filter-header-icon">
+      <lucide-icon name="scan-line" size="16" strokeWidth="2"></lucide-icon>
+    </div>
+    <div>
+      <h6 class="modal-title mb-0 fw-semibold" style="color: #263b70; font-size: 13px;">
+        Document Scanner
+      </h6>
+      <span class="files-filter-header-subtitle">
+        <span *ngIf="step === 'setup'">Configure &amp; scan</span>
+        <span *ngIf="step === 'scanning'">Scanning in progress…</span>
+        <span *ngIf="step === 'preview'">Review your scan</span>
+        <span *ngIf="step === 'saving'">Saving document…</span>
+        <span *ngIf="step === 'done'">Saved successfully</span>
+        <span *ngIf="step === 'error'">Something went wrong</span>
+      </span>
+    </div>
+  </div>
+  <button type="button" class="btn-close" (click)="close()" aria-label="Close"></button>
+</div>
+
+
+<div class="scan-steps" *ngIf="agentRunning">
+  <div class="scan-step p-2" [class.scan-step--active]="step === 'setup'"
+    [class.scan-step--done]="['scanning','preview','saving','done'].includes(step)">
+    <div class="scan-step__dot">
+      <lucide-icon *ngIf="['scanning','preview','saving','done'].includes(step)" name="check" size="10" strokeWidth="3"></lucide-icon>
+      <span *ngIf="step === 'setup'">1</span>
+    </div>
+    <span class="scan-step__label">Setup</span>
+  </div>
+  <div class="scan-step__line"
+    [class.scan-step__line--done]="['scanning','preview','saving','done'].includes(step)">
+  </div>
+  <div class="scan-step"
+    [class.scan-step--active]="step === 'scanning'"
+    [class.scan-step--done]="['preview','saving','done'].includes(step)">
+    <div class="scan-step__dot">
+      <lucide-icon *ngIf="['preview','saving','done'].includes(step)"
+        name="check" size="10" strokeWidth="3"></lucide-icon>
+      <span *ngIf="!['preview','saving','done'].includes(step)">2</span>
+    </div>
+    <span class="scan-step__label">Scan</span>
+  </div>
+  <div class="scan-step__line"
+    [class.scan-step__line--done]="['preview','saving','done'].includes(step)">
+  </div>
+  <div class="scan-step"
+    [class.scan-step--active]="step === 'preview' || step === 'saving'"
+    [class.scan-step--done]="step === 'done'">
+    <div class="scan-step__dot">
+      <lucide-icon *ngIf="step === 'done'"
+        name="check" size="10" strokeWidth="3"></lucide-icon>
+      <span *ngIf="step !== 'done'">3</span>
+    </div>
+    <span class="scan-step__label">Save</span>
+  </div>
+</div>
+
+<div class="modal-body px-4 py-3">
+  <div class="scan-checking" *ngIf="!agentCheckDone && step === 'setup'">
+    <div class="spinner-border spinner-border-sm text-primary" role="status">
+      <span class="visually-hidden">Checking…</span>
+    </div>
+    <span class="text-muted small">Checking for scanner agent…</span>
+  </div>
+
+
+  <div *ngIf="agentCheckDone && !agentRunning && step === 'setup'"
+       class="text-center py-3">
+    <div class="scan-state-icon scan-state-icon--warning mx-auto mb-3">
+      <lucide-icon name="circle-alert" size="28" strokeWidth="1.5"></lucide-icon>
+    </div>
+    <h6 class="fw-semibold mb-1" style="color: #263b70; font-size: 13px;">
+      Scanner Agent Not Detected
+    </h6>
+    <p class="text-muted small mb-3">
+      The local scanner agent must be running on this machine.<br>
+      Download and install it, then click <strong>Retry</strong>.
+    </p>
+    <div class="d-flex gap-2 justify-content-center flex-wrap">
+      <a href="https://github.com/qemajlosmani/dokufiles-scanner-releases/releases/latest/download/DokuScannerSetup.exe"
+        target="_blank" rel="noopener" class="btn btn-primary d-flex align-items-center gap-1 px-3">
+        <lucide-icon name="download" size="13" strokeWidth="2"></lucide-icon>
+        Download Agent
+      </a>
+      <button type="button" class="btn btn-light border d-flex align-items-center gap-1 px-3"
+        (click)="checkAgent()">
+        <lucide-icon name="refresh-cw" size="13" strokeWidth="2"></lucide-icon>
+        Retry
+      </button>
+    </div>
+  </div>
+
+
+  <form [formGroup]="form" *ngIf="agentCheckDone && agentRunning && step === 'setup'" class="d-flex flex-column gap-3">
+    <div>
+      <label class="d-block mb-1">
+        Save to Category <span class="text-danger">*</span>
+      </label>
+      <ng-select
+        formControlName="categoryId"
+        [items]="categories"
+        bindValue="categoryId"
+        bindLabel="fullLabel"
+        placeholder="— Select category —"
+        [clearable]="false"
+        [searchable]="true"
+        [class.is-invalid]="isFieldInvalid('categoryId')">
+      </ng-select>
+      <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('categoryId')">
+        Please select a category.
+      </div>
+    </div>
+
+    <!-- Scanner device -->
+    <div>
+      <label class="d-block mb-1">
+        Scanner Device <span class="text-danger">*</span>
+      </label>
+
+      <div *ngIf="devicesLoading"
+           class="d-flex align-items-center gap-2 text-muted small py-2">
+        <span class="spinner-border spinner-border-sm" role="status"></span>
+        Detecting scanners…
+      </div>
+
+      <div class="scan-device-list" *ngIf="!devicesLoading && devices.length > 0">
+        <div class="scan-device-card"
+          *ngFor="let device of devices"
+          [class.scan-device-card--selected]="form.value.deviceId === device.deviceId"
+          (click)="form.patchValue({ deviceId: device.deviceId })">
+          <div class="scan-device-card__radio">
+            <span class="radio-dot" *ngIf="form.value.deviceId === device.deviceId"></span>
+          </div>
+          <div class="scan-device-card__info">
+            <p class="scan-device-card__name">{{ device.name }}</p>
+            <p class="scan-device-card__desc" *ngIf="device.description">{{ device.description }}</p>
+          </div>
+          <lucide-icon name="printer" size="16" strokeWidth="1.5"
+            class="scan-device-card__icon"></lucide-icon>
+        </div>
+      </div>
+
+      <div *ngIf="!devicesLoading && devices.length === 0"
+           class="alert alert-warning py-2 px-3 small mb-0 rounded-3 d-flex align-items-center gap-2">
+        <lucide-icon name="triangle-alert" size="14" strokeWidth="2"></lucide-icon>
+        No scanners detected. Make sure your scanner is connected and powered on.
+        <button type="button" class="btn btn-link btn-sm p-0 ms-auto text-warning fw-semibold"
+                (click)="loadDevices()">Refresh</button>
+      </div>
+
+      <div class="text-danger small mt-1" *ngIf="isFieldInvalid('deviceId')">
+        Please select a scanner.
+      </div>
+    </div>
+
+    <!-- Scan Source -->
+<div class="flex-fill">
+  <label class="form-label small text-muted mb-1">Scan Source</label>
+  <ng-select
+    formControlName="scanSource"
+    [items]="scanSourceOptions"
+    bindLabel="label"
+    bindValue="value"
+    [clearable]="false"
+    [searchable]="false"
+    placeholder="Select source">
+  </ng-select>
+</div>
+
+
+    <!-- Scan settings -->
+    <div>
+      <label class="d-block mb-1">Scan Settings</label>
+      <div class="scan-settings-row">
+        <div class="flex-fill">
+          <label class="form-label small text-muted mb-1">Resolution</label>
+<ng-select
+  formControlName="dpi"
+  [items]="dpiOptions"
+  bindLabel="label"
+  bindValue="value"
+  [clearable]="false"
+  [searchable]="false"
+  placeholder="Select DPI">
+</ng-select>
+        </div>
+        <div class="flex-fill">
+          <label class="form-label small text-muted mb-1">Color Mode</label>
+<ng-select
+  formControlName="colorMode"
+  [items]="colorModeOptions"
+  bindLabel="label"
+  bindValue="value"
+  [clearable]="false"
+  [searchable]="false"
+  placeholder="Select mode">
+</ng-select>
+        </div>
+        <div class="flex-fill">
+          <label class="form-label small text-muted mb-1">Format</label>
+<ng-select
+  formControlName="outputFormat"
+  [items]="outputFormatOptions"
+  bindLabel="label"
+  bindValue="value"
+  [clearable]="false"
+  [searchable]="false"
+  placeholder="Select format">
+</ng-select>
+        </div>
+      </div>
+    </div>
+
+    <!-- File name -->
+    <div>
+      <label class="d-block mb-1">
+        File Name
+        <span class="text-muted ms-1 fw-normal text-lowercase"
+              style="letter-spacing: 0;">(optional)</span>
+      </label>
+      <input class="form-control form-control-sm" type="text"
+        formControlName="fileName" placeholder="e.g. invoice_march_2025" />
+    </div>
+
+  </form>
+
+  <!-- ─── SCANNING ANIMATION ─── -->
+  <div class="scan-scanning" *ngIf="step === 'scanning'">
+    <div class="scan-scanning__page">
+      <div class="scan-scanning__lines">
+        <div class="scan-scanning__line"
+          *ngFor="let i of [1,2,3,4,5,6,7,8,9,10,11,12]"
+          [style.opacity]="0.08 + (i * 0.04)">
+        </div>
+      </div>
+      <div class="scan-scanning__beam" [style.top.%]="scanLinePosition"></div>
+      <div class="scan-scanning__glare"></div>
+    </div>
+    <div class="text-center">
+      <p class="mb-1 fw-semibold small" style="color: #263b70;">
+        Scanning with {{ selectedDevice?.name ?? 'scanner' }}…
+      </p>
+      <p class="text-muted mb-0" style="font-size: 11px;">
+        Please do not move the document
+      </p>
+    </div>
+  </div>
+
+  <!-- ─── PREVIEW ─── -->
+  <div class="d-flex flex-column align-items-center gap-3"
+       *ngIf="step === 'preview' || step === 'saving'">
+
+    <div class="scan-preview-card w-100">
+      <img *ngIf="previewBase64"
+           [src]="'data:image/png;base64,' + previewBase64"
+           class="scan-preview__thumb"
+           alt="Scanned document preview" />
+
+      <div *ngIf="!previewBase64"
+           class="files-filter-header-icon flex-shrink-0"
+           style="width: 44px; height: 44px; border-radius: 10px;
+                  background: rgba(34,197,94,0.12); color: #22c55e;">
+        <lucide-icon name="file-text" size="22" strokeWidth="1.5"></lucide-icon>
+      </div>
+
+      <div class="flex-fill" style="min-width: 0;">
+        <p class="fw-semibold mb-1 text-truncate"
+           style="font-size: 13px; color: #263b70; font-family: monospace;">
+          {{ scannedFileName }}
+        </p>
+        <p class="d-flex align-items-center gap-1 mb-2"
+           style="font-size: 11px; color: #9aa8c7;"
+           *ngIf="selectedCategory">
+          <lucide-icon name="folder" size="11" strokeWidth="2"></lucide-icon>
+          {{ selectedCategory?.parentName ? selectedCategory!.parentName + ' / ' : '' }}{{ selectedCategory?.name }}
+        </p>
+        <div class="d-flex gap-1 flex-wrap">
+          <span class="badge bg-light text-muted border fw-normal"
+                style="font-size: 10px;">{{ form.value.dpi }} DPI</span>
+          <span class="badge bg-light text-muted border fw-normal"
+                style="font-size: 10px;">{{ form.value.colorMode }}</span>
+          <span class="badge bg-primary-subtle text-primary fw-normal"
+                style="font-size: 10px;">{{ form.value.outputFormat }}</span>
+<span
+  *ngIf="pageCount && pageCount > 1"
+  class="badge bg-secondary-subtle text-secondary fw-normal"
+  style="font-size: 10px;">
+  {{ pageCount }} pages
+</span>
+
+        </div>
+      </div>
+
+      <div class="scan-preview__success-icon flex-shrink-0">
+        <lucide-icon name="check" size="13" strokeWidth="3"></lucide-icon>
+      </div>
+    </div>
+
+    <p class="text-muted text-center mb-0 small">
+      Scan complete. Choose a format to save it to your file library.
+    </p>
+
+    <div class="d-flex gap-2 w-100">
+      <button class="btn btn-primary d-flex align-items-center justify-content-center gap-2 flex-fill" (click)="saveAs('PDF')" [disabled]="step === 'saving'">
+        <lucide-icon name="file-text" size="16" strokeWidth="2"></lucide-icon>
+        Save as PDF
+      </button>
+      <button class="btn btn-light border d-flex align-items-center justify-content-center gap-2 flex-fill"
+              (click)="saveAs('PNG')" [disabled]="step === 'saving'">
+        <lucide-icon name="image" size="16" strokeWidth="2"></lucide-icon>
+        Save as Image
+      </button>
+    </div>
+
+    <button type="button"
+            class="btn btn-link btn-sm text-muted p-0 d-flex align-items-center gap-1"
+            (click)="retry()">
+      <lucide-icon name="refresh-cw" size="12" strokeWidth="2"></lucide-icon>
+      Rescan document
+    </button>
+  </div>
+
+  <!-- ─── SAVING ─── -->
+  <div class="d-flex flex-column align-items-center justify-content-center gap-3 py-4"
+       *ngIf="step === 'saving'">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Saving…</span>
+    </div>
+    <p class="text-muted small mb-0">Saving your document…</p>
+  </div>
+
+  <!-- ─── DONE ─── -->
+  <div class="d-flex flex-column align-items-center gap-3 py-2 text-center"
+       *ngIf="step === 'done'">
+    <div class="scan-state-icon scan-state-icon--success">
+      <lucide-icon name="check" size="26" strokeWidth="2"></lucide-icon>
+    </div>
+    <div>
+      <h6 class="fw-semibold mb-1" style="color: #263b70;">Document Saved</h6>
+      <p class="text-muted small mb-0">
+        <strong>{{ scannedFileName }}</strong> has been saved to
+        <strong>{{ selectedCategory?.name ?? 'your files' }}</strong>.
+      </p>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary btn-sm px-3" (click)="retry()">Scan Another</button>
+      <button class="btn btn-light border btn-sm px-3" (click)="close()">Close</button>
+    </div>
+  </div>
+
+  <!-- ─── ERROR ─── -->
+  <div class="d-flex flex-column align-items-center gap-3 py-2 text-center"
+       *ngIf="step === 'error'">
+    <div class="scan-state-icon scan-state-icon--danger">
+      <lucide-icon name="circle-alert" size="26" strokeWidth="1.5"></lucide-icon>
+    </div>
+    <div>
+      <h6 class="fw-semibold mb-1" style="color: #263b70;">Scan Failed</h6>
+      <p class="text-muted small mb-0 bg-light border rounded-3 px-3 py-2"
+         style="max-width: 340px; word-break: break-word; text-align: left;
+                font-family: monospace; font-size: 11px;">
+        {{ errorMessage }}
+      </p>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary btn-sm px-3" (click)="retry()">Try Again</button>
+      <button class="btn btn-light border btn-sm px-3" (click)="close()">Cancel</button>
+    </div>
+  </div>
+
+</div><!-- /modal-body -->
+
+<!-- ═══ FOOTER — setup step only ═══ -->
+<div class="modal-footer border-top py-3 px-4"
+     *ngIf="step === 'setup' && agentCheckDone && agentRunning">
+  <button type="button" class="btn btn-light border" (click)="close()">
+    Cancel
+  </button>
+  <button type="button"
+          class="btn btn-primary d-flex align-items-center gap-2"
+          (click)="startScan()"
+          [disabled]="form.invalid || devicesLoading">
+    <span *ngIf="devicesLoading"
+          class="spinner-border spinner-border-sm" role="status"></span>
+    <lucide-icon *ngIf="!devicesLoading" name="scan-line" size="14" strokeWidth="2"></lucide-icon>
+    Start Scan
+  </button>
+</div>

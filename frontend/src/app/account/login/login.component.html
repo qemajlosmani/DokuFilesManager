@@ -1,0 +1,60 @@
+<div class="container-fluid auth-page d-flex flex-wrap">
+  <div class="col-12 col-md-4 left-panel">
+    <div class="text-center">
+      <img src="assets/images/doku_logo.svg" alt="Doku" class="auth-logo">
+    </div>
+
+    <div class="auth-panel-body mx-auto">
+      <h2>Login</h2>
+      <p>Please enter your email and password.</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="submitLogin()" novalidate>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input id="email" type="email" class="form-control auth-form-control" formControlName="email"
+            autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you@example.com"
+            [class.is-invalid]="loginForm.controls['email'].touched && loginForm.controls['email'].invalid" />
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <div class="auth-password">
+            <input id="password" [type]="showPassword ? 'text' : 'password'" class="form-control auth-form-control"
+              formControlName="password" autocomplete="current-password"
+              [class.is-invalid]="loginForm.controls['password'].touched && loginForm.controls['password'].invalid" />
+            <button type="button" class="auth-password-toggle" (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+              <lucide-icon [name]="showPassword ? 'eye-off' : 'eye'" size="18"></lucide-icon>
+            </button>
+          </div>
+          <div *ngIf="loginForm.controls['password'].touched && loginForm.controls['password'].invalid"
+            class="invalid-feedback d-block">Please enter your password.</div>
+        </div>
+
+        <div class="mb-3">
+          <a routerLink="/account/forgot-password" class="text-primary d-inline-block py-1">Forgot password?</a>
+        </div>
+
+        <div *ngIf="error" class="alert alert-danger d-flex align-items-center gap-2 py-2" role="alert">
+          <lucide-icon name="circle-alert" size="16" class="flex-shrink-0"></lucide-icon>
+          <span>{{ error }}</span>
+        </div>
+
+        <button type="submit" class="btn auth-btn-primary w-100" [disabled]="loading">
+          <span *ngIf="!loading">Login</span>
+          <ng-container *ngIf="loading">
+            <span class="spinner-border spinner-border-sm me-2"></span>Logging in...
+          </ng-container>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-8 d-none d-md-flex right-panel">
+    <app-auth-right-panel></app-auth-right-panel>
+    <div class="right-panel-footer">
+      Made with ❤️ from Qemajl Osmani
+    </div>
+  </div>
+</div>

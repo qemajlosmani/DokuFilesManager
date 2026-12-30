@@ -1,0 +1,76 @@
+// ─── Menu at the bottom on phones and tablets ────────────────────────────────
+
+.mobile-nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1020;
+  display: flex;
+  justify-content: space-around;
+  height: calc(#{$mobile-nav} + #{$safe-bottom});
+  padding: 0 4px $safe-bottom;
+  border-top: 1px solid #e2e8f0;
+  background: $main-nav-bg;
+  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.05);
+}
+
+.mobile-nav-item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 120px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $main-nav-item-color;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &.active {
+    color: $primary;
+  }
+
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+// The main action stands out above the bar
+.mobile-nav-scan {
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  color: $primary;
+}
+
+.mobile-nav-scan-icon {
+  position: absolute;
+  top: -18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 4px solid $body-bg;
+  border-radius: 50%;
+  background: $primary;
+  color: #fff;
+}
+
+.select-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1021; // replaces the bottom menu while files are being selected
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(#{$mobile-nav} + #{$safe-bottom});
+  padding: 0 12px $safe-bottom;
+  border-top: 1px solid #e2e8f0;
+  background: #fff;
+}

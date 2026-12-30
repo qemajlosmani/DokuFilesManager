@@ -1,0 +1,36 @@
+# Doku Files Manager: web app + API. Settings and secrets come from .env (see .env.example).
+name: doku
+
+services:
+
+  # The only container that is reachable from outside. It serves the web app and
+  # passes /api on to the API.
+  web:
+    build: ./frontend
+    image: doku-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8084}:80"
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: DokuFilesManager.API/Dockerfile
+    image: doku-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Paths inside the container. They win over the same names in .env.
+      ConnectionStrings__DefaultConnection: "Data Source=/app/data/dokufilesmanager.db"
+      Storage__BasePath: /app/storage
+      Storage__TessDataPath: /app/tessdata
+    volumes:
+      - database:/app/data
+      - "${STORAGE_PATH:-files}:/app/storage"
+
+volumes:
+  database:
+  files:

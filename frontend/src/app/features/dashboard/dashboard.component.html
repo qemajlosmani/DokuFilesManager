@@ -1,0 +1,322 @@
+<!-- ══════════════════════════════════════════════════════════════════════════
+     SEARCH + UPLOAD
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="page-title-box dash-head">
+  <form class="search-box-auto dash-search" role="search" (ngSubmit)="navigateToSearch()">
+    <input type="search" name="search" class="form-control" enterkeyhint="search"
+      placeholder="Search files, folders, OCR text..." aria-label="Search files" [(ngModel)]="searchQuery">
+    <lucide-icon name="search" size="18" strokeWidth="2"></lucide-icon>
+  </form>
+
+  <button *ngIf="can('files.Create')" type="button" class="btn btn-primary align-items-center gap-2 px-3 dash-upload"
+    (click)="openUploadModal()">
+    <lucide-icon name="upload" size="15" strokeWidth="2"></lucide-icon>
+    <span class="fw-medium">Upload</span>
+  </button>
+</div>
+
+<div *ngIf="isLoading" class="d-flex justify-content-center align-items-center py-5">
+  <div class="spinner-border text-primary me-2" role="status"></div>
+  <span class="text-muted">Loading dashboard...</span>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger m-3 d-flex align-items-center gap-2" role="alert">
+  <span class="flex-grow-1">{{ errorMessage }}</span>
+  <button type="button" class="btn btn-sm btn-light border" (click)="loadDashboard()">Retry</button>
+</div>
+
+<div *ngIf="noAccess" class="empty-state">
+  <lucide-icon name="files" size="72" strokeWidth="1.25"></lucide-icon>
+  <h4>Welcome</h4>
+  <p>Search above or open your files.</p>
+  <a routerLink="/files" class="btn btn-primary">My Files</a>
+</div>
+
+<ng-container *ngIf="data">
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     STAT CARDS
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="row g-3 px-2 pt-3 dash-stats">
+
+  <div class="col-6 col-xl-3">
+    <div class="card bg-primary border-0 shadow-sm">
+      <div class="card-body d-flex align-items-center gap-3 p-3">
+        <div class="rounded-3 p-2 bg-white bg-opacity-25 text-white flex-shrink-0">
+          <lucide-icon name="file" size="24" strokeWidth="2"></lucide-icon>
+        </div>
+        <div>
+          <h5 class="text-white mb-1">Total Files</h5>
+          <h3 class="mb-0 text-white fw-bold">{{ data.stats.totalFiles | number }}</h3>
+          <small class="text-white-50">+{{ data.stats.filesThisMonth }} this month</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="card bg-success border-0 shadow-sm">
+      <div class="card-body d-flex align-items-center gap-3 p-3">
+        <div class="rounded-3 p-2 bg-white bg-opacity-25 text-white flex-shrink-0">
+          <lucide-icon name="folder" size="24" strokeWidth="2"></lucide-icon>
+        </div>
+        <div>
+          <h5 class="text-white mb-1">Categories</h5>
+          <h3 class="mb-0 text-white fw-bold">{{ data.stats.totalCategories | number }}</h3>
+          <small class="text-white-50">to organize your files</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="card bg-warning border-0 shadow-sm">
+      <div class="card-body d-flex align-items-center gap-3 p-3">
+        <div class="rounded-3 p-2 bg-white bg-opacity-25 text-white flex-shrink-0">
+          <lucide-icon name="scan-text" size="24" strokeWidth="2"></lucide-icon>
+        </div>
+        <div>
+          <h5 class="text-white mb-1">OCR Indexed</h5>
+          <h3 class="mb-0 text-white fw-bold">{{ data.stats.ocrIndexedFiles | number }}</h3>
+          <small class="text-white-50">{{ getOcrPercentage() }}% searchable</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-xl-3">
+    <div class="card bg-info border-0 shadow-sm">
+      <div class="card-body d-flex align-items-center gap-3 p-3">
+        <div class="rounded-3 p-2 bg-white bg-opacity-25 text-white flex-shrink-0">
+          <lucide-icon name="hard-drive" size="24" strokeWidth="2"></lucide-icon>
+        </div>
+        <div>
+          <h5 class="text-white mb-1">Total File Size</h5>
+          <h3 class="mb-0 text-white fw-bold">{{ formatBytes(data.stats.totalFileSizeBytes) }}</h3>
+          <small class="text-white-50">in {{ data.stats.totalFiles | number }} files</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     RECENT FILES  +  FILE HEALTH
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="row g-3 px-2 pt-1">
+
+  <!-- Recent Files -->
+  <div class="col-xl-7">
+    <div class="card card-height-100 border-0">
+      <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
+        <div>
+          <h5 class="mb-0">Recent Files</h5>
+          <small class="text-muted">Latest uploaded files</small>
+        </div>
+        <a routerLink="/files" class="btn btn-sm btn-primary shadow-none">View All</a>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-custom table-stack align-middle mb-0">
+            <thead class="text-muted bg-light-subtle">
+              <tr>
+                <th>Filename</th>
+                <th class="d-none d-md-table-cell">Filetype</th>
+                <th class="d-none d-md-table-cell">Size</th>
+                <th>Modified</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let file of data.recentFiles">
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="rounded-3 bg-{{ getFileColorClass(file.extension) }} bg-opacity-10
+                                text-{{ getFileColorClass(file.extension) }} p-2">
+                      <lucide-icon [name]="getFileIcon(file.extension)" size="18" strokeWidth="2"></lucide-icon>
+                    </div>
+                    <div>
+                      <h6 class="mb-0 text-truncate dash-file-name" [title]="file.originalFileName">{{ file.originalFileName }}</h6>
+                      <small class="text-muted">{{ file.categoryName ?? 'Uncategorized' }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="d-none d-md-table-cell">
+                  <span class="badge bg-{{ getFileColorClass(file.extension) }}-subtle
+                               text-{{ getFileColorClass(file.extension) }}">
+                    {{ file.extension.replace('.','').toUpperCase() }}
+                  </span>
+                </td>
+                <td class="d-none d-md-table-cell">{{ formatBytes(file.fileSizeBytes) }}</td>
+                <td class="text-nowrap">{{ getRelativeTime(file.uploadedAt) }}</td>
+                <td class="text-end">
+                  <button type="button" class="btn btn-sm btn-light" (click)="downloadFile(file)" [attr.aria-label]="'Download ' + file.originalFileName">
+                    <lucide-icon name="download" size="15" strokeWidth="2"></lucide-icon>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p *ngIf="!data.recentFiles.length" class="text-muted text-center py-4 mb-0">No files yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- File Health -->
+  <div class="col-xl-5">
+    <div class="card card-height-100 border-0">
+      <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
+        <div>
+          <h5 class="mb-0">File Health</h5>
+          <small class="text-muted">Items that may need attention</small>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 bg-danger bg-opacity-10 text-danger p-2">
+              <lucide-icon name="copy" size="20" strokeWidth="2"></lucide-icon>
+            </div>
+            <div>
+              <h6 class="mb-0">Duplicate Files</h6>
+              <small class="text-muted">Potential duplicates found</small>
+            </div>
+          </div>
+          <div class="text-end">
+            <h6 class="mb-0">{{ data.fileHealth.duplicateCount }}</h6>
+            <small class="text-muted">{{ formatBytes(data.fileHealth.duplicateSizeBytes) }}</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 bg-info bg-opacity-10 text-info p-2">
+              <lucide-icon name="scan-search" size="20" strokeWidth="2"></lucide-icon>
+            </div>
+            <div>
+              <h6 class="mb-0">OCR Pending</h6>
+              <small class="text-muted">Queued for extraction</small>
+            </div>
+          </div>
+          <div class="text-end">
+            <h6 class="mb-0">{{ data.fileHealth.pendingOcrCount }}</h6>
+            <small class="text-muted">Pending</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 bg-danger bg-opacity-10 text-danger p-2">
+              <lucide-icon name="scan-search" size="20" strokeWidth="2"></lucide-icon>
+            </div>
+            <div>
+              <h6 class="mb-0">OCR Failed</h6>
+              <small class="text-muted">Could not extract text</small>
+            </div>
+          </div>
+          <div class="text-end">
+            <h6 class="mb-0">{{ data.fileHealth.failedOcrCount }}</h6>
+            <small class="text-muted">Failed</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     LOWER SECTION — Top Categories | Recent Activity | Quick Upload
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="row g-3 px-2 pt-1 pb-3">
+
+  <!-- Top Categories -->
+  <div class="col-xl-7">
+    <div class="card card-height-100 border-0">
+      <div class="card-header bg-white border-bottom py-3">
+        <h5 class="mb-0">Top Categories</h5>
+        <small class="text-muted">Most used file categories</small>
+      </div>
+      <div class="card-body">
+        <p *ngIf="!data.topCategories.length" class="text-muted mb-0">No categories yet.</p>
+        <div class="mb-3" *ngFor="let cat of data.topCategories; let i = index">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">{{ cat.name }}</span>
+            <span class="fw-semibold">{{ cat.fileCount | number }} files</span>
+          </div>
+          <div class="progress" style="height: 8px;">
+            <div
+              class="progress-bar bg-{{ getCategoryBarColor(i) }}"
+              [style.width.%]="cat.percentage">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Upload -->
+  <div class="col-xl-5" *ngIf="can('files.Create')">
+    <div class="card card-height-100 border-0">
+      <div class="card-header bg-white border-bottom py-3">
+        <h5 class="mb-0">Quick Upload</h5>
+        <small class="text-muted">Upload and organize files faster</small>
+      </div>
+      <div class="card-body d-flex flex-column justify-content-center">
+
+        <div class="border border-2 border-dashed rounded-4 text-center p-4 mb-3 touch-hide"
+          [class.border-primary]="isDragging" (dragover)="onDragOver($event)" (dragleave)="isDragging = false" (drop)="onDrop($event)">
+          <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-inline-flex p-3 mb-3">
+            <lucide-icon name="cloud-upload" size="32" strokeWidth="2"></lucide-icon>
+          </div>
+          <h6 class="mb-1">Drop files here</h6>
+          <p class="text-muted small mb-3">PDF, Word, Excel, CSV, images and text files</p>
+          <button class="btn btn-primary rounded-pill px-4" (click)="openUploadModal()">
+            Choose File
+          </button>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6" *ngIf="can('categories.Create')">
+            <button
+              class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2"
+              (click)="openNewCategoryModal()">
+              <lucide-icon name="folder-plus" size="16" strokeWidth="2"></lucide-icon>
+              Category
+            </button>
+          </div>
+          <div class="col-6">
+            <button
+              class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2"
+              (click)="goToScan()">
+              <lucide-icon name="scan-line" size="16" strokeWidth="2"></lucide-icon>
+              Scan document
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+</ng-container>
+
+<!-- Upload modal -->
+<app-upload-file-modal
+  *ngIf="showUploadModal"
+  [categories]="categories"
+  [initialFiles]="droppedFiles"
+  (close)="closeUploadModal()"
+  (uploaded)="onFileUploaded()">
+</app-upload-file-modal>

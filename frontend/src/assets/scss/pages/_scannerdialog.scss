@@ -1,0 +1,310 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// _scannerdialog.scss
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── Step indicator ────────────────────────────────────────────────────────────
+
+.scan-steps {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px 8px;
+  border-bottom: 1px solid #eef1f6;
+  flex-shrink: 0;
+  gap: 0;
+}
+
+.scan-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+
+  &__dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #f0f3f9;
+    color: #9aa8c7;
+    font-size: 10px;
+    font-weight: $font-weight-semibold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+
+  &__label {
+    font-size: 9px;
+    font-weight: $font-weight-medium;
+    color: #9aa8c7;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+
+  &--active {
+    .scan-step__dot {
+      background: $color-primary-blue;
+      color: $color-white;
+      box-shadow: 0 0 0 3px #f0f5ff;
+    }
+    .scan-step__label { color: $color-primary-blue; }
+  }
+
+  &--done {
+    .scan-step__dot {
+      background: $color-success-green;
+      color: $color-white;
+    }
+    .scan-step__label { color: $color-success-green; }
+  }
+
+  &__line {
+    flex: 1;
+    height: 2px;
+    background: #eef1f6;
+    margin: 0 6px;
+    margin-bottom: 12px;
+    transition: background 0.3s;
+    &--done { background: $color-success-green; }
+  }
+}
+
+// ── Device cards ──────────────────────────────────────────────────────────────
+
+.scan-device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scan-device-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid #eef1f6;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #ffffff;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+
+  &:hover {
+    border-color: #c2d4f8;
+    background: #f9fbff;
+    box-shadow: 0 2px 8px rgba($color-primary-blue, 0.06);
+  }
+
+  &--selected {
+    border-color: $color-primary-blue;
+    background: #f5f8ff;
+    box-shadow: 0 0 0 3px rgba($color-primary-blue, 0.1);
+  }
+
+  &__radio {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #d8dfe7;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.15s;
+
+    .scan-device-card--selected & { border-color: $color-primary-blue; }
+  }
+
+  .radio-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $color-primary-blue;
+    animation: sdPopIn 0.15s ease;
+  }
+
+  &__info { flex: 1; min-width: 0; }
+
+  &__name {
+    font-size: 13px;
+    font-weight: $font-weight-semibold;
+    color: #263b70;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__desc {
+    font-size: 11px;
+    color: #9aa8c7;
+    margin: 1px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__icon {
+    color: #9aa8c7;
+    flex-shrink: 0;
+    .scan-device-card--selected & { color: $color-primary-blue; }
+  }
+}
+
+// ── Settings row ──────────────────────────────────────────────────────────────
+
+.scan-settings-row {
+  display: flex;
+  gap: 10px;
+  @media (max-width: 480px) { flex-direction: column; }
+}
+
+// ── Scanning animation ────────────────────────────────────────────────────────
+
+.scan-scanning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 12px;
+  gap: 16px;
+
+  &__page {
+    position: relative;
+    width: 160px;
+    height: 210px;
+    background: #f8f9fb;
+    border: 1px solid #eef1f6;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  }
+
+  &__lines {
+    position: absolute;
+    inset: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  &__line {
+    height: 6px;
+    background: #d8dfe7;
+    border-radius: 3px;
+    &:last-child   { width: 60%; }
+    &:nth-child(7) { width: 45%; }
+    &:nth-child(4) { width: 80%; }
+  }
+
+  &__beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba($color-info-cyan, 0.3) 15%,
+      rgba($color-info-cyan, 1.0) 50%,
+      rgba($color-info-cyan, 0.3) 85%,
+      transparent 100%
+    );
+    box-shadow: 0 0 10px 3px rgba($color-info-cyan, 0.3);
+    pointer-events: none;
+  }
+
+  &__glare {
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.2) 50%,
+      transparent 60%
+    );
+    animation: sdGlare 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes sdGlare {
+  0%   { left: -40%; }
+  50%  { left: 120%; }
+  100% { left: 120%; }
+}
+
+// ── Preview ───────────────────────────────────────────────────────────────────
+
+.scan-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: $color-success-green-100;
+  border: 1.5px solid rgba($color-success-green, 0.25);
+  border-radius: 10px;
+}
+
+.scan-preview__thumb {
+  width: 64px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #eef1f6;
+  box-shadow: $box-shadow-sm;
+  flex-shrink: 0;
+}
+
+.scan-preview__success-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: $color-success-green;
+  color: $color-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: sdPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+// ── State icons (done / error / warning) ─────────────────────────────────────
+
+.scan-state-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sdPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &--success {
+    background: $color-success-green-100;
+    border: 1.5px solid rgba($color-success-green, 0.25);
+    color: $color-success-green;
+  }
+
+  &--danger {
+    background: $color-alert-red-100;
+    border: 1.5px solid rgba($color-alert-red, 0.25);
+    color: $color-alert-red;
+  }
+
+  &--warning {
+    background: $color-warn-orange-100;
+    border: 1.5px solid rgba($color-warn-orange, 0.25);
+    color: $color-warn-orange;
+  }
+}
+
+// ── Keyframes ─────────────────────────────────────────────────────────────────
+
+@keyframes sdPopIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}

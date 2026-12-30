@@ -1,0 +1,48 @@
+.upload-dropzone {
+  border: 2px dashed var(--bs-border-color);
+  border-radius: 0.5rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &:hover,
+  &--active {
+    border-color: var(--bs-primary);
+    background-color: var(--bs-primary-bg-subtle);
+  }
+
+  &--selected {
+    border-color: var(--bs-success);
+    background-color: var(--bs-success-bg-subtle);
+  }
+}
+
+.upload-dropzone * {
+  pointer-events: none;
+}
+.file-entry {
+  background-color: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
+
+  &--done {
+    border-color: var(--bs-success-border-subtle);
+    background-color: var(--bs-success-bg-subtle);
+  }
+
+  &--error {
+    border-color: var(--bs-danger-border-subtle);
+    background-color: var(--bs-danger-bg-subtle);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,497 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Group icon badge (table)
+// Follows the same icon-badge pattern used in _myfiles.scss
+// (.files-filter-header-icon, .files-detail-header-icon)
+// ─────────────────────────────────────────────────────────────────────────────
+
+.groups-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba($primary, 0.08);  // matches files-filter-header-icon #f0f5ff pattern
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Permissions modal (pm-)
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── Header ────────────────────────────────────────────────────────────────────
+
+.pm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid $color-gray-lighter;
+}
+
+.pm-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pm-header-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba($primary, 0.08);  // same as .groups-icon / files-filter-header-icon
+  color: $primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pm-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pm-header-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: $color-gray-nearblack;   // was #111827
+  line-height: 1.2;
+}
+
+.pm-header-group {
+  font-size: 0.8rem;
+  color: $color-gray;             // was #9ca3af
+  line-height: 1.2;
+}
+
+
+// ── Segment switcher ──────────────────────────────────────────────────────────
+
+.pm-switcher-bar {
+  padding: 14px 24px;
+  border-bottom: 1px solid $color-gray-lighter;
+}
+
+.pm-switcher {
+  display: inline-flex;
+  background: $color-gray-lightest;  // was #f3f4f6
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.pm-switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: $color-gray-dark;          // was #6b7280
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+
+  &:hover:not(.pm-switcher-btn--active) {
+    color: $color-gray-darkest;     // was #374151
+    background: rgba($color-white, 0.5);
+  }
+
+  &--active {
+    background: $color-white;
+    color: $color-gray-nearblack;   // was #111827
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba($color-black, 0.1), 0 0 0 1px rgba($color-black, 0.04);
+  }
+}
+
+.pm-switcher-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: $primary;            // was hardcoded indigo #6366f1
+  color: $color-white;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+// ── Body ──────────────────────────────────────────────────────────────────────
+
+.pm-body {
+  overflow-y: auto;
+  max-height: 56vh;
+  min-height: 260px;
+}
+
+
+// ── Shared placeholder (loading / empty) ──────────────────────────────────────
+
+.pm-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 24px;
+  color: $color-gray-dark;         // was #6b7280
+  font-size: 0.875rem;
+
+  &--empty {
+    flex-direction: column;
+    gap: 12px;
+    color: $color-gray;            // was #9ca3af
+
+    lucide-icon { opacity: 0.4; }
+  }
+}
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Task Permissions view
+// ─────────────────────────────────────────────────────────────────────────────
+
+.pm-task-view {
+  display: flex;
+  flex-direction: column;
+}
+
+// CRUD key legend
+.pm-crud-key {
+  display: flex;
+  gap: 18px;
+  padding: 9px 24px;
+  border-bottom: 1px solid $color-gray-lightest;
+  background: $color-gray-lightest; // was #fafafa
+}
+
+.pm-crud-key-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: $color-gray;              // was #9ca3af
+
+  b {
+    font-weight: 700;
+    color: $color-gray-darkest;    // was #4b5563
+  }
+}
+
+// Section (one per category)
+.pm-section {
+  border-bottom: 1px solid $color-gray-lightest;  // was #f3f4f6
+
+  &:last-child { border-bottom: none; }
+}
+
+.pm-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: $color-gray-lightest; // was #f9fafb
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s ease;
+
+  &:hover { background: $color-gray-lighter; }  // was #f3f4f6
+}
+
+.pm-section-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pm-section-chevron {
+  color: $color-gray;              // was #9ca3af
+  flex-shrink: 0;
+  transition: color 0.12s ease;
+}
+
+.pm-section-name {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-gray-darkest;      // was #374151
+}
+
+.pm-section-tally {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: $primary;                 // was hardcoded indigo #6366f1
+  background: rgba($primary, 0.08); // was hardcoded #eef2ff
+  border-radius: 20px;
+  padding: 2px 8px;
+}
+
+.pm-section-grant-lbl {
+  font-size: 0.78rem;
+  color: $color-gray-dark;         // was #6b7280
+  cursor: pointer;
+}
+
+.pm-section-body {
+  background: $color-white;
+}
+
+// Individual task row
+.pm-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 24px;
+  border-bottom: 1px solid $color-gray-lightest; // was #f9fafb
+  transition: background 0.1s ease;
+
+  &:last-child { border-bottom: none; }
+
+  // Subtle on-brand row hover — matches .move-category-item:hover in _myfiles.scss
+  &:hover { background: rgba($primary, 0.03); }
+}
+
+.pm-task-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding-right: 20px;
+}
+
+.pm-task-name {
+  font-size: 0.855rem;
+  font-weight: 500;
+  color: $color-gray-nearblack;    // was #111827
+}
+
+.pm-task-code {
+  font-size: 0.68rem;
+  color: $color-gray;              // was #b0b8c8 — maps to project $color-gray
+  margin-top: 2px;
+}
+
+// CRUD pill buttons
+.pm-crud-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.pm-pill {
+  width: 28px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1.5px solid $color-gray-light;   // was #e5e7eb
+  background: $color-gray-lightest;        // was #f9fafb
+  color: $color-gray;                      // was #9ca3af
+  font-size: 0.6875rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  transition: all 0.12s ease;
+
+  // Hover: matches .files-action-btn:hover from _myfiles.scss
+  &:hover:not(.pm-pill--on) {
+    border-color: rgba($primary, 0.4);
+    color: $primary;
+    background: rgba($primary, 0.06);
+  }
+
+  // Active / granted
+  &--on {
+    background: rgba($primary, 0.08);
+    border-color: rgba($primary, 0.3);
+    color: $primary;
+  }
+
+  // "Toggle all" pill
+  &--all {
+    margin-left: 4px;
+    background: $color-white;
+    border-color: $color-gray-light;      // was #e5e7eb
+    color: $color-gray-lighter;           // was #d1d5db — lightest visible
+
+    &.pm-pill--partial {
+      background: rgba($primary, 0.08);
+      border-color: rgba($primary, 0.3);
+      color: $primary;
+    }
+
+    &.pm-pill--on {
+      background: $primary;
+      border-color: $primary;
+      color: $color-white;
+    }
+  }
+}
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Category Access view
+// ─────────────────────────────────────────────────────────────────────────────
+
+.pm-cat-view {
+  display: flex;
+  flex-direction: column;
+}
+
+// Toolbar
+.pm-cat-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: $color-gray-lightest;          // was #fafafa
+  border-bottom: 1px solid $color-gray-lightest;
+}
+
+.pm-cat-summary {
+  font-size: 0.8rem;
+  color: $color-gray-dark;                   // was #6b7280
+  margin: 0;
+
+  strong {
+    color: $color-gray-nearblack;            // was #111827
+    font-weight: 600;
+  }
+}
+
+.pm-cat-grant-all {
+  font-size: 0.8rem;
+  color: $color-gray-dark;                   // was #6b7280
+  cursor: pointer;
+}
+
+// Category list
+.pm-cat-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pm-cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  border-bottom: 1px solid $color-gray-lightest;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  margin: 0;
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: $color-gray-lightest; }
+
+  // When access is granted — very light primary wash
+  &--on {
+    background: rgba($primary, 0.03);
+
+    &:hover { background: rgba($primary, 0.06); }
+  }
+}
+
+.pm-cat-row-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// Folder icon badge — off/on states mirror .groups-icon pattern
+.pm-cat-folder {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: $color-gray-lighter;           // was #f3f4f6
+  color: $color-gray;                        // was #9ca3af
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.12s ease;
+
+  &--on {
+    background: rgba($primary, 0.08);
+    color: $primary;
+  }
+}
+
+.pm-cat-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pm-cat-row-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $color-gray-nearblack;              // was #111827
+}
+
+.pm-cat-row-sub {
+  font-size: 0.7rem;
+  color: $color-gray;                        // was #9ca3af
+}
+
+// Info note at the bottom
+.pm-cat-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 12px 24px;
+  border-top: 1px solid $color-gray-lighter;
+  background: $color-gray-lightest;
+  font-size: 0.775rem;
+  color: $color-gray;                        // was #9ca3af
+  line-height: 1.5;
+
+  lucide-icon { margin-top: 2px; }
+}
+
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+
+.pm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid $color-gray-lighter; // was #f1f1f1
+}
+
+
+// ── Mobile ────────────────────────────────────────────────────────────────────
+
+@media (max-width: 575.98px) {
+  .pm-header        { padding: 16px; }
+  .pm-switcher-bar  { padding: 12px 16px; }
+  .pm-body          { max-height: none; }
+  .pm-footer        { padding: 14px 16px; }
+
+  .pm-crud-key,
+  .pm-section-header,
+  .pm-task-row,
+  .pm-cat-toolbar,
+  .pm-cat-row,
+  .pm-cat-note      { padding-left: 16px; padding-right: 16px; }
+
+  .pm-switcher      { width: 100%; justify-content: stretch; }
+  .pm-switcher-btn  { flex: 1; justify-content: center; }
+}

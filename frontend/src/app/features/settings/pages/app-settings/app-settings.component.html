@@ -1,0 +1,211 @@
+<!-- settings-modal.component.html -->
+
+<div class="modal-header">
+  <div class="d-flex align-items-center gap-2">
+    <lucide-icon name="settings" [size]="18" [strokeWidth]="2" class="text-primary"></lucide-icon>
+    <h5 class="modal-title mb-0">Application Settings</h5>
+  </div>
+  <button type="button" class="btn-close" aria-label="Close" (click)="dismiss()"></button>
+</div>
+
+<div class="modal-body p-0">
+
+  <!-- Loading state -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border spinner-border-sm text-primary"></div>
+    <p class="text-muted small mt-2 mb-0">Loading settings...</p>
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+
+    <div class="settings-layout">
+
+      <!-- ── Sidebar tabs ──────────────────────────────────────────── -->
+      <nav class="settings-nav">
+        <button
+          *ngFor="let group of visibleGroups"
+          type="button"
+          class="settings-nav__item"
+          [class.active]="activeGroup === group.prefix"
+          (click)="setActiveGroup(group.prefix)">
+          <lucide-icon [name]="group.icon" [size]="16" [strokeWidth]="2"></lucide-icon>
+          <span>{{ group.label }}</span>
+        </button>
+      </nav>
+
+      <!-- ── Settings panel ────────────────────────────────────────── -->
+      <div class="settings-panel">
+
+        <!-- Global error / success banners -->
+        <div *ngIf="errorMessage" class="alert alert-danger py-2 mb-3 d-flex align-items-center gap-2">
+          <lucide-icon name="circle-x" [size]="15" [strokeWidth]="2"></lucide-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <div *ngIf="successMessage" class="alert alert-success py-2 mb-3 d-flex align-items-center gap-2">
+          <lucide-icon name="circle-check" [size]="15" [strokeWidth]="2"></lucide-icon>
+          <span>{{ successMessage }}</span>
+        </div>
+
+        <!-- Each group's fields (never renders for maintenance — handled separately below) -->
+        <ng-container *ngFor="let group of groups">
+          <div *ngIf="activeGroup === group.prefix && group.prefix !== 'maintenance'">
+
+            <!-- Group heading -->
+            <div class="settings-group-header mb-4">
+              <div class="d-flex align-items-center gap-2">
+                <lucide-icon [name]="group.icon" [size]="16" [strokeWidth]="2" class="text-primary"></lucide-icon>
+                <h6 class="mb-0 fw-semibold">{{ group.label }} Settings</h6>
+              </div>
+              <p class="text-muted small mb-0 mt-1">
+                Configure {{ group.label | lowercase }} options. Changes take effect within 60 seconds.
+              </p>
+            </div>
+
+            <!-- Settings fields -->
+            <ng-container *ngFor="let setting of getGroupSettings(group.prefix)">
+              <div class="mb-3">
+
+                <label class="form-label fw-medium" [for]="(isBoolean(setting.key) ? 'toggle-' : 'field-') + setting.key">
+                  {{ getLabel(setting.key) }}
+                  <span *ngIf="!setting.isEditable"
+                        class="badge bg-secondary-subtle text-secondary ms-1 fw-normal"
+                        style="font-size: 0.7rem;">
+                    read-only
+                  </span>
+                </label>
+
+                <!-- Boolean toggle -->
+                <div *ngIf="isBoolean(setting.key)" class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    [id]="'toggle-' + setting.key"
+                    [checked]="getBoolValue(setting.key)"
+                    [disabled]="!setting.isEditable"
+                    (change)="setBoolValue(setting.key, $any($event.target).checked)">
+                  <label class="form-check-label text-muted small" [for]="'toggle-' + setting.key">
+                    {{ getBoolValue(setting.key) ? 'Enabled' : 'Disabled' }}
+                  </label>
+                </div>
+
+                <!-- Text input -->
+                <input
+                  *ngIf="!isBoolean(setting.key)"
+                  [type]="setting.isSecret ? 'password' : 'text'"
+                  [attr.autocomplete]="setting.isSecret ? 'new-password' : 'off'"
+                  class="form-control"
+                  [id]="'field-' + setting.key"
+                  [value]="formValues[setting.key] ?? ''"
+                  [disabled]="!setting.isEditable"
+                  (input)="formValues[setting.key] = $any($event.target).value">
+
+                <!-- Description hint -->
+                <div *ngIf="setting.description" class="form-text text-muted">
+                  {{ setting.description }}
+                </div>
+
+              </div>
+            </ng-container>
+
+            <!-- Empty state (no settings for this group yet) -->
+            <div *ngIf="getGroupSettings(group.prefix).length === 0"
+                 class="text-center text-muted py-4">
+              <lucide-icon name="inbox" [size]="32" [strokeWidth]="1.5" class="opacity-50 mb-2"></lucide-icon>
+              <p class="small mb-0">No settings found for this group.</p>
+            </div>
+
+          </div>
+        </ng-container>
+
+        <!-- ── Maintenance panel ──────────────────────────────────────────── -->
+        <div *ngIf="activeGroup === 'maintenance'">
+
+          <div class="settings-group-header mb-4">
+            <div class="d-flex align-items-center gap-2">
+              <lucide-icon name="wrench" [size]="16" [strokeWidth]="2" class="text-primary"></lucide-icon>
+              <h6 class="mb-0 fw-semibold">Maintenance</h6>
+            </div>
+            <p class="text-muted small mb-0 mt-1">
+              Run administrative operations on storage and the database.
+            </p>
+          </div>
+
+          <!-- Sync Storage card -->
+          <div class="border rounded p-3">
+            <div class="d-flex align-items-start gap-3">
+
+              <div class="flex-shrink-0 mt-1">
+                <lucide-icon name="refresh-cw" [size]="18" [strokeWidth]="2" class="text-primary"></lucide-icon>
+              </div>
+
+              <div class="flex-grow-1">
+                <h6 class="fw-semibold mb-1">Sync Storage</h6>
+                <p class="text-muted small mb-3">
+                  Reconcile the storage volume against the database. Files on disk that are not
+                  registered will be added; orphaned database records will be removed.
+                </p>
+
+                <!-- Success result -->
+                <div *ngIf="syncResult"
+                     class="alert alert-success py-2 d-flex align-items-center gap-2 mb-3">
+                  <lucide-icon name="circle-check" [size]="15" [strokeWidth]="2"></lucide-icon>
+                  <span>
+                    {{ syncResult.filesImported.length }} added &middot;
+                    {{ syncResult.orphanedDbRecords.length }} missing on disk &middot;
+                    {{ syncResult.errors.length }} error{{ syncResult.errors.length !== 1 ? 's' : '' }}
+                  </span>
+                </div>
+
+                <!-- Error -->
+                <div *ngIf="syncError"
+                     class="alert alert-danger py-2 d-flex align-items-center gap-2 mb-3">
+                  <lucide-icon name="circle-x" [size]="15" [strokeWidth]="2"></lucide-icon>
+                  <span>{{ syncError }}</span>
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline-primary btn-sm d-flex align-items-center gap-2"
+                        [disabled]="isSyncing"
+                        (click)="syncStorage()">
+                  <span *ngIf="isSyncing" class="spinner-border spinner-border-sm"></span>
+                  <lucide-icon *ngIf="!isSyncing" name="refresh-cw" [size]="14" [strokeWidth]="2"></lucide-icon>
+                  {{ isSyncing ? 'Syncing…' : 'Run Sync' }}
+                </button>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- /Maintenance panel -->
+
+      </div>
+      <!-- /settings-panel -->
+
+    </div>
+    <!-- /settings-layout -->
+
+  </ng-container>
+</div>
+
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="dismiss()"
+    [disabled]="isSaving">
+    Close
+  </button>
+  <button
+    *ngIf="activeGroup !== 'maintenance' && canUpdate"
+    type="button"
+    class="btn btn-primary d-flex align-items-center gap-2"
+    (click)="save()"
+    [disabled]="isSaving || isLoading">
+    <span *ngIf="isSaving" class="spinner-border spinner-border-sm"></span>
+    <lucide-icon *ngIf="!isSaving" name="save" [size]="14" [strokeWidth]="2"></lucide-icon>
+    {{ isSaving ? 'Saving...' : 'Save Settings' }}
+  </button>
+</div>

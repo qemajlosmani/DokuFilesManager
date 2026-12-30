@@ -1,0 +1,223 @@
+<!-- <div class="modal-backdrop fade show" (click)="close.emit()"></div> -->
+
+<div class="modal fade show d-block preview-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-content preview-modal__content">
+      <div class="modal-header">
+        <lucide-icon name="file-text" [size]="16" class="text-danger me-2 flex-shrink-0 touch-hide" aria-hidden="true"></lucide-icon>
+        <h6 id="previewModalTitle"
+            class="modal-title text-truncate mb-0 me-3 fw-semibold">
+          {{ file.originalFileName }}
+        </h6>
+        <ng-container *ngIf="layout.isMobile">
+          <button type="button" class="preview-modal__icon-btn ms-auto" (click)="onDownload()" aria-label="Download">
+            <lucide-icon name="download" [size]="22" aria-hidden="true"></lucide-icon>
+          </button>
+          <button *ngIf="canTransform" type="button" class="preview-modal__icon-btn" (click)="sheet = 'more'" aria-label="More actions">
+            <lucide-icon name="ellipsis-vertical" [size]="22" aria-hidden="true"></lucide-icon>
+          </button>
+          <button type="button" class="preview-modal__icon-btn" (click)="close.emit()" aria-label="Close preview">
+            <lucide-icon name="x" [size]="24" aria-hidden="true"></lucide-icon>
+          </button>
+        </ng-container>
+        <button *ngIf="!layout.isMobile" type="button" class="btn-close" (click)="close.emit()" aria-label="Close preview"></button>
+      </div>
+
+      <div *ngIf="!layout.isMobile" class="preview-modal__toolbar" role="toolbar" aria-label="Preview controls">
+        <ng-container *ngIf="isPdf">
+          <div class="preview-modal__tb-group">
+            <button class="preview-modal__tb-btn touch-hide"
+                    (click)="goToFirstPage()"
+                    [disabled]="!canGoPrev"
+                    title="First page" aria-label="First page">
+              <lucide-icon name="chevrons-left" [size]="18" aria-hidden="true"></lucide-icon>
+            </button>
+            <button class="preview-modal__tb-btn"
+                    (click)="goToPrevPage()"
+                    [disabled]="!canGoPrev"
+                    title="Previous page" aria-label="Previous page">
+              <lucide-icon name="chevron-left" [size]="18" aria-hidden="true"></lucide-icon>
+            </button>
+            <span class="preview-modal__tb-text" aria-live="polite">
+              Page {{ currentPage }} / {{ totalPages }}
+            </span>
+            <button class="preview-modal__tb-btn"
+                    (click)="goToNextPage()"
+                    [disabled]="!canGoNext"
+                    title="Next page" aria-label="Next page">
+              <lucide-icon name="chevron-right" [size]="18" aria-hidden="true"></lucide-icon>
+            </button>
+            <button class="preview-modal__tb-btn touch-hide"
+                    (click)="goToLastPage()"
+                    [disabled]="!canGoNext"
+                    title="Last page" aria-label="Last page">
+              <lucide-icon name="chevrons-right" [size]="18" aria-hidden="true"></lucide-icon>
+            </button>
+          </div>
+          <div class="preview-modal__tb-sep" aria-hidden="true"></div>
+        </ng-container>
+
+        <div class="preview-modal__tb-group">
+          <button class="preview-modal__tb-btn"
+                  (click)="zoomOut()"
+                  [disabled]="zoom <= zoomMin"
+                  title="Zoom out" aria-label="Zoom out">
+            <lucide-icon name="zoom-out" [size]="18" aria-hidden="true"></lucide-icon>
+          </button>
+          <span class="preview-modal__tb-zoom" aria-live="polite" aria-label="Zoom level">
+            {{ zoomLabel }}
+          </span>
+          <button class="preview-modal__tb-btn"
+                  (click)="zoomIn()"
+                  [disabled]="zoom >= zoomMax"
+                  title="Zoom in" aria-label="Zoom in">
+            <lucide-icon name="zoom-in" [size]="18" aria-hidden="true"></lucide-icon>
+          </button>
+          <button class="preview-modal__tb-btn"
+                  (click)="fitToPage()"
+                  title="Fit to page" aria-label="Fit to page">
+            <lucide-icon name="minimize-2" [size]="18" aria-hidden="true"></lucide-icon>
+          </button>
+        </div>
+        <div class="preview-modal__tb-sep" aria-hidden="true"></div>
+        <div class="preview-modal__tb-group">
+          <button class="preview-modal__tb-btn"
+                  (click)="rotateLeft()"
+                  title="Rotate left" aria-label="Rotate left">
+            <lucide-icon name="rotate-ccw" [size]="18" aria-hidden="true"></lucide-icon>
+          </button>
+          <button class="preview-modal__tb-btn"
+                  (click)="rotateRight()"
+                  title="Rotate right" aria-label="Rotate right">
+            <lucide-icon name="rotate-cw" [size]="18" aria-hidden="true"></lucide-icon>
+          </button>
+        </div>
+        <div class="preview-modal__tb-sep" aria-hidden="true"></div>
+        <div class="preview-modal__tb-group">
+          <button class="preview-modal__tb-btn touch-hide"
+                  (click)="printFile()"
+                  title="Print" aria-label="Print">
+            <lucide-icon name="printer" [size]="18" aria-hidden="true"></lucide-icon>
+          </button>
+          <button class="preview-modal__tb-btn touch-hide"
+          (click)="toggleFullscreen()"
+          [title]="isFullscreen ? 'Exit fullscreen' : 'Fullscreen'"
+          [attr.aria-label]="isFullscreen ? 'Exit fullscreen' : 'Fullscreen'">
+    <lucide-icon [name]="isFullscreen ? 'minimize' : 'maximize'" [size]="18" aria-hidden="true"></lucide-icon>
+  </button>
+        </div>
+      </div>
+
+      <div #viewport class="modal-body preview-modal__body">
+        <div *ngIf="isLoading" class="preview-modal__spinner">
+          <div class="spinner-border text-light" role="status">
+            <span class="visually-hidden">Loading…</span>
+          </div>
+        </div>
+
+        <div *ngIf="error && !isLoading" class="alert alert-danger m-3">
+          {{ error }}
+        </div>
+
+<pdf-viewer
+  *ngIf="isPdf && pdfSrc && !isLoading"
+  [src]="pdfSrc"
+  [page]="currentPage"
+  [zoom]="zoom / 100"
+  [rotation]="rotation"
+  [show-all]="false"
+  [original-size]="!layout.isMobile"
+  [fit-to-page]="false"
+  [render-text]="true"
+  [autoresize]="layout.isMobile"
+  (after-load-complete)="onPdfLoaded($event)"
+  class="preview-modal__pdf-viewer">
+</pdf-viewer>
+
+
+        <div *ngIf="isImage && safeUrl && !isLoading" class="preview-modal__image-wrap">
+          <img [src]="safeUrl"
+               [alt]="file.originalFileName"
+               class="preview-modal__image"
+               [style.transform]="mediaTransform" />
+        </div>
+
+        <div *ngIf="isTxt && textContent !== null && !isLoading"
+             class="preview-modal__text-wrap">
+          <pre class="preview-modal__text-content">{{ textContent }}</pre>
+        </div>
+
+        <div *ngIf="!isPdf && !isImage && !isTxt && !isLoading"
+             class="preview-modal__unsupported">
+          <lucide-icon name="file" [size]="48" class="mb-3 opacity-50"></lucide-icon>
+          <p class="mb-1 text-secondary">Preview is not available for this file type.</p>
+          <small class="text-secondary opacity-75">{{ file.extension }}</small>
+        </div>
+      </div>
+
+      <!-- Phone: the controls sit at the bottom, where the thumb reaches them -->
+      <div *ngIf="layout.isMobile && canTransform && !isLoading && !error"
+           class="preview-modal__bar" role="toolbar" aria-label="Preview controls">
+        <div *ngIf="isPdf" class="preview-modal__bar-group">
+          <button type="button" class="preview-modal__icon-btn" (click)="goToPrevPage()" [disabled]="!canGoPrev" aria-label="Previous page">
+            <lucide-icon name="chevron-left" [size]="24" aria-hidden="true"></lucide-icon>
+          </button>
+          <button type="button" class="preview-modal__bar-value" (click)="openPageSheet()" [disabled]="totalPages < 2"
+                  [attr.aria-label]="'Page ' + currentPage + ' of ' + totalPages + '. Go to page'">
+            {{ currentPage }} / {{ totalPages }}
+          </button>
+          <button type="button" class="preview-modal__icon-btn" (click)="goToNextPage()" [disabled]="!canGoNext" aria-label="Next page">
+            <lucide-icon name="chevron-right" [size]="24" aria-hidden="true"></lucide-icon>
+          </button>
+        </div>
+        <div class="preview-modal__bar-group">
+          <button type="button" class="preview-modal__icon-btn" (click)="zoomOut()" [disabled]="zoom <= zoomMin" aria-label="Zoom out">
+            <lucide-icon name="zoom-out" [size]="22" aria-hidden="true"></lucide-icon>
+          </button>
+          <button type="button" class="preview-modal__bar-value" (click)="resetZoom()"
+                  [attr.aria-label]="'Zoom ' + zoomLabel + '. Reset to 100%'">{{ zoomLabel }}</button>
+          <button type="button" class="preview-modal__icon-btn" (click)="zoomIn()" [disabled]="zoom >= zoomMax" aria-label="Zoom in">
+            <lucide-icon name="zoom-in" [size]="22" aria-hidden="true"></lucide-icon>
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="!layout.isMobile" class="modal-footer p-2" style="background-color: #E5E9F2;">
+        <button type="button" class="btn btn-light" (click)="close.emit()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="onDownload()">
+          <lucide-icon name="download" [size]="14" class="me-1" aria-hidden="true"></lucide-icon>
+          Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-bottom-sheet *ngIf="sheet === 'more'" title="View" (closed)="sheet = null">
+    <div class="sheet-actions" (click)="sheet = null">
+      <button type="button" class="dropdown-item" (click)="rotateLeft()">
+        <lucide-icon name="rotate-ccw" size="18" strokeWidth="2"></lucide-icon> Rotate left
+      </button>
+      <button type="button" class="dropdown-item" (click)="rotateRight()">
+        <lucide-icon name="rotate-cw" size="18" strokeWidth="2"></lucide-icon> Rotate right
+      </button>
+      <button type="button" class="dropdown-item" (click)="fitToPage()">
+        <lucide-icon name="minimize-2" size="18" strokeWidth="2"></lucide-icon> Reset zoom and rotation
+      </button>
+    </div>
+  </app-bottom-sheet>
+
+  <app-bottom-sheet *ngIf="sheet === 'page'" title="Go to page" (closed)="sheet = null">
+    <form (ngSubmit)="goToPage()">
+      <label class="form-label" for="previewPage">Page (1 to {{ totalPages }})</label>
+      <div class="d-flex gap-2">
+        <input id="previewPage" name="page" type="number" inputmode="numeric" class="form-control"
+               min="1" [max]="totalPages" [(ngModel)]="pageInput" />
+        <button type="submit" class="btn btn-primary px-4">Go</button>
+      </div>
+      <div class="d-flex gap-2 mt-3">
+        <button type="button" class="btn btn-light border flex-fill" (click)="goToPage(1)">First page</button>
+        <button type="button" class="btn btn-light border flex-fill" (click)="goToPage(totalPages)">Last page</button>
+      </div>
+    </form>
+  </app-bottom-sheet>
+</div>

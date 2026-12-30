@@ -1,0 +1,43 @@
+// ─── Bar at the top on phones and tablets ────────────────────────────────────
+// On a desktop the sidebar shows the logo and the account, so it is hidden.
+
+.topbar {
+  display: none;
+}
+
+@media (max-width: $mobile-max) {
+  .topbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1005;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(#{$mobile-topbar} + #{$safe-top});
+    padding: $safe-top 8px 0 16px;
+    background-color: $main-nav-bg;
+    border-bottom: $card-border-width solid $card-border-color;
+  }
+
+  .topbar-logo img {
+    display: block;
+    height: 30px;
+  }
+
+  .topbar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: $main-nav-item-color;
+
+    &:active {
+      color: $main-nav-item-hover-color;
+      background-color: $main-nav-item-hover-bg;
+    }
+  }
+}

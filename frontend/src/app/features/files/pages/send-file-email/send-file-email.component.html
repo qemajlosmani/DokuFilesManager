@@ -1,0 +1,150 @@
+<!-- Backdrop -->
+<div class="modal-backdrop fade show"></div>
+
+<!-- Modal -->
+<div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-md">
+    <div class="modal-content border-0 shadow">
+
+      <!-- Header -->
+      <div class="modal-header border-bottom py-3">
+        <div class="d-flex align-items-center gap-2">
+          <div class="sem-header-icon">
+            <lucide-icon name="mail" size="16" strokeWidth="2"></lucide-icon>
+          </div>
+          <div class="min-w-0">
+            <h6 class="modal-title mb-0">Send by Email</h6>
+            <small class="text-muted text-truncate d-block" style="max-width: 340px;"
+                   [title]="file.originalFileName">
+              {{ file.originalFileName }}
+            </small>
+          </div>
+        </div>
+        <button type="button" class="btn-close" (click)="close.emit()" aria-label="Close"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body py-3" [formGroup]="form">
+        <!-- Error -->
+        <div *ngIf="errorMessage"
+             class="alert alert-danger d-flex align-items-center gap-2 py-2 mb-3">
+          <lucide-icon name="circle-alert" size="15" strokeWidth="2"></lucide-icon>
+          {{ errorMessage }}
+        </div>
+
+        <!-- TO -->
+        <div class="sem-field-row">
+          <label class="sem-label">To <span class="text-danger">*</span></label>
+          <div class="sem-field-wrap">
+            <input #toInput
+                   type="text" inputmode="email" autocapitalize="none"
+                   class="form-control form-control-sm"
+                   [class.is-invalid]="form.controls.to.invalid && form.controls.to.touched"
+                   formControlName="to"
+                   placeholder="recipient@example.com, another@example.com" />
+            <div *ngIf="toErrors.length" class="invalid-feedback d-block">
+              Invalid: {{ toErrors.join(', ') }}
+            </div>
+            <div class="sem-field-hints">
+              <button *ngIf="!showCc"  type="button" class="sem-hint-btn" (click)="toggleCc()">+ Cc</button>
+              <button *ngIf="!showBcc" type="button" class="sem-hint-btn" (click)="toggleBcc()">+ Bcc</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CC -->
+        <div class="sem-field-row" *ngIf="showCc">
+          <label class="sem-label">
+            Cc
+            <button type="button" class="sem-remove-field" (click)="toggleCc()" title="Remove Cc">
+              <lucide-icon name="x" size="11" strokeWidth="2.5"></lucide-icon>
+            </button>
+          </label>
+          <div class="sem-field-wrap">
+            <input type="text"
+                   class="form-control form-control-sm"
+                   [class.is-invalid]="form.controls.cc.invalid && form.controls.cc.touched"
+                   formControlName="cc"
+                   placeholder="cc@example.com" />
+            <div *ngIf="ccErrors.length" class="invalid-feedback d-block">
+              Invalid: {{ ccErrors.join(', ') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- BCC -->
+        <div class="sem-field-row" *ngIf="showBcc">
+          <label class="sem-label">
+            Bcc
+            <button type="button" class="sem-remove-field" (click)="toggleBcc()" title="Remove Bcc">
+              <lucide-icon name="x" size="11" strokeWidth="2.5"></lucide-icon>
+            </button>
+          </label>
+          <div class="sem-field-wrap">
+            <input type="text"
+                   class="form-control form-control-sm"
+                   [class.is-invalid]="form.controls.bcc.invalid && form.controls.bcc.touched"
+                   formControlName="bcc"
+                   placeholder="bcc@example.com" />
+            <div *ngIf="bccErrors.length" class="invalid-feedback d-block">
+              Invalid: {{ bccErrors.join(', ') }}
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-2" />
+
+        <!-- Subject -->
+        <div class="sem-field-row">
+          <label class="sem-label">Subject <span class="text-danger">*</span></label>
+          <div class="sem-field-wrap">
+            <input type="text"
+                   class="form-control form-control-sm"
+                   [class.is-invalid]="form.controls.subject.invalid && form.controls.subject.touched"
+                   formControlName="subject"
+                   placeholder="Email subject" />
+            <div *ngIf="form.controls.subject.errors?.['required'] && form.controls.subject.touched"
+                 class="invalid-feedback d-block">
+              Subject is required.
+            </div>
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div class="sem-field-row sem-field-row--top">
+          <label class="sem-label">Message</label>
+          <div class="sem-field-wrap">
+            <textarea class="form-control form-control-sm sem-textarea"
+                      formControlName="message"
+                      rows="5"
+                      placeholder="Write an optional message to the recipient…"></textarea>
+          </div>
+        </div>
+
+        <!-- Attachment chip -->
+        <div class="sem-attachment mt-2">
+          <lucide-icon name="paperclip" size="13" strokeWidth="2" class="text-muted"></lucide-icon>
+          <span class="sem-attachment-name text-truncate">{{ file.originalFileName }}</span>
+        </div>
+
+      </div><!-- /modal-body -->
+
+      <!-- Footer -->
+      <div class="modal-footer py-2">
+        <button type="button" class="btn btn-light border"
+                (click)="close.emit()" [disabled]="isSending">
+          Cancel
+        </button>
+        <button type="button"
+                class="btn btn-primary d-flex align-items-center gap-2"
+                (click)="send()"
+                [disabled]="form.invalid || isSending">
+          <span *ngIf="isSending" class="spinner-border spinner-border-sm" role="status"></span>
+          <lucide-icon *ngIf="!isSending" name="send" size="13" strokeWidth="2"></lucide-icon>
+          {{ isSending ? 'Sending…' : 'Send Email' }}
+        </button>
+      </div>
+
+    </div><!-- /modal-content -->
+  </div><!-- /modal-dialog -->
+</div><!-- /modal -->

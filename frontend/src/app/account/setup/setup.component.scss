@@ -1,0 +1,110 @@
+// setup.component.scss
+// All structural styles (left-panel, auth-form-control, auth-btn-primary, right-panel)
+// come from the shared auth SCSS. Only setup-specific overrides live here.
+
+.setup-panel-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+// ── Step indicator ──────────────────────────────────────────────
+
+.setup-step-indicator {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.setup-step-dot {
+  display: inline-block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bs-border-color);
+  transition: width 0.25s ease, background 0.25s ease;
+  width: 8px;
+
+  &.active {
+    width: 24px;
+    background: var(--bs-primary);
+  }
+}
+
+// ── Step wrapper ────────────────────────────────────────────────
+
+.setup-step {
+  animation: fadeSlideIn 0.2s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Icon wrappers ───────────────────────────────────────────────
+
+.setup-icon-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.setup-icon-primary {
+  color: var(--bs-primary);
+}
+
+.setup-icon-success {
+  color: var(--bs-success);
+}
+
+// ── Checklist ───────────────────────────────────────────────────
+
+.setup-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color, #6c757d);
+  }
+}
+
+.setup-check-icon {
+  color: var(--bs-success);
+  flex-shrink: 0;
+}
+
+// ── Form helpers ────────────────────────────────────────────────
+
+.setup-label {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.setup-pw-hint {
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+// ── Done step ───────────────────────────────────────────────────
+
+.setup-done {
+  text-align: center;
+}
+
+// ── Input group toggle button — blend with the form control ─────
+
+.input-group-text {
+  border-left: none;
+  cursor: pointer;
+  color: var(--bs-secondary-color, #6c757d);
+
+  &:hover {
+    color: var(--bs-body-color);
+  }
+}

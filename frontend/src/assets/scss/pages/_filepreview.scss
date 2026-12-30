@@ -1,0 +1,227 @@
+$preview-toolbar-bg:            var(--bs-body-bg);
+$preview-toolbar-border:        var(--bs-border-color);
+$preview-body-bg:               #1e293b; // $color-gray-nearblack fallback / dark slate
+$preview-btn-radius:            6px;
+$preview-btn-size:              30px;
+$preview-transition:            0.15s ease-in-out;
+
+// New Custom Scrollbar Variables
+$preview-scrollbar-size:        8px;
+$preview-scrollbar-thumb:       rgba(255, 255, 255, 0.45); // Brighter, more visible contrast
+$preview-scrollbar-thumb-hover: rgba(255, 255, 255, 0.75); // Strong highlight on hover
+
+// ==========================================================================
+// BACKGROUND SCROLL BLOCKER
+// Fixes background scrolling when rendering the modal dynamically (via *ngIf).
+// The :has() pseudo-class targets the document root/body only when the preview
+// modal is open, and automatically restores normal scrolling when closed.
+// ==========================================================================
+:root:has(.preview-modal),
+body:has(.preview-modal) {
+  overflow: hidden !important;
+}
+
+.preview-modal {
+  // Disable any scrolling on the outermost modal container injected by Bootstrap
+  overflow: hidden !important;
+
+  .modal-dialog {
+    max-width:  100vw;
+    width:      100vw;
+    height:     100dvh;
+    margin:     0;
+    padding:    0;
+    overflow:   hidden;
+  }
+
+  .modal-content {
+    height:         100dvh;
+    border-radius:  0;
+    border:         none;
+    display:        flex;
+    flex-direction: column;
+    overflow:       hidden;
+  }
+
+  // Target the raw .modal-header container present in the HTML template
+  .modal-header {
+    flex:          0 0 auto;
+    padding:       0.55rem 1rem;
+    min-height:    0;
+    border-bottom: 1px solid $preview-toolbar-border;
+  }
+
+  &__toolbar {
+    flex:          0 0 auto;
+    display:       flex;
+    align-items:   center;
+    gap:           4px;
+    padding:       5px 12px;
+    border-bottom: 1px solid $preview-toolbar-border;
+    background:    $preview-toolbar-bg;
+    flex-wrap:     wrap;
+  }
+
+  &__tb-group {
+    display:     flex;
+    align-items: center;
+    gap:         2px;
+  }
+
+  &__tb-sep {
+    width:       1px;
+    height:      20px;
+    background:  $preview-toolbar-border;
+    margin:      0 6px;
+    flex-shrink: 0;
+  }
+
+  &__tb-btn {
+    width:         $preview-btn-size;
+    height:        $preview-btn-size;
+    border:        1px solid transparent;
+    border-radius: $preview-btn-radius;
+    background:    transparent;
+    display:       flex;
+    align-items:   center;
+    justify-content: center;
+    color:         var(--bs-secondary-color);
+    cursor:        pointer;
+    transition:    background $preview-transition,
+                   border-color $preview-transition,
+                   color $preview-transition;
+
+    &:hover:not(:disabled) {
+      background:   var(--bs-secondary-bg);
+      color:        var(--bs-body-color);
+      border-color: $preview-toolbar-border;
+    }
+
+    &--active {
+      background:   var(--bs-secondary-bg);
+      color:        var(--bs-body-color);
+      border-color: $preview-toolbar-border;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor:  not-allowed;
+    }
+  }
+
+  &__tb-text {
+    font-size:   12px;
+    color:       var(--bs-secondary-color);
+    padding:     0 8px;
+    white-space: nowrap;
+  }
+
+  &__tb-zoom {
+    font-size:  12px;
+    font-weight: 500;
+    color:      var(--bs-body-color);
+    min-width:  40px;
+    text-align: center;
+  }
+
+  &__body {
+    flex:            1 1 auto;
+    min-height:      0; // Essential flex container rule so child elements can shrink and scroll
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    background:      $preview-body-bg;
+    padding:         0;
+    overflow:        hidden; // The main frame does not scroll
+
+    // Suppress any stray scrollbar the browser injects on the body element
+    &::-webkit-scrollbar { display: none; }
+    scrollbar-width:       none;   // Firefox
+    -ms-overflow-style:    none;   // IE / Edge legacy
+  }
+
+  &__pdf-viewer {
+    width:    100%;
+    height:   100%;
+    display:  block;
+    overflow: hidden; // Ensure outer container doesn't produce scrollbars
+
+    // Target the inner container of the Angular ng2-pdf-viewer element
+    .ng2-pdf-viewer-container {
+      width:    100%;
+      height:   100%;
+      overflow: auto !important; // Enable scrolling only on the actual PDF canvas wrapper
+
+      // Styled scrollbar for the PDF viewer
+      &::-webkit-scrollbar {
+        display: initial !important;
+        width:   $preview-scrollbar-size;
+        height:  $preview-scrollbar-size;
+      }
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      &::-webkit-scrollbar-thumb {
+        background:    $preview-scrollbar-thumb;
+        border-radius: calc($preview-scrollbar-size / 2);
+        &:hover {
+          background:  $preview-scrollbar-thumb-hover;
+        }
+      }
+      scrollbar-width: thin; // Firefox support
+      scrollbar-color: $preview-scrollbar-thumb transparent; // Firefox support
+    }
+  }
+
+  &__spinner {
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    padding:         3rem;
+  }
+
+  &__image-wrap {
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    width:           100%;
+    height:          100%;
+    padding:         1.5rem;
+    overflow:        hidden;
+  }
+
+  &__image {
+    max-width:         100%;
+    max-height:        100%;
+    object-fit:        contain;
+    transform-origin:  center center;
+    transition:        transform 0.2s ease;
+  }
+
+  &__unsupported {
+    display:         flex;
+    flex-direction:  column;
+    align-items:     center;
+    justify-content: center;
+    padding:         4rem 2rem;
+    color:           #94a3b8; // slate-400 fallback
+    text-align:      center;
+  }
+
+  .preview-modal__text-wrap {
+  flex: 1;
+  overflow: auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.preview-modal__text-content {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #cdd6f4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+}

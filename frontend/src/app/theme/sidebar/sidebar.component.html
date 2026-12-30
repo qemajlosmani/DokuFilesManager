@@ -1,0 +1,202 @@
+<div class="main-nav">
+  <div class="logo-box">
+    <a href="javascript:void(0);" class="logo logo-dark" (click)="goHome()">
+      <span class="logo-lg">
+        <img src="assets/images/doku_logo.svg" class="logo-lg" height="45" width="210" alt="logo light">
+      </span>
+    </a>
+  </div>
+
+  <div class="logo-box">
+    <a href="javascript:void(0);" class="logo logo-light" (click)="goHome()">
+      <span class="logo-lg">
+        <img src="assets/images/doku_logo.svg" class="logo-lg" height="45" width="210" alt="logo dark">
+      </span>
+    </a>
+  </div>
+
+  <ngx-simplebar class="scrollbar">
+    <ul class="navbar-nav" id="navbar-nav">
+      @for (item of menuItems; track item.key) {
+
+        @if (item.isTitle) {
+          <li class="menu-title mt-3">{{ item.label }}</li>
+
+        } @else if (item.isAction) {
+          <li class="nav-item nav-item-action" (click)="handleAction(item.key)">
+            <a href="javascript:void(0);" class="nav-link nav-link-action">
+              @if (item.icon) {
+                <span class="nav-icon">
+                  <lucide-icon [name]="item.icon" strokeWidth="2.5" size="20"></lucide-icon>
+                </span>
+              }
+              <span class="nav-text">{{ item.label }}</span>
+            </a>
+          </li>
+
+        } @else {
+          @if (hasSubmenu(item)) {
+            <ng-container *ngTemplateOutlet="
+              MenuItemWithChildren;
+              context: {
+                menu: item,
+                linkClassName: 'nav-link menu-arrow',
+                subMenuClassNames: 'nav sub-navbar-nav',
+                itemClassName: 'nav-item'
+              }
+            "></ng-container>
+          } @else {
+            <ng-container *ngTemplateOutlet="
+              MenuItem;
+              context: {
+                menu: item,
+                linkClassName: 'nav-link nav-link-ref',
+                itemClassName: 'nav-item'
+              }
+            "></ng-container>
+          }
+        }
+
+      }
+    </ul>
+  </ngx-simplebar>
+
+  <div ngbDropdown class="sidebar-footer" #footerDropdown="ngbDropdown">
+    <button ngbDropdownToggle class="footer-button" [class.dropdown-toggle]="false">
+
+      <!-- Avatar: show initials when we have a name, icon otherwise -->
+      <div class="avatar-initials">
+        <span *ngIf="userInitials; else avatarIcon">{{ userInitials }}</span>
+        <ng-template #avatarIcon>
+          <lucide-icon name="circle-user" strokeWidth="2" size="20"></lucide-icon>
+        </ng-template>
+      </div>
+
+      <!-- User info -->
+      <span class="user-info">
+        <span class="username">{{ userName || userEmail || 'My Account' }}</span>
+        <span class="fullname" *ngIf="userName && userEmail">{{ userEmail }}</span>
+      </span>
+
+    </button>
+    <div ngbDropdownMenu class="dropdown-menu custom-dropdown">
+      <button class="dropdown-item" (click)="actions.openProfile()">
+        <lucide-icon name="circle-user" strokeWidth="2" size="18" class="me-1"></lucide-icon>
+        User profile
+      </button>
+      <div class="dropdown-divider"></div>
+      <ng-container *ngIf="can('settings.Read')">
+        <button class="dropdown-item" (click)="actions.openSettings()">
+          <lucide-icon name="settings" strokeWidth="2" size="18" class="me-1"></lucide-icon>
+          Settings
+        </button>
+        <div class="dropdown-divider"></div>
+      </ng-container>
+      <button class="dropdown-item logout" (click)="actions.logout()">
+        <lucide-icon name="log-out" strokeWidth="2" size="18" class="me-1"></lucide-icon>
+        Logout
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Context menu — rendered outside the sidebar scroll area -->
+<app-context-menu
+  #contextMenu
+  (actionSelected)="onContextAction($event)">
+</app-context-menu>
+
+
+<!-- ─── Collapsible parent item ───────────────────────────────────────────── -->
+
+<ng-template #MenuItemWithChildren let-menu="menu" let-itemClassName="itemClassName"
+  let-linkClassName="linkClassName" let-subMenuClassNames="subMenuClassNames">
+  <li *ngIf="menu.isVisible !== false" [class]="itemClassName">
+    <a [class]="linkClassName"
+      [ngClass]="{ active: activeMenuItems.includes(menu.key) }"
+      (click)="toggleMenuItem(menu, collapse)"
+      role="button"
+      [attr.aria-expanded]="!menu.collapsed"
+      [attr.aria-controls]="menu.key">
+      @if (menu.icon) {
+        <span class="nav-icon">
+          <lucide-icon [name]="menu.icon" strokeWidth="2" size="20"></lucide-icon>
+        </span>
+      }
+      <span class="nav-text">{{ menu.label }}</span>
+      <span class="nav-arrow">
+        <lucide-icon [name]="menu.collapsed ? 'chevron-down' : 'chevron-up'" strokeWidth="2" size="16"></lucide-icon>
+      </span>
+    </a>
+
+    <div #collapse="ngbCollapse" [(ngbCollapse)]="menu.collapsed">
+      <ul [class]="subMenuClassNames">
+        @for (child of menu.subMenu; track child.key) {
+          @if (hasSubmenu(child)) {
+            <ng-container *ngIf="child.isVisible !== false">
+              <ng-container *ngTemplateOutlet="
+                MenuItemWithChildren;
+                context: {
+                  menu: child,
+                  linkClassName: 'sub-nav-link menu-arrow',
+                  itemClassName: 'sub-nav-item',
+                  subMenuClassNames: 'nav sub-navbar-nav'
+                }
+              "></ng-container>
+            </ng-container>
+          } @else {
+            <!-- Category sub-item: right-click opens the context menu -->
+            <li class="sub-nav-item"
+              [ngClass]="{ active: activeMenuItems.includes(child.key) }"
+              (contextmenu)="onCategoryRightClick($event, child)">
+              <a [routerLink]="child.link"
+                [state]="child.state"
+                class="sub-nav-link nav-link-ref"
+                [ngClass]="{ active: activeMenuItems.includes(child.key) }"
+                [attr.aria-controls]="child.key">
+                {{ child.label }}
+              </a>
+            </li>
+          }
+        }
+      </ul>
+    </div>
+  </li>
+</ng-template>
+
+
+<!-- ─── Plain item ────────────────────────────────────────────────────────── -->
+
+<ng-template #MenuItem let-menu="menu" let-linkClassName="linkClassName" let-itemClassName="itemClassName">
+  <li [class]="itemClassName" [ngClass]="{ active: activeMenuItems.includes(menu.key) }">
+    <ng-container *ngTemplateOutlet="MenuItemLink; context: { menu: menu, className: linkClassName }">
+    </ng-container>
+  </li>
+</ng-template>
+
+<ng-template #MenuItemLink let-menu="menu" let-className="className">
+  <a [routerLink]="menu.link" [queryParams]="menu.queryParams ?? {}" [state]="menu.state" [class]="className"
+    [ngClass]="{ active: activeMenuItems.includes(menu.key) }"
+    [attr.aria-controls]="menu.key">
+    @if (menu.icon) {
+      <span class="nav-icon">
+        <lucide-icon *ngIf="!menu.icon?.startsWith('ri-'); else remixIcon"
+          [name]="menu.icon" strokeWidth="2" size="20">
+        </lucide-icon>
+        <ng-template #remixIcon>
+          <i [class]="menu.icon"></i>
+        </ng-template>
+      </span>
+      <span class="nav-text">{{ menu.label }}</span>
+    } @else {
+      {{ menu.label }}
+    }
+    @if (menu.badge) {
+      <span class="badge badge-pill text-end bg-{{ menu.badge.variant }}">
+        {{ menu.badge.text }}
+      </span>
+    }
+  </a>
+</ng-template>
+

@@ -1,0 +1,97 @@
+
+.table-custom {
+  width: 100%;
+  margin-bottom: 1rem;
+  vertical-align: top;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: $primary-font-family;
+
+  thead {
+    tr {
+      background-color: #f5f7fb;
+      th {
+        border-radius: 0px !important;
+        padding: 0.75rem 1rem;
+        font-size: 0.7125rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.015em;
+        color: $color-gray-darkest;
+        text-align: left;
+
+        &:first-child {
+          border-top-left-radius: 8px;
+          border-left: 1px solid $color-gray-lighter;
+        }
+        &:last-child {
+          border-top-right-radius: 8px;
+          border-right: 1px solid $color-gray-lighter;
+        }
+      }
+    }
+  }
+
+  // Body Styles
+  tbody {
+    tr {
+      transition: background-color 0.1s ease;
+      background-color: $color-white;
+      border-radius: 0px !important;
+
+      &:hover {
+        background-color: #f5f7fb7c;
+      }
+
+      td {
+        padding: 0.8745rem;
+        font-size: 0.875rem;
+        color: $color-deep-indigo;
+        border-bottom: 1px solid $color-gray-lighter;
+        vertical-align: middle;
+
+        &:first-child {
+          border-left: 1px solid $color-gray-lighter;
+        }
+        &:last-child {
+          border-right: 1px solid $color-gray-lighter;
+        }
+      }
+
+      // Last row border radius
+      &:last-child {
+        td {
+          border-radius: 0px !important;
+          &:first-child { border-bottom-left-radius: 8px; }
+          &:last-child { border-bottom-right-radius: 8px; }
+        }
+      }
+    }
+  }
+
+  // Helper classes for content within cells
+
+
+  .badge-status {
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    &.status-active {
+      background-color: $color-success-green-100;
+      color: shade-color($color-success-green, 40%);
+    }
+
+    &.status-pending {
+      background-color: $color-warn-orange-100;
+      color: shade-color($color-warn-orange, 40%);
+    }
+  }
+}
+
+// The buttons of a row stay in view when the table is wider than its card
+.table-responsive .files-actions-col {
+  position: sticky;
+  right: 0;
+}

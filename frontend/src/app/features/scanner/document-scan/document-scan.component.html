@@ -1,0 +1,181 @@
+<div class="scan" role="dialog" aria-modal="true" [attr.aria-label]="title">
+
+  <header class="scan-bar">
+    <button type="button" class="scan-icon-btn" (click)="back()" [disabled]="busy || uploading"
+      [attr.aria-label]="step === 'capture' && !pages.length ? 'Close' : 'Back'">
+      <lucide-icon [name]="step === 'capture' && !pages.length ? 'x' : 'arrow-left'" size="22"></lucide-icon>
+    </button>
+    <h1 class="scan-title text-truncate" aria-live="polite">{{ title }}</h1>
+    <button *ngIf="step === 'crop'" type="button" class="btn btn-primary" (click)="applyCrop()" [disabled]="busy">Apply</button>
+    <button *ngIf="step === 'review'" type="button" class="btn btn-primary" (click)="openSave()" [disabled]="busy">Next</button>
+  </header>
+
+  <div *ngIf="error" class="alert alert-danger scan-error d-flex align-items-center gap-2" role="alert">
+    <lucide-icon name="circle-alert" size="18" class="flex-shrink-0"></lucide-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- ── 1. Take a photo ──────────────────────────────────────────────────── -->
+  <ng-container *ngIf="step === 'capture'">
+    <main class="scan-main">
+      <div *ngIf="live; else noCamera" class="scan-video" [style.aspect-ratio]="videoRatio" [style.--ratio]="videoRatio">
+        <video #video playsinline muted autoplay></video>
+        <svg *ngIf="liveQuad" class="crop-outline" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+          <polygon class="crop-line crop-line--live"
+            [attr.points]="liveQuad[0].x + ',' + liveQuad[0].y + ' ' + liveQuad[1].x + ',' + liveQuad[1].y + ' ' + liveQuad[2].x + ',' + liveQuad[2].y + ' ' + liveQuad[3].x + ',' + liveQuad[3].y">
+          </polygon>
+        </svg>
+      </div>
+
+      <ng-template #noCamera>
+        <div class="scan-intro">
+          <lucide-icon name="scan-line" size="72" strokeWidth="1.25"></lucide-icon>
+          <h2>Photograph your document</h2>
+          <p>Lay it flat on a darker surface with good light. The edges are found for you and you can correct them afterwards.</p>
+          <label class="btn btn-primary btn-lg scan-file">
+            <lucide-icon name="camera" size="20"></lucide-icon> Take photo
+            <input type="file" accept="image/*" capture="environment" (change)="onPhotos($event)" [disabled]="busy">
+          </label>
+          <label class="btn btn-light btn-lg scan-file">
+            <lucide-icon name="images" size="20"></lucide-icon> Choose pictures
+            <input type="file" accept="image/*" multiple (change)="onPhotos($event)" [disabled]="busy">
+          </label>
+          <button *ngIf="liveSupported" type="button" class="btn btn-link" (click)="startCamera()">Use live camera</button>
+        </div>
+      </ng-template>
+    </main>
+
+    <footer *ngIf="live" class="scan-tools scan-tools--shoot">
+      <label class="scan-tool scan-file">
+        <lucide-icon name="images" size="22"></lucide-icon><span>Gallery</span>
+        <input type="file" accept="image/*" multiple (change)="onPhotos($event)" [disabled]="busy">
+      </label>
+      <button type="button" class="scan-shutter" (click)="shoot()" [disabled]="busy" aria-label="Take photo"></button>
+      <label class="scan-tool scan-file">
+        <lucide-icon name="camera" size="22"></lucide-icon><span>Phone camera</span>
+        <input type="file" accept="image/*" capture="environment" (change)="onPhotos($event)" [disabled]="busy">
+      </label>
+    </footer>
+  </ng-container>
+
+  <!-- ── 2. Outline ───────────────────────────────────────────────────────── -->
+  <ng-container *ngIf="step === 'crop' && page">
+    <main class="scan-main scan-main--crop">
+      <app-crop-editor [src]="page.sourceUrl" [width]="page.sourceWidth" [height]="page.sourceHeight" [(quad)]="cropQuad"></app-crop-editor>
+    </main>
+    <p class="scan-hint">Drag a corner or a side to the edge of the document.</p>
+    <footer class="scan-tools">
+      <button type="button" class="scan-tool" (click)="detectAgain()">
+        <lucide-icon name="scan-search" size="22"></lucide-icon><span>Find edges</span>
+      </button>
+      <button type="button" class="scan-tool" (click)="useFullPage()">
+        <lucide-icon name="maximize" size="22"></lucide-icon><span>Whole photo</span>
+      </button>
+    </footer>
+  </ng-container>
+
+  <!-- ── 3. Look and pages ────────────────────────────────────────────────── -->
+  <ng-container *ngIf="step === 'review' && page">
+    <main class="scan-main">
+      <img class="scan-result" [src]="page.resultUrl" [alt]="'Page ' + (current + 1)">
+    </main>
+
+    <div class="scan-filters" role="group" aria-label="Look">
+      <button *ngFor="let f of filters" type="button" class="scan-filter" [class.active]="page.filter === f.value"
+        [attr.aria-pressed]="page.filter === f.value" [disabled]="busy" (click)="setFilter(f.value)">{{ f.label }}</button>
+    </div>
+
+    <div class="scan-strip">
+      <button *ngFor="let p of pages; let i = index" type="button" class="scan-thumb" [class.active]="i === current"
+        (click)="current = i" [disabled]="busy" [attr.aria-label]="'Show page ' + (i + 1)">
+        <img [src]="p.resultUrl" alt=""><span>{{ i + 1 }}</span>
+      </button>
+      <button type="button" class="scan-thumb scan-thumb--add" (click)="addPage()" [disabled]="busy" aria-label="Add a page">
+        <lucide-icon name="plus" size="22"></lucide-icon>
+      </button>
+    </div>
+
+    <footer class="scan-tools">
+      <button type="button" class="scan-tool" (click)="openCrop()" [disabled]="busy">
+        <lucide-icon name="crop" size="22"></lucide-icon><span>Edges</span>
+      </button>
+      <button type="button" class="scan-tool" (click)="rotatePage()" [disabled]="busy">
+        <lucide-icon name="rotate-cw" size="22"></lucide-icon><span>Rotate</span>
+      </button>
+      <ng-container *ngIf="pages.length > 1">
+        <button type="button" class="scan-tool" (click)="movePage(-1)" [disabled]="busy || current === 0">
+          <lucide-icon name="arrow-left" size="22"></lucide-icon><span>Earlier</span>
+        </button>
+        <button type="button" class="scan-tool" (click)="movePage(1)" [disabled]="busy || current === pages.length - 1">
+          <lucide-icon name="arrow-right" size="22"></lucide-icon><span>Later</span>
+        </button>
+      </ng-container>
+      <button type="button" class="scan-tool" (click)="removePage()" [disabled]="busy">
+        <lucide-icon name="trash-2" size="22"></lucide-icon><span>Delete</span>
+      </button>
+    </footer>
+  </ng-container>
+
+  <!-- ── 4. Save ──────────────────────────────────────────────────────────── -->
+  <main *ngIf="step === 'save'" class="scan-main scan-main--form">
+    <form class="scan-form" (ngSubmit)="save()">
+      <div class="scan-form-pages">
+        <img *ngFor="let p of pages | slice:0:4" [src]="p.resultUrl" alt="">
+        <span>{{ pages.length }} page{{ pages.length !== 1 ? 's' : '' }}</span>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="scanName">File name</label>
+        <input id="scanName" name="fileName" class="form-control" maxlength="150" autocomplete="off" [(ngModel)]="fileName"
+          [disabled]="uploading" [class.is-invalid]="submitted && !fileName.trim()">
+        <div class="invalid-feedback">Please enter a name.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="scanCategory">Category</label>
+        <select id="scanCategory" name="categoryId" class="form-select" [(ngModel)]="categoryId" [disabled]="uploading"
+          [class.is-invalid]="submitted && !categoryId">
+          <option [ngValue]="null" disabled>Select a category...</option>
+          <option *ngFor="let c of categories" [ngValue]="c.categoryId">{{ c.fullLabel }}</option>
+        </select>
+        <div class="invalid-feedback">Please select a category.</div>
+      </div>
+
+      <div class="mb-3" *ngIf="pages.length === 1">
+        <span class="form-label d-block">Format</span>
+        <div class="scan-filters scan-filters--form" role="group" aria-label="Format">
+          <button type="button" class="scan-filter" [class.active]="format === 'pdf'" [attr.aria-pressed]="format === 'pdf'"
+            [disabled]="uploading" (click)="format = 'pdf'">PDF</button>
+          <button type="button" class="scan-filter" [class.active]="format === 'jpg'" [attr.aria-pressed]="format === 'jpg'"
+            [disabled]="uploading" (click)="format = 'jpg'">Picture (JPG)</button>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="scanTags">Tags <span class="text-muted fw-normal">(optional, separated by commas)</span></label>
+        <input id="scanTags" name="tags" class="form-control" autocapitalize="none" placeholder="invoice, 2026"
+          [(ngModel)]="tags" [disabled]="uploading">
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label" for="scanDescription">Description <span class="text-muted fw-normal">(optional)</span></label>
+        <textarea id="scanDescription" name="description" class="form-control" rows="2" maxlength="500"
+          [(ngModel)]="description" [disabled]="uploading"></textarea>
+      </div>
+
+      <div *ngIf="uploading" class="progress mb-3" role="progressbar" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" [style.width.%]="progress"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="uploading">
+        <span *ngIf="uploading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ uploading ? (progress < 100 ? 'Uploading ' + progress + '%' : 'Saving...') : 'Save' }}
+      </button>
+    </form>
+  </main>
+
+  <div *ngIf="busy" class="scan-busy" role="status">
+    <span class="spinner-border"></span>
+    <span class="visually-hidden">Working...</span>
+  </div>
+</div>

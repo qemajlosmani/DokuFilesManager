@@ -1,0 +1,469 @@
+// ─── Scan with the camera (/scan) ────────────────────────────────────────────
+
+:root:has(.scan) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.scan {
+  position: fixed;
+  inset: 0;
+  z-index: 1030; // above the bottom menu, below dialogs
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #0f172a;
+  color: #fff;
+}
+
+.scan-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: calc(56px + #{$safe-top});
+  padding: $safe-top 12px 0 4px;
+}
+
+// The app's pale blue buttons disappear on the dark background
+.scan .btn-primary {
+  border-color: $primary;
+  background: $primary;
+  color: #fff;
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.scan-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.scan-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+
+  &:disabled {
+    opacity: 0.4;
+  }
+}
+
+.scan-error {
+  flex-shrink: 0;
+  margin: 0 12px 8px;
+}
+
+.scan-main {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  // Lets the picture measure the free space (cqw, cqh)
+  container-type: size;
+  overflow: hidden;
+}
+
+// ── Picture with an outline ──────────────────────────────────────────────────
+// As large as fits, with the shape of the picture, so that the outline can be
+// placed in percent.
+
+.scan-video,
+.crop-stage {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--ratio));
+}
+
+.crop-stage {
+  // Handles at the border of the picture need some room
+  width: min(100cqw - 40px, (100cqh - 40px) * var(--ratio));
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+}
+
+app-crop-editor {
+  display: contents;
+}
+
+.scan-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.crop-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.crop-shade {
+  fill: rgba(15, 23, 42, 0.55);
+}
+
+.crop-line {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+
+  &--live {
+    fill: rgba(56, 189, 248, 0.2);
+  }
+}
+
+.crop-handle {
+  position: absolute;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: move;
+  touch-action: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 13px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #0ea5e9;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    border-radius: 50%;
+  }
+
+  &--side {
+    z-index: 1;
+
+    &::after {
+      inset: 19px 9px;
+      border-width: 2px;
+      border-radius: 6px;
+      transform: rotate(var(--turn));
+    }
+  }
+}
+
+.crop-loupe {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 3;
+  width: 120px;
+  height: 120px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  &.is-right {
+    right: 4px;
+    left: auto;
+  }
+}
+
+.scan-hint {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 6px 16px;
+  color: #cbd5e1;
+  font-size: 14px;
+  text-align: center;
+}
+
+// ── Start without live camera ────────────────────────────────────────────────
+
+.scan-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 100%;
+  padding: 16px 24px;
+  overflow-y: auto;
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 22px;
+  }
+
+  p {
+    margin: 0 0 12px;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+
+  > lucide-icon {
+    color: #38bdf8;
+  }
+
+  .btn-link {
+    color: #7dd3fc;
+  }
+}
+
+// A label that opens the file picker
+.scan-file {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:focus-within {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 2px;
+  }
+}
+
+// ── Tools at the bottom ──────────────────────────────────────────────────────
+
+.scan-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: calc(68px + #{$safe-bottom});
+  padding: 4px 8px $safe-bottom;
+
+  &--shoot {
+    justify-content: space-around;
+    min-height: calc(108px + #{$safe-bottom});
+  }
+}
+
+.scan-tool {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 130px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+  }
+}
+
+.scan-shutter {
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 4px #0f172a;
+
+  &:active {
+    background: #cbd5e1;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+  }
+}
+
+// ── Pages ────────────────────────────────────────────────────────────────────
+
+.scan-result {
+  max-width: calc(100cqw - 24px);
+  max-height: calc(100cqh - 12px);
+  border-radius: 4px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.scan-filters {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 10px 12px 6px;
+}
+
+.scan-filter {
+  min-width: 68px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+
+  &.active {
+    border-color: #38bdf8;
+    background: #38bdf8;
+    color: #0f172a;
+  }
+}
+
+.scan-strip {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  overflow-x: auto;
+
+  // Centred while it fits, scrolls from the start when it does not
+  > :first-child { margin-left: auto; }
+  > :last-child { margin-right: auto; }
+}
+
+.scan-thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 62px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  overflow: hidden;
+
+  &.active {
+    border-color: #38bdf8;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  span {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    min-width: 17px;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.8);
+    font-size: 11px;
+  }
+}
+
+// ── Save ─────────────────────────────────────────────────────────────────────
+
+.scan-main--form {
+  display: block;
+  background: #f8fafc;
+  color: #344c83;
+  overflow-y: auto;
+}
+
+.scan-form {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px 16px calc(24px + #{$safe-bottom});
+
+  .scan-filters--form {
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .scan-filter {
+    border-color: #cbd5e1;
+    background: #fff;
+    color: #344c83;
+
+    &.active {
+      border-color: $primary;
+      background: $primary;
+      color: #fff;
+    }
+  }
+}
+
+.scan-form-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-weight: 600;
+
+  img {
+    width: 44px;
+    height: 58px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+}
+
+.scan-busy {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.5);
+}

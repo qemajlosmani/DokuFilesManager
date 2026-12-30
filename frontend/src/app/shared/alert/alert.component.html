@@ -1,0 +1,12 @@
+<div *ngFor="let alert of alerts"
+     [ngClass]="cssClass(alert)"
+     class="smart-alert"
+     role="alert">
+  <div class="alert-content p-1">
+    <div class="alert-icon">
+      <lucide-icon [name]="getIconName(alert.type)" strokeWidth="3" size="18"></lucide-icon>
+    </div>
+    <span class="alert-message text-muted">{{ alert.message }}</span>
+    <button type="button" class="btn-close ms-auto" (click)="removeAlert(alert)" aria-label="Close"></button>
+  </div>
+</div>

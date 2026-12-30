@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="DokuFilesManager.API/DokuFilesManager.API.csproj" />
+  <Project Path="DokuFilesManager.Application/DokuFilesManager.Application.csproj" />
+  <Project Path="DokuFilesManager.Contracts/DokuFilesManager.Contracts.csproj" />
+  <Project Path="DokuFilesManager.Domain/DokuFilesManager.Domain.csproj" />
+  <Project Path="DokuFilesManager.Infrastructure/DokuFilesManager.Infrastructure.csproj" />
+  <Project Path="DokuFilesManager.Scanner/DokuFilesManager.Scanner.csproj" Id="363e4789-9d30-4812-8859-7b4bbf36abd9" />
+</Solution>

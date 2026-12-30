@@ -1,0 +1,657 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Phone and tablet layout. Imported last, so it wins over the desktop rules.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Buttons that a mouse reveals on hover are always there on a touch screen
+@media (hover: none), (max-width: $mobile-max) {
+  .files-table-row .files-row-actions,
+  .files-grid-card .files-grid-actions,
+  .files-grid-card .files-grid-star {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: $mobile-max) {
+
+  // ── Page ─────────────────────────────────────────────────────────────────
+  .wrapper .page-content,
+  html[data-menu-size] .wrapper .page-content {
+    margin-left: 0;
+    min-height: 100dvh;
+    padding: calc(#{$mobile-topbar} + #{$safe-top}) 0 calc(#{$mobile-nav} + 28px + #{$safe-bottom});
+    transition: none;
+  }
+
+  .page-content > .container-fluid {
+    padding: 0 12px;
+  }
+
+  // Rows end where the page ends, otherwise the page can be dragged sideways
+  .page-content .row {
+    margin-right: calc(-0.5 * var(--bs-gutter-x)) !important;
+    margin-left: calc(-0.5 * var(--bs-gutter-x)) !important;
+  }
+
+  .page-head {
+    margin: 0;
+    padding: 12px 4px;
+    background: transparent;
+
+    h4 {
+      font-size: 19px;
+    }
+  }
+
+  .page-title-box {
+    height: auto;
+    margin: 0;
+    padding: 12px 0 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .dash-search {
+    max-width: none;
+  }
+
+  .dash-upload {
+    display: none !important; // it is in the bottom menu
+  }
+
+  .dash-file-name {
+    max-width: 40vw;
+  }
+
+  .card {
+    margin-bottom: 12px;
+  }
+
+  .dash-stats .card {
+    margin-bottom: 0;
+  }
+
+  .row.px-2 {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  // ── Fields and buttons ───────────────────────────────────────────────────
+  // iOS zooms into a field with text smaller than 16px
+  .form-control,
+  .form-select,
+  .auth-form-control,
+  .auth-form-control:focus,
+  .ng-select .ng-input input,
+  .ng-select .ng-value {
+    font-size: 16px !important;
+  }
+
+  .form-control:not(textarea),
+  .form-select {
+    min-height: 44px;
+  }
+
+  .ng-select .ng-select-container {
+    min-height: 44px;
+  }
+
+  .btn:not(.btn-link):not(.btn-xs) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+  }
+
+  .btn-close {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .modal-header .btn-close {
+    margin: -8px -8px -8px auto;
+  }
+
+  .form-check-input[type='checkbox']:not([role='switch']) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .form-check:not(.form-switch) {
+    padding-left: 32px;
+
+    .form-check-input {
+      margin-left: -32px;
+      margin-top: 0;
+    }
+  }
+
+  .form-check-label {
+    padding-left: 4px;
+  }
+
+  .form-switch .form-check-input {
+    width: 44px;
+    height: 24px;
+  }
+
+  .files-action-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dropdown-menu .dropdown-item {
+    min-height: 44px;
+  }
+
+  // ── Messages ─────────────────────────────────────────────────────────────
+  .smart-alert {
+    top: calc(#{$mobile-topbar} + #{$safe-top} + 36px);
+    width: calc(100vw - 24px);
+    max-width: 520px;
+  }
+
+  // ── Files ────────────────────────────────────────────────────────────────
+  .files-page-layout {
+    height: auto;
+    min-height: 0;
+  }
+
+  .files-page-content.row {
+    margin-top: 0 !important;
+
+    > * {
+      margin-top: 0;
+    }
+  }
+
+  .files-left-col,
+  .files-right-col {
+    overflow: visible;
+  }
+
+  .files-toolbar-card {
+    position: sticky;
+    top: calc(#{$mobile-topbar} + #{$safe-top});
+    z-index: 5;
+    background: $body-bg;
+    border: 0 !important;
+    border-radius: 0;
+
+    > .card-body {
+      padding: 4px 0;
+    }
+
+    // Under a page title that has no search of its own
+    .row > * {
+      margin-bottom: 2px;
+    }
+  }
+
+  .files-table-card > .card-body,
+  .table-responsive {
+    overflow: visible;
+  }
+
+  .files-table-card > .card-header small {
+    display: none;
+  }
+
+  .folder-chips {
+    display: flex;
+    gap: 8px;
+    margin: 10px -12px 0;
+    padding: 0 12px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .folder-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    max-width: 220px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #fff;
+    color: #344c83;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &--all {
+      border-color: transparent;
+      background: #e8f0fe;
+      color: $primary;
+    }
+  }
+
+  .file-cards {
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+  }
+
+  .file-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 68px;
+    padding: 8px 4px 8px 14px;
+    border-bottom: 1px solid #f0f3f9;
+    -webkit-tap-highlight-color: transparent;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:active,
+    &--selected {
+      background: #f5f8ff;
+    }
+  }
+
+  .file-card-check {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .file-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+
+  .file-card-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .file-card-name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: #263b70;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .file-card-meta {
+    overflow: hidden;
+    margin-top: 3px;
+    color: #667799;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .files-rename-wrap,
+  .files-rename-input {
+    max-width: none;
+    width: 100%;
+  }
+
+  .files-grid-star {
+    width: 36px;
+    height: 36px;
+  }
+
+  .files-grid-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 44px;
+    border: 0;
+    border-top: 1px solid #eef1f6;
+    background: #f9fbff;
+    color: #536b9f;
+  }
+
+  // Category list in the sheet
+  .files-filter-link,
+  .files-filter-subitem {
+    min-height: 46px;
+    font-size: 15px;
+  }
+
+  .files-filter-toggle,
+  .files-filter-edit {
+    width: 40px;
+    height: 44px;
+  }
+
+  .files-filter-edit {
+    opacity: 1;
+  }
+
+  .move-category-list {
+    max-height: 50dvh;
+  }
+
+  .move-category-item {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  // Details cover the screen
+  :root:has(.files-detail-card) {
+    overflow: hidden;
+  }
+
+  .files-detail-col {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0;
+    background: #fff;
+  }
+
+  .files-detail-card {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .files-detail-header {
+    padding-top: calc(10px + #{$safe-top});
+    padding-bottom: 10px;
+  }
+
+  .files-detail-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .files-detail-body {
+    padding-bottom: $safe-bottom;
+  }
+
+  .files-detail-quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .files-detail-row,
+  .files-detail-value {
+    font-size: 14px;
+  }
+
+  // ── Tables that turn into cards (users, groups) ──────────────────────────
+  .table-stack {
+    thead {
+      display: none;
+    }
+
+    &,
+    tbody {
+      display: block;
+    }
+
+    tr {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 6px 10px 14px;
+      border-bottom: 1px solid #f0f3f9;
+    }
+
+    td {
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent;
+      box-shadow: none !important;
+    }
+
+    td:first-child {
+      flex: 1;
+      min-width: 0;
+
+      > .d-flex > :last-child {
+        min-width: 0;
+      }
+
+      .text-truncate {
+        max-width: 100% !important;
+      }
+    }
+
+    .files-actions-col {
+      width: auto;
+      min-width: 0;
+    }
+  }
+
+  // ── File preview ─────────────────────────────────────────────────────────
+  .preview-modal {
+    .modal-header {
+      padding: $safe-top 4px 0 16px;
+    }
+
+    .modal-title {
+      min-width: 0;
+      margin-right: 4px !important;
+      font-size: 15px;
+    }
+
+    &__icon-btn {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: #344c83;
+
+      &:active:not(:disabled) {
+        background: #eaf1ff;
+      }
+
+      &:disabled {
+        opacity: 0.3;
+      }
+    }
+
+    &__bar {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: space-around;
+      padding: 4px 4px calc(4px + #{$safe-bottom});
+      border-top: 1px solid #e2e8f0;
+      background: #fff;
+    }
+
+    &__bar-group {
+      display: flex;
+      align-items: center;
+    }
+
+    &__bar-value {
+      min-width: 56px;
+      height: 48px;
+      padding: 0 2px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: #263b70;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+
+      &:active:not(:disabled) {
+        background: #eaf1ff;
+      }
+
+      &:disabled {
+        color: inherit;
+      }
+    }
+
+    // One finger scrolls. Pinching is handled by the preview itself.
+    &__body {
+      touch-action: pan-x pan-y;
+    }
+
+    .ng2-pdf-viewer-container {
+      overscroll-behavior: none;
+    }
+
+    &__image {
+      transition: none;
+    }
+
+    &__image-wrap {
+      padding: 0;
+    }
+  }
+
+  // ── Group permissions ────────────────────────────────────────────────────
+  .pm-pill {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pm-section-header,
+  .pm-cat-row {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 575.98px) {
+
+  // Dialogs sit at the bottom, where a thumb reaches the buttons
+  .modal:not(.preview-modal) .modal-dialog {
+    align-items: flex-end;
+    min-height: 100%;
+    max-width: none;
+    margin: 0;
+    display: flex;
+  }
+
+  .modal:not(.preview-modal) .modal-content {
+    max-height: 94dvh;
+    border: 0;
+    border-radius: 18px 18px 0 0 !important;
+    overflow-y: auto;
+    padding-bottom: $safe-bottom;
+  }
+
+  .modal-dialog > .component-host-scrollable {
+    max-height: 94dvh;
+  }
+
+  .modal-footer:not(:has(.w-100)):not(.p-2) > .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .pm-task-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pm-task-meta {
+    width: 100%;
+  }
+
+  .pm-crud-pills {
+    width: 100%;
+
+    .pm-pill {
+      flex: 1;
+      width: auto;
+    }
+  }
+
+  .pm-footer .btn {
+    padding-right: 8px !important;
+    padding-left: 8px !important;
+    white-space: nowrap;
+    flex: 1;
+    justify-content: center;
+  }
+
+  // Settings: the sections become a row of tabs
+  .settings-layout {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .settings-nav {
+    flex-direction: row;
+    width: 100%;
+    padding: 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--bs-border-color);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &__item {
+      width: auto;
+      min-height: 44px;
+      padding: 0 14px;
+      white-space: nowrap;
+    }
+  }
+
+  .settings-panel {
+    max-height: none;
+    padding: 16px;
+  }
+
+  .dash-stats .card-body {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px !important;
+
+    h5 {
+      font-size: 14px;
+    }
+
+    h3 {
+      font-size: 22px;
+    }
+  }
+
+  .files-paging {
+    small {
+      display: none;
+    }
+
+    .d-flex {
+      width: 100%;
+    }
+
+    .btn {
+      flex: 1;
+    }
+  }
+}

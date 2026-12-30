@@ -1,0 +1,54 @@
+// Core files
+@import "../../../node_modules/bootstrap/scss/functions";
+@import "../../../node_modules/bootstrap/scss/variables";
+@import "variables";
+@import "mobile-vars";
+@import "../../../node_modules/bootstrap/scss/bootstrap";
+
+
+//Layout
+@import 'layout/header';
+@import 'layout/layout';
+@import 'layout/sidebar';
+@import 'layout/pagetitle';
+@import 'layout/helpers';
+@import 'layout/mobilenav';
+
+// //Components
+// @import 'components/alert';
+@import 'components/dokualert';
+@import 'components/pagehead';
+@import 'components/bottomsheet';
+@import 'components/dropdown';
+// @import 'components/navigation';
+@import 'components/buttons';
+@import 'components/cards';
+// @import 'components/type';
+// @import 'components/pagination';
+// @import 'components/devexpress.theme';
+// @import "components/grid";
+@import 'components/select';
+@import 'components/formcontrol';
+// @import 'components/formcheck';
+// @import 'components/apexcharts';
+// @import 'components/importmodal';
+@import 'components/tables';
+// @import 'components/loader';
+// @import 'components/radiobuttons';
+// @import 'components/reportprogress';
+// @import 'components/flatpickr';
+// @import 'components/texteditor';
+// @import 'components/sweetalert';
+
+//Pages
+@import 'pages/authentication';
+@import 'pages/myfiles';
+@import 'pages/filepreview';
+@import 'pages/scannerdialog';
+@import 'pages/appsetings';
+@import 'pages/users';
+@import 'pages/groupsmanagement';
+@import 'pages/documentscan';
+
+// Phone layout, last
+@import 'mobile';

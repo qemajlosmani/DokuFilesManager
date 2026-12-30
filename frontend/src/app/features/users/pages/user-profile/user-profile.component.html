@@ -1,0 +1,417 @@
+<!-- ── Modal header ──────────────────────────────────────────────────────── -->
+<div class="modal-header border-bottom py-3">
+  <div class="d-flex align-items-center gap-2">
+    <div class="up-header-icon">
+      <lucide-icon name="circle-user" size="16" strokeWidth="2"></lucide-icon>
+    </div>
+    <div class="min-w-0">
+      <h6 class="modal-title mb-0">My Profile</h6>
+      <small class="text-muted text-truncate d-block" *ngIf="profile">{{ profile.email }}</small>
+    </div>
+  </div>
+  <button type="button" class="btn-close" (click)="activeModal.dismiss()" aria-label="Close"></button>
+</div>
+
+<!-- ── Nav tabs ───────────────────────────────────────────────────────────── -->
+<ul class="nav nav-tabs nav-tabs-custom px-3 pt-2 bg-light border-bottom">
+  <li class="nav-item">
+    <button class="nav-link" [class.active]="activeTab === 'profile'"
+            (click)="activeTab = 'profile'">
+      <lucide-icon name="user" size="13" strokeWidth="2" class="me-1"></lucide-icon>
+      Personal Info
+    </button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" [class.active]="activeTab === 'password'"
+            (click)="activeTab = 'password'">
+      <lucide-icon name="lock" size="13" strokeWidth="2" class="me-1"></lucide-icon>
+      Change Password
+    </button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" [class.active]="activeTab === 'security'"
+            (click)="activeTab = 'security'; cancelMfaAction()">
+      <lucide-icon name="shield" size="13" strokeWidth="2" class="me-1"></lucide-icon>
+      Security
+      <span *ngIf="profile?.mfaEnabled"
+            class="badge bg-success ms-1" style="font-size: 0.6rem; padding: 2px 5px;">ON</span>
+    </button>
+  </li>
+</ul>
+
+<!-- ── Modal body ────────────────────────────────────────────────────────── -->
+<div class="modal-body py-3">
+
+  <!-- Skeleton -->
+  <div *ngIf="loadingProfile" class="py-2">
+    <div class="up-skeleton-line w-50 mb-3"></div>
+    <div class="up-skeleton-line w-75 mb-3"></div>
+    <div class="up-skeleton-line w-25"></div>
+  </div>
+
+  <!-- ══ TAB: Personal Info ══════════════════════════════════════════════ -->
+  <ng-container *ngIf="!loadingProfile && activeTab === 'profile'">
+
+    <!-- Identity row -->
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <div class="up-avatar rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+        <span class="fw-bold text-white">{{ getInitials() }}</span>
+      </div>
+      <div>
+        <p class="fw-semibold mb-1">{{ profile?.displayName || '—' }}</p>
+        <span class="badge"
+              [class.text-bg-success]="profile?.status === 'Active'"
+              [class.text-bg-danger]="profile?.status !== 'Active'">
+          {{ profile?.status }}
+        </span>
+      </div>
+      <ul class="list-unstyled ms-auto mb-0 small text-muted">
+        <li class="d-flex align-items-center gap-1">
+          <lucide-icon name="shield-check" size="13" strokeWidth="2" class="text-primary flex-shrink-0"></lucide-icon>
+          MFA: <strong>{{ profile?.mfaEnabled ? 'Enabled' : 'Disabled' }}</strong>
+        </li>
+        <li class="d-flex align-items-center gap-1 mt-1">
+          <lucide-icon name="calendar" size="13" strokeWidth="2" class="text-primary flex-shrink-0"></lucide-icon>
+          Joined: <strong>{{ profile?.createdAt | date:'mediumDate' }}</strong>
+        </li>
+      </ul>
+    </div>
+
+    <hr class="my-2">
+
+    <!-- Profile form -->
+    <form [formGroup]="profileForm" (ngSubmit)="submitProfile()" novalidate>
+
+      <!-- Email (read-only) -->
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <lucide-icon name="mail" size="14" strokeWidth="2"></lucide-icon>
+          </span>
+          <input type="email" class="form-control form-control-sm bg-light text-muted"
+                 [value]="profile?.email ?? ''" readonly>
+        </div>
+        <div class="form-text">Email address cannot be changed here.</div>
+      </div>
+
+      <!-- Display name -->
+      <div class="mb-4">
+        <label for="displayName" class="form-label">Display Name</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <lucide-icon name="badge-check" size="14" strokeWidth="2"></lucide-icon>
+          </span>
+          <input id="displayName" type="text" formControlName="displayName"
+                 class="form-control form-control-sm"
+                 [class.is-invalid]="pf('displayName').touched && pf('displayName').invalid"
+                 placeholder="Your display name">
+          <div class="invalid-feedback">
+            <span *ngIf="pf('displayName').errors?.['required']">Display name is required.</span>
+            <span *ngIf="pf('displayName').errors?.['minlength']">Minimum 2 characters.</span>
+            <span *ngIf="pf('displayName').errors?.['maxlength']">Maximum 100 characters.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div *ngIf="profileSuccess" class="alert alert-success d-flex align-items-center gap-2 py-2 mb-3">
+        <lucide-icon name="circle-check" size="15" strokeWidth="2"></lucide-icon>
+        {{ profileSuccess }}
+      </div>
+      <div *ngIf="profileError" class="alert alert-danger d-flex align-items-center gap-2 py-2 mb-3">
+        <lucide-icon name="circle-alert" size="15" strokeWidth="2"></lucide-icon>
+        {{ profileError }}
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-light border"
+                (click)="activeModal.dismiss()">Cancel</button>
+        <button type="submit" class="btn btn-primary d-flex align-items-center gap-2"
+                [disabled]="savingProfile">
+          <span *ngIf="savingProfile" class="spinner-border spinner-border-sm" role="status"></span>
+          <lucide-icon *ngIf="!savingProfile" name="save" size="13" strokeWidth="2"></lucide-icon>
+          {{ savingProfile ? 'Saving…' : 'Save Changes' }}
+        </button>
+      </div>
+
+    </form>
+  </ng-container>
+
+  <!-- ══ TAB: Change Password ══════════════════════════════════════════════ -->
+  <ng-container *ngIf="!loadingProfile && activeTab === 'password'">
+
+    <form [formGroup]="passwordForm" (ngSubmit)="submitPassword()" novalidate autocomplete="off">
+
+      <div class="mb-3">
+        <label for="currentPassword" class="form-label">Current Password</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <lucide-icon name="lock" size="14" strokeWidth="2"></lucide-icon>
+          </span>
+          <input id="currentPassword" formControlName="currentPassword"
+                 [type]="showCurrentPw ? 'text' : 'password'"
+                 class="form-control form-control-sm"
+                 [class.is-invalid]="pwf('currentPassword').touched && pwf('currentPassword').invalid"
+                 placeholder="Enter current password" autocomplete="current-password">
+          <button type="button" class="btn btn-outline-secondary btn-sm"
+                  (click)="showCurrentPw = !showCurrentPw" tabindex="-1">
+            <lucide-icon [name]="showCurrentPw ? 'eye-off' : 'eye'" size="14" strokeWidth="2"></lucide-icon>
+          </button>
+          <div class="invalid-feedback">Current password is required.</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="newPassword" class="form-label">New Password</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <lucide-icon name="key" size="14" strokeWidth="2"></lucide-icon>
+          </span>
+          <input id="newPassword" formControlName="newPassword"
+                 [type]="showNewPw ? 'text' : 'password'"
+                 class="form-control form-control-sm"
+                 [class.is-invalid]="pwf('newPassword').touched && pwf('newPassword').invalid"
+                 placeholder="Enter new password" autocomplete="new-password">
+          <button type="button" class="btn btn-outline-secondary btn-sm"
+                  (click)="showNewPw = !showNewPw" tabindex="-1">
+            <lucide-icon [name]="showNewPw ? 'eye-off' : 'eye'" size="14" strokeWidth="2"></lucide-icon>
+          </button>
+          <div class="invalid-feedback">
+            <span *ngIf="pwf('newPassword').errors?.['required']">New password is required.</span>
+            <span *ngIf="pwf('newPassword').errors?.['minlength']">Minimum 12 characters.</span>
+            <span *ngIf="pwf('newPassword').errors?.['pattern']">
+              Must include uppercase, lowercase, number and special character.
+            </span>
+            <span *ngIf="pwf('newPassword').errors?.['sameAsCurrent']">
+              Must differ from your current password.
+            </span>
+          </div>
+        </div>
+        <div class="form-text">Min. 8 chars · uppercase · lowercase · number · special character</div>
+      </div>
+
+      <div class="mb-4">
+        <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <lucide-icon name="key" size="14" strokeWidth="2"></lucide-icon>
+          </span>
+          <input id="confirmNewPassword" formControlName="confirmNewPassword"
+                 [type]="showConfirmPw ? 'text' : 'password'"
+                 class="form-control form-control-sm"
+                 [class.is-invalid]="pwf('confirmNewPassword').touched && pwf('confirmNewPassword').invalid"
+                 placeholder="Repeat new password" autocomplete="new-password">
+          <button type="button" class="btn btn-outline-secondary btn-sm"
+                  (click)="showConfirmPw = !showConfirmPw" tabindex="-1">
+            <lucide-icon [name]="showConfirmPw ? 'eye-off' : 'eye'" size="14" strokeWidth="2"></lucide-icon>
+          </button>
+          <div class="invalid-feedback">
+            <span *ngIf="pwf('confirmNewPassword').errors?.['required']">Please confirm your new password.</span>
+            <span *ngIf="pwf('confirmNewPassword').errors?.['mismatch']">Passwords do not match.</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="passwordSuccess" class="alert alert-success d-flex align-items-center gap-2 py-2 mb-3">
+        <lucide-icon name="circle-check" size="15" strokeWidth="2"></lucide-icon>
+        {{ passwordSuccess }}
+      </div>
+      <div *ngIf="passwordError" class="alert alert-danger d-flex align-items-center gap-2 py-2 mb-3">
+        <lucide-icon name="circle-alert" size="15" strokeWidth="2"></lucide-icon>
+        {{ passwordError }}
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-light border"
+                (click)="activeModal.dismiss()">Cancel</button>
+        <button type="submit" class="btn btn-danger d-flex align-items-center gap-2"
+                [disabled]="savingPassword">
+          <span *ngIf="savingPassword" class="spinner-border spinner-border-sm" role="status"></span>
+          <lucide-icon *ngIf="!savingPassword" name="shield" size="13" strokeWidth="2"></lucide-icon>
+          {{ savingPassword ? 'Saving…' : 'Change Password' }}
+        </button>
+      </div>
+
+    </form>
+  </ng-container>
+
+  <!-- ══ TAB: Security (MFA) ═══════════════════════════════════════════════ -->
+  <ng-container *ngIf="!loadingProfile && activeTab === 'security'">
+
+    <!-- Global success alert (shown after enable or disable completes) -->
+    <div *ngIf="mfaSuccess" class="alert alert-success d-flex align-items-center gap-2 py-2 mb-3">
+      <lucide-icon name="circle-check" size="15" strokeWidth="2"></lucide-icon>
+      {{ mfaSuccess }}
+    </div>
+
+    <!-- ─── VIEW: Status (default) ──────────────────────────────────────── -->
+    <ng-container *ngIf="mfaView === 'status'">
+
+      <!-- MFA currently DISABLED -->
+      <ng-container *ngIf="!profile?.mfaEnabled">
+        <div class="d-flex align-items-start gap-3 p-3 rounded border border-dashed mb-4">
+          <div class="flex-shrink-0 mt-1">
+            <lucide-icon name="shield-off" size="28" strokeWidth="1.5" class="text-muted"></lucide-icon>
+          </div>
+          <div>
+            <h6 class="mb-1">Two-factor authentication is off</h6>
+            <p class="text-muted small mb-0">
+              Add an extra layer of security to your account. After entering your password
+              you will be asked for a code from your authenticator app.
+            </p>
+          </div>
+        </div>
+
+        <div *ngIf="mfaError" class="alert alert-danger d-flex align-items-center gap-2 py-2 mb-3">
+          <lucide-icon name="circle-alert" size="15" strokeWidth="2"></lucide-icon>
+          {{ mfaError }}
+        </div>
+
+        <div class="d-flex justify-content-end">
+          <button class="btn btn-primary d-flex align-items-center gap-2"
+                  (click)="startMfaSetup()" [disabled]="loadingMfa">
+            <span *ngIf="loadingMfa" class="spinner-border spinner-border-sm" role="status"></span>
+            <lucide-icon *ngIf="!loadingMfa" name="shield-check" size="13" strokeWidth="2"></lucide-icon>
+            {{ loadingMfa ? 'Loading…' : 'Set Up Two-Factor Authentication' }}
+          </button>
+        </div>
+      </ng-container>
+
+      <!-- MFA currently ENABLED -->
+      <ng-container *ngIf="profile?.mfaEnabled">
+        <div class="d-flex align-items-start gap-3 p-3 rounded border border-success-subtle bg-success-subtle mb-4">
+          <div class="flex-shrink-0 mt-1">
+            <lucide-icon name="shield-check" size="28" strokeWidth="1.5" class="text-success"></lucide-icon>
+          </div>
+          <div>
+            <h6 class="mb-1 text-success">Two-factor authentication is active</h6>
+            <p class="text-muted small mb-0">
+              Your account is protected. You will be asked for a verification code on every login.
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+          <button class="btn btn-outline-danger d-flex align-items-center gap-2"
+                  (click)="openDisableMfa()">
+            <lucide-icon name="shield-off" size="13" strokeWidth="2"></lucide-icon>
+            Disable Two-Factor Authentication
+          </button>
+        </div>
+      </ng-container>
+
+    </ng-container>
+
+    <!-- ─── VIEW: Setup (QR code + verification) ────────────────────────── -->
+    <ng-container *ngIf="mfaView === 'setup' && mfaSetup">
+
+      <p class="text-muted small mb-3">
+        Scan the QR code below with your authenticator app (Google Authenticator, Authy, etc.)
+        and then enter the 6-digit code it shows to verify the setup.
+      </p>
+
+      <div class="d-flex flex-column flex-sm-row align-items-start gap-4 mb-4">
+
+        <!-- QR code -->
+        <div class="text-center flex-shrink-0">
+          <img *ngIf="mfaQrDataUrl" [src]="mfaQrDataUrl" alt="MFA QR Code"
+               width="180" height="180"
+               class="rounded border p-2 d-block mx-auto">
+          <div *ngIf="!mfaQrDataUrl"
+               class="d-flex align-items-center justify-content-center rounded border bg-light"
+               style="width: 180px; height: 180px;">
+            <span class="text-muted small">QR unavailable</span>
+          </div>
+        </div>
+
+        <!-- Manual entry -->
+        <div class="flex-grow-1">
+          <p class="small text-muted mb-1">Can't scan? Enter this key manually:</p>
+          <code class="d-block p-2 rounded bg-light border small text-break mb-3"
+                style="letter-spacing: 0.08em; word-break: break-all;">
+            {{ formatSecretKey(mfaSetup.secretKey) }}
+          </code>
+
+          <label class="form-label fw-medium">Verification Code</label>
+          <input type="text" class="form-control form-control-sm"
+                 [(ngModel)]="mfaCode"
+                 maxlength="6"
+                 inputmode="numeric"
+                 placeholder="Enter 6-digit code"
+                 (keyup.enter)="submitEnableMfa()"
+                 autocomplete="one-time-code">
+          <div class="form-text">Enter the code shown in your authenticator app.</div>
+        </div>
+
+      </div>
+
+      <div *ngIf="mfaError" class="alert alert-danger d-flex align-items-center gap-2 py-2 mb-3">
+        <lucide-icon name="circle-alert" size="15" strokeWidth="2"></lucide-icon>
+        {{ mfaError }}
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-light border"
+                (click)="cancelMfaAction()" [disabled]="loadingMfa">Cancel</button>
+        <button type="button" class="btn btn-success d-flex align-items-center gap-2"
+                (click)="submitEnableMfa()" [disabled]="loadingMfa || mfaCode.length < 6">
+          <span *ngIf="loadingMfa" class="spinner-border spinner-border-sm" role="status"></span>
+          <lucide-icon *ngIf="!loadingMfa" name="check" size="13" strokeWidth="2"></lucide-icon>
+          {{ loadingMfa ? 'Verifying…' : 'Verify & Enable' }}
+        </button>
+      </div>
+
+    </ng-container>
+
+    <!-- ─── VIEW: Disable confirm ────────────────────────────────────────── -->
+    <ng-container *ngIf="mfaView === 'disable'">
+
+      <div class="alert alert-warning d-flex align-items-start gap-2 py-2 mb-3">
+        <lucide-icon name="triangle-alert" size="15" strokeWidth="2" class="flex-shrink-0 mt-1"></lucide-icon>
+        <div class="small">
+          Disabling two-factor authentication reduces your account security.
+          Enter your current password to confirm.
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Current Password</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <lucide-icon name="lock" size="14" strokeWidth="2"></lucide-icon>
+          </span>
+          <input [type]="showMfaDisablePw ? 'text' : 'password'"
+                 class="form-control form-control-sm"
+                 [(ngModel)]="mfaDisablePassword"
+                 placeholder="Enter your password"
+                 (keyup.enter)="submitDisableMfa()"
+                 autocomplete="current-password">
+          <button type="button" class="btn btn-outline-secondary btn-sm"
+                  (click)="showMfaDisablePw = !showMfaDisablePw" tabindex="-1">
+            <lucide-icon [name]="showMfaDisablePw ? 'eye-off' : 'eye'" size="14" strokeWidth="2"></lucide-icon>
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="mfaError" class="alert alert-danger d-flex align-items-center gap-2 py-2 mb-3">
+        <lucide-icon name="circle-alert" size="15" strokeWidth="2"></lucide-icon>
+        {{ mfaError }}
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-light border"
+                (click)="cancelMfaAction()" [disabled]="loadingMfa">Cancel</button>
+        <button type="button" class="btn btn-danger d-flex align-items-center gap-2"
+                (click)="submitDisableMfa()" [disabled]="loadingMfa || !mfaDisablePassword.trim()">
+          <span *ngIf="loadingMfa" class="spinner-border spinner-border-sm" role="status"></span>
+          <lucide-icon *ngIf="!loadingMfa" name="shield-off" size="13" strokeWidth="2"></lucide-icon>
+          {{ loadingMfa ? 'Disabling…' : 'Disable MFA' }}
+        </button>
+      </div>
+
+    </ng-container>
+
+  </ng-container>
+
+</div>

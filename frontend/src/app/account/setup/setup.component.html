@@ -1,0 +1,195 @@
+<div class="container-fluid auth-page d-flex flex-wrap" style="padding-right: 0px;">
+
+  <!-- ===== LEFT PANEL ===== -->
+  <div class="col-12 col-md-4 left-panel">
+
+    <div class="mx-auto d-flex flex-column align-items-center">
+      <div class="logo mb-4">
+        <img src="assets/images/doku_logo.svg" alt="Doku" class="auth-logo">
+      </div>
+    </div>
+
+    <div class="auth-panel-body mx-auto setup-panel-body">
+
+      <!-- ── Step indicator (only during steps 0 and 1) ── -->
+      <div class="setup-step-indicator mb-4" *ngIf="step < 2">
+        <span class="setup-step-dot" [class.active]="step === 0"></span>
+        <span class="setup-step-dot" [class.active]="step === 1"></span>
+      </div>
+
+      <!-- ════════════════════════════════════════════════
+           STEP 0 — Welcome
+           ════════════════════════════════════════════════ -->
+      <div *ngIf="step === 0" class="setup-step">
+        <div class="setup-icon-wrap mb-4">
+          <lucide-icon name="package-open" [size]="52" class="setup-icon-primary"></lucide-icon>
+        </div>
+
+        <h2>Welcome to<br>DokuFiles Manager</h2>
+        <p class="text-muted mb-4">
+          Looks like this is a fresh installation. Let's set up your administrator account before you start.
+          This step only runs once — the endpoint locks itself as soon as it's done.
+        </p>
+
+        <ul class="setup-checklist mb-4">
+          <li>
+            <lucide-icon name="circle-check" [size]="15" class="setup-check-icon"></lucide-icon>
+            Create your administrator account
+          </li>
+          <li>
+            <lucide-icon name="circle-check" [size]="15" class="setup-check-icon"></lucide-icon>
+            Log in and configure the application settings
+          </li>
+          <li>
+            <lucide-icon name="circle-check" [size]="15" class="setup-check-icon"></lucide-icon>
+            Invite users and start managing documents
+          </li>
+        </ul>
+
+        <button type="button" class="btn auth-btn-primary w-100" (click)="nextStep()">
+          Get Started &nbsp;
+          <lucide-icon name="arrow-right" [size]="15"></lucide-icon>
+        </button>
+      </div>
+
+      <!-- ════════════════════════════════════════════════
+           STEP 1 — Admin account form
+           ════════════════════════════════════════════════ -->
+      <div *ngIf="step === 1" class="setup-step">
+        <h2>Administrator Account</h2>
+        <p class="text-muted mb-4">
+          This will be the first user with full access. You can create additional users after logging in.
+        </p>
+
+        <form [formGroup]="setupForm" (ngSubmit)="submit()">
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label setup-label">Email address</label>
+            <input
+              type="email"
+              class="form-control auth-form-control"
+              formControlName="email"
+              placeholder="admin@yourcompany.com"
+              [class.is-invalid]="emailCtrl.touched && emailCtrl.invalid"
+              autocomplete="username" />
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+          <!-- Display name -->
+          <div class="mb-3">
+            <label class="form-label setup-label">Display name</label>
+            <input
+              type="text"
+              class="form-control auth-form-control"
+              formControlName="displayName"
+              placeholder="Your full name"
+              [class.is-invalid]="displayNameCtrl.touched && displayNameCtrl.invalid" />
+            <div class="invalid-feedback">Display name must be at least 2 characters.</div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label class="form-label setup-label">Password</label>
+            <div class="input-group">
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                class="form-control auth-form-control border-end-0"
+                formControlName="password"
+                placeholder="Min. 12 characters"
+                [class.is-invalid]="passwordCtrl.touched && passwordCtrl.invalid"
+                autocomplete="new-password" />
+              <button
+                type="button"
+                class="input-group-text bg-transparent"
+                [class.border-danger]="passwordCtrl.touched && passwordCtrl.invalid"
+                (click)="togglePassword()"
+                tabindex="-1">
+                <lucide-icon [name]="showPassword ? 'eye-off' : 'eye'" [size]="15"></lucide-icon>
+              </button>
+            </div>
+            <div
+              class="form-text setup-pw-hint"
+              [class.text-danger]="passwordCtrl.touched && passwordCtrl.errors?.['passwordStrength']">
+              12+ characters &bull; uppercase &bull; lowercase &bull; digit &bull; special character
+            </div>
+          </div>
+
+          <!-- Confirm password -->
+          <div class="mb-4">
+            <label class="form-label setup-label">Confirm password</label>
+            <div class="input-group">
+              <input
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                class="form-control auth-form-control border-end-0"
+                formControlName="confirmPassword"
+                placeholder="Repeat password"
+                [class.is-invalid]="confirmPasswordCtrl.touched && (confirmPasswordCtrl.invalid || setupForm.errors?.['passwordMismatch'])"
+                autocomplete="new-password" />
+              <button
+                type="button"
+                class="input-group-text bg-transparent"
+                [class.border-danger]="confirmPasswordCtrl.touched && (confirmPasswordCtrl.invalid || setupForm.errors?.['passwordMismatch'])"
+                (click)="toggleConfirmPassword()"
+                tabindex="-1">
+                <lucide-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'" [size]="15"></lucide-icon>
+              </button>
+            </div>
+            <div
+              class="form-text text-danger"
+              *ngIf="confirmPasswordCtrl.touched && setupForm.errors?.['passwordMismatch']">
+              Passwords do not match.
+            </div>
+          </div>
+
+          <!-- Error alert -->
+          <div *ngIf="error" class="alert alert-danger py-2 mb-3 small">
+            <lucide-icon name="triangle-alert" [size]="14" class="me-1"></lucide-icon>
+            {{ error }}
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn auth-btn-primary w-100" [disabled]="loading">
+            <span *ngIf="!loading">Create Administrator Account</span>
+            <span *ngIf="loading">
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Creating account…
+            </span>
+          </button>
+
+        </form>
+      </div>
+
+      <!-- ════════════════════════════════════════════════
+           STEP 2 — Success
+           ════════════════════════════════════════════════ -->
+      <div *ngIf="step === 2" class="setup-step setup-done">
+        <div class="setup-icon-wrap mb-4">
+          <lucide-icon name="circle-check-big" [size]="64" class="setup-icon-success"></lucide-icon>
+        </div>
+
+        <h2>Setup Complete!</h2>
+        <p class="text-muted mb-4">
+          Your administrator account is ready. The setup wizard is now permanently disabled.
+          Log in to configure the application and invite more users.
+        </p>
+
+        <button type="button" class="btn auth-btn-primary w-100" (click)="goToLogin()">
+          <lucide-icon name="log-in" [size]="15" class="me-1"></lucide-icon>
+          Go to Login
+        </button>
+      </div>
+
+    </div><!-- /w-75 -->
+
+  </div><!-- /left-panel -->
+
+  <!-- ===== RIGHT PANEL ===== -->
+  <div class="col-md-8 d-none d-md-flex right-panel">
+    <app-auth-right-panel></app-auth-right-panel>
+    <div class="right-panel-footer">
+      Made with ❤️ from Qemajl Osmani
+    </div>
+  </div>
+
+</div>

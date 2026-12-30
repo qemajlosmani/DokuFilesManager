@@ -1,0 +1,288 @@
+.button-list {
+  margin-left: -8px;
+  margin-bottom: -8px;
+
+  .btn {
+    margin-bottom: 8px;
+    margin-left: 8px;
+  }
+}
+
+
+.btn-sm, .btn-group-sm > .btn {
+  --bs-btn-border-radius: 0.30rem !important;
+}
+
+
+button:focus {
+  outline: none;
+}
+
+// ─── Base .btn reset ───────────────────────────────────────────────────────────
+// Strip Bootstrap's hard borders and shadows; apply the action-button geometry
+// and transition so every variant inherits the same feel.
+.btn {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
+
+  i,
+  span {
+    vertical-align: middle;
+  }
+
+  &:focus {
+    box-shadow: none;
+  }
+
+  .icon {
+    svg {
+      width: 1rem;
+      height: 1rem;
+      margin-left: 0.1rem;
+      margin-top: -2px;
+    }
+  }
+}
+
+.btn-sm, .btn-group-sm > .btn {
+  border-radius: 6px;
+}
+
+.btn-lg, .btn-group-lg > .btn {
+  border-radius: 10px;
+}
+
+
+// ─── Solid variant mixin ───────────────────────────────────────────────────────
+// Resting: soft tinted background + matching text colour (action-button style).
+// Hover:   full colour fill + white text.
+@mixin btn-solid-variant($color) {
+  --#{$namespace-prefix}btn-color:               #{$color};
+  --#{$namespace-prefix}btn-bg:                  #{rgba($color, 0.12)};
+  --#{$namespace-prefix}btn-border-color:        transparent;
+  --#{$namespace-prefix}btn-hover-color:         #{$color-white};
+  --#{$namespace-prefix}btn-hover-bg:            #{$color};
+  --#{$namespace-prefix}btn-hover-border-color:  transparent;
+  --#{$namespace-prefix}btn-active-color:        #{$color-white};
+  --#{$namespace-prefix}btn-active-bg:           #{shade-color($color, 10%)};
+  --#{$namespace-prefix}btn-active-border-color: transparent;
+  --#{$namespace-prefix}btn-disabled-color:      #{$color};
+  --#{$namespace-prefix}btn-disabled-bg:         #{rgba($color, 0.12)};
+  --#{$namespace-prefix}btn-disabled-border-color: transparent;
+  box-shadow: none;
+
+  &:hover {
+    box-shadow: 0 2px 8px #{rgba($color, 0.30)};
+  }
+
+  &:active {
+    box-shadow: none;
+  }
+}
+
+.btn-primary   { @include btn-solid-variant($primary); }
+.btn-secondary { @include btn-solid-variant($secondary); }
+.btn-success   { @include btn-solid-variant($success); }
+.btn-info      { @include btn-solid-variant($info); }
+.btn-warning   { @include btn-solid-variant($warning); }
+.btn-danger    { @include btn-solid-variant($danger); }
+
+
+// ─── Outline variant mixin ─────────────────────────────────────────────────────
+// Resting: transparent + coloured border + coloured text.
+// Hover:   full colour fill + white text.
+@mixin btn-outline-variant($color) {
+  --#{$namespace-prefix}btn-color:               #{$color};
+  --#{$namespace-prefix}btn-bg:                  transparent;
+  --#{$namespace-prefix}btn-border-color:        #{rgba($color, 0.50)};
+  --#{$namespace-prefix}btn-hover-color:         #{$color-white};
+  --#{$namespace-prefix}btn-hover-bg:            #{$color};
+  --#{$namespace-prefix}btn-hover-border-color:  #{$color};
+  --#{$namespace-prefix}btn-active-color:        #{$color-white};
+  --#{$namespace-prefix}btn-active-bg:           #{shade-color($color, 10%)};
+  --#{$namespace-prefix}btn-active-border-color: #{shade-color($color, 10%)};
+  --#{$namespace-prefix}btn-disabled-color:      #{$color};
+  --#{$namespace-prefix}btn-disabled-bg:         transparent;
+  --#{$namespace-prefix}btn-disabled-border-color: #{rgba($color, 0.30)};
+  box-shadow: none;
+  border-width: 1px;
+
+  &:hover {
+    box-shadow: 0 2px 8px #{rgba($color, 0.25)};
+  }
+
+  &:active {
+    box-shadow: none;
+  }
+}
+
+.btn-outline-primary   { @include btn-outline-variant($primary); }
+.btn-outline-secondary { @include btn-outline-variant($secondary); }
+.btn-outline-success   { @include btn-outline-variant($success); }
+.btn-outline-info      { @include btn-outline-variant($info); }
+.btn-outline-warning   { @include btn-outline-variant($warning); }
+.btn-outline-danger    { @include btn-outline-variant($danger); }
+
+
+// ─── Soft / Label variants ─────────────────────────────────────────────────────
+@mixin button-variant-soft($bg) {
+  --#{$namespace-prefix}btn-color:               #{$bg};
+  --#{$namespace-prefix}btn-bg:                  #{rgba($bg, 0.15)};
+  --#{$namespace-prefix}btn-border-color:        transparent;
+  --#{$namespace-prefix}btn-hover-color:         #{$color-white};
+  --#{$namespace-prefix}btn-hover-bg:            #{$bg};
+  --#{$namespace-prefix}btn-hover-border-color:  transparent;
+  --#{$namespace-prefix}btn-active-color:        #{$color-white};
+  --#{$namespace-prefix}btn-active-bg:           #{$bg};
+  --#{$namespace-prefix}btn-active-border-color: transparent;
+  --#{$namespace-prefix}btn-disabled-color:      #{$bg};
+  --#{$namespace-prefix}btn-disabled-bg:         #{rgba($bg, 0.15)};
+  --#{$namespace-prefix}btn-disabled-border-color: transparent;
+  box-shadow: none;
+
+  &:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+}
+
+@each $color, $value in $theme-colors {
+  .btn-soft-#{$color} {
+    @include button-variant-soft($value);
+  }
+}
+
+
+// ─── Link button ───────────────────────────────────────────────────────────────
+.btn-link {
+  font-weight: $font-weight-normal;
+  color: $link-color;
+  background-color: transparent;
+
+  &:hover {
+    color: $link-hover-color;
+    text-decoration: $link-hover-decoration;
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  &:focus {
+    text-decoration: $link-hover-decoration;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: $btn-link-disabled-color;
+    pointer-events: none;
+  }
+}
+
+
+// ─── Extra Small size ──────────────────────────────────────────────────────────
+.btn-xs {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  border-radius: $border-radius-sm;
+}
+
+
+// ─── Light / Dark semantic buttons ────────────────────────────────────────────
+.btn-light {
+  --#{$namespace-prefix}btn-color:               var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-bg:                  var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-border-color:        transparent;
+  --#{$namespace-prefix}btn-hover-color:         var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-hover-bg:            var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-hover-border-color:  transparent;
+  --#{$namespace-prefix}btn-disabled-color:      var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-disabled-bg:         var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-disabled-border-color: transparent;
+}
+
+.btn-dark {
+  --#{$namespace-prefix}btn-color:               var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-bg:                  var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-border-color:        transparent;
+  --#{$namespace-prefix}btn-hover-color:         var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-hover-bg:            var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-hover-border-color:  transparent;
+  --#{$namespace-prefix}btn-disabled-color:      var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-disabled-bg:         var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-disabled-border-color: transparent;
+}
+
+.btn-outline-dark {
+  --#{$namespace-prefix}btn-color:               var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-bg:                  transparent;
+  --#{$namespace-prefix}btn-border-color:        var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-hover-color:         var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-hover-bg:            var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-hover-border-color:  var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-active-color:        var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-active-bg:           var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-active-border-color: var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-disabled-color:      var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-disabled-bg:         var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-disabled-border-color: var(--#{$namespace-prefix}dark);
+}
+
+.btn-outline-light {
+  --#{$namespace-prefix}btn-color:               var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-bg:                  transparent;
+  --#{$namespace-prefix}btn-border-color:        var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-hover-color:         var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-hover-bg:            var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-hover-border-color:  var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-active-color:        var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-active-bg:           var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-active-border-color: var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-disabled-color:      var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-disabled-bg:         var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-disabled-border-color: var(--#{$namespace-prefix}light);
+}
+
+.btn-soft-dark {
+  --#{$namespace-prefix}btn-color:               var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-bg:                  var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-border-color:        transparent;
+  --#{$namespace-prefix}btn-hover-color:         var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-hover-bg:            var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-hover-border-color:  transparent;
+  --#{$namespace-prefix}btn-active-color:        var(--#{$namespace-prefix}light);
+  --#{$namespace-prefix}btn-active-bg:           var(--#{$namespace-prefix}dark);
+  --#{$namespace-prefix}btn-active-border-color: transparent;
+}
+
+
+// ─── Dark mode overrides ───────────────────────────────────────────────────────
+html[data-bs-theme="dark"] {
+
+  // Bump resting bg opacity slightly so tinted buttons stay visible on dark surfaces
+  @each $name, $color in (
+    "primary":   $primary,
+    "secondary": $secondary,
+    "success":   $success,
+    "info":      $info,
+    "warning":   $warning,
+    "danger":    $danger
+  ) {
+    .btn-#{$name} {
+      --#{$namespace-prefix}btn-color: #{tint-color($color, 20%)};
+      --#{$namespace-prefix}btn-bg:    #{rgba($color, 0.18)};
+    }
+  }
+
+  .btn-light {
+    --#{$namespace-prefix}btn-active-color:        var(--#{$namespace-prefix}dark);
+    --#{$namespace-prefix}btn-active-bg:           var(--#{$namespace-prefix}border-color);
+    --#{$namespace-prefix}btn-active-border-color: var(--#{$namespace-prefix}border-color);
+  }
+
+  .btn-dark {
+    --#{$namespace-prefix}btn-active-color:        var(--#{$namespace-prefix}light);
+    --#{$namespace-prefix}btn-active-bg:           var(--#{$namespace-prefix}tertiary-color);
+    --#{$namespace-prefix}btn-active-border-color: var(--#{$namespace-prefix}tertiary-color);
+  }
+}

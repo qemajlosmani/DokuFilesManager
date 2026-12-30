@@ -1,0 +1,10 @@
+// The one width where the app switches between the desktop and the phone layout.
+// Keep it equal to MOBILE_QUERY in src/app/core/services/layout.service.ts.
+$mobile-max: 1199.98px;
+
+$mobile-topbar: 56px;
+$mobile-nav: 64px;
+
+// Room for the notch and the home bar. Needs viewport-fit=cover in index.html.
+$safe-top: env(safe-area-inset-top, 0px);
+$safe-bottom: env(safe-area-inset-bottom, 0px);

@@ -1,0 +1,11 @@
+<div class="wrapper">
+  <app-header />
+  <app-sidebar *ngIf="!(layout.isMobile$ | async)"></app-sidebar>
+  <div class="page-content">
+    <app-alert></app-alert>
+    <div class="container-fluid">
+      <router-outlet />
+    </div>
+  </div>
+  <app-mobile-nav *ngIf="layout.isMobile$ | async"></app-mobile-nav>
+</div>

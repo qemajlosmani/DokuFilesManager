@@ -1,0 +1,18 @@
+<div
+  *ngIf="visible"
+  class="ctx-menu"
+  [style.left.px]="x"
+  [style.top.px]="y"
+  (click)="$event.stopPropagation()">
+
+  @for (item of actions; track item.action) {
+    <button
+      class="ctx-item"
+      [class.ctx-item--danger]="item.danger"
+      (click)="select(item)">
+      <lucide-icon [name]="item.icon" strokeWidth="2" size="14" class="ctx-icon"></lucide-icon>
+      {{ item.label }}
+    </button>
+  }
+
+</div>

@@ -1,0 +1,1240 @@
+$namespace-prefix: 'bs-';
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+$primary-font-family:                             "Roboto", -apple-system, blinkmacsystemfont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Droid Sans", "Helvetica Neue", sans-serif;
+$secondary-font-family:                           "Roboto", -apple-system, blinkmacsystemfont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Droid Sans", "Helvetica Neue", sans-serif;
+// $primary-font-family:                             "Public Sans", -apple-system, blinkmacsystemfont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Droid Sans", "Helvetica Neue", sans-serif;
+// $secondary-font-family:                           "Public Sans", -apple-system, blinkmacsystemfont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Droid Sans", "Helvetica Neue", sans-serif;
+
+:root {
+  --dpf-page-title-padding: 40px;
+}
+:root {
+  --dpf-page-title-top-margin: 50px;
+}
+$color-white:    #ffffff;
+$color-gray-lightest: #f8f9fa;
+$color-gray-lighter: #eef2f7;
+$color-gray-light: #d8dfe7;
+$color-gray: #b0b0bb;
+$color-gray-dark: #8486a7;
+$color-gray-darker: #808390;
+$color-gray-darkest: #424e5a;
+$color-gray-ultradark: #36404a;
+$color-gray-nearblack: #212529;
+$color-black:    #000000;
+$color-primary-blue:    #0564E5;
+$color-deep-indigo:  #1E293B;
+$color-accent-purple:  #7f56da;
+$color-accent-pink:    #ff86c8;
+$color-alert-red:     #e84343;
+$color-warn-orange:  #f07800;
+$color-warn-yellow:  #f59e0b;
+$color-success-green:   #22C55E;
+$color-teal:    #040505;
+$color-info-cyan:    #0891B2;
+$primary:       $color-primary-blue;
+$secondary:     $color-gray-darker;
+$color-primary-blue:          $color-primary-blue;
+$color-deep-indigo:        $color-deep-indigo;
+$color-accent-purple:        $color-accent-purple;
+$color-accent-pink:          $color-accent-pink;
+$danger:        $color-alert-red;
+$color-warn-orange:        $color-warn-orange;
+$warning:       $color-warn-orange;
+$success:       $color-success-green;
+$info:          $color-info-cyan;
+$light:         $color-gray-lighter;
+$dark:          $color-gray-nearblack;
+$grays: (
+  "100": $color-gray-lightest,
+  "200": $color-gray-lighter,
+  "300": $color-gray-light,
+  "400": $color-gray,
+  "500": $color-gray-dark,
+  "600": $color-gray-darker,
+  "700": $color-gray-darkest,
+  "800": $color-gray-ultradark,
+  "900": $color-gray-nearblack
+);
+$theme-colors: (
+  "primary":    $primary,
+  "secondary":  $secondary,
+  "success":    $success,
+  "warning":    $warning,
+  "info":       $info,
+  "danger":     $danger,
+  "red":        $color-alert-red,
+  "yellow":     $color-warn-yellow,
+  "green":      $color-success-green,
+  "teal":       $color-teal,
+  "cyan":       $color-info-cyan,
+  "light":      $light,
+  "dark":       $dark
+);
+$colors: (
+  "white":      $color-white,
+  "black":      $color-black,
+  "gray":       $color-gray-darker,
+  "gray-dark":  $color-gray-ultradark
+);
+$min-contrast-ratio:   1.5;
+$color-contrast-dark:      $color-gray-nearblack;
+$color-contrast-light:     $color-white;
+$color-primary-blue-100: tint-color($color-primary-blue, 80%);
+$color-primary-blue-200: tint-color($color-primary-blue, 60%);
+$color-primary-blue-300: tint-color($color-primary-blue, 40%);
+$color-primary-blue-400: tint-color($color-primary-blue, 20%);
+$color-primary-blue-500: $color-primary-blue;
+$color-primary-blue-600: shade-color($color-primary-blue, 20%);
+$color-primary-blue-700: shade-color($color-primary-blue, 40%);
+$color-primary-blue-800: shade-color($color-primary-blue, 60%);
+$color-primary-blue-900: shade-color($color-primary-blue, 80%);
+$color-deep-indigo-100: tint-color($color-deep-indigo, 80%);
+$color-deep-indigo-200: tint-color($color-deep-indigo, 60%);
+$color-deep-indigo-300: tint-color($color-deep-indigo, 40%);
+$color-deep-indigo-400: tint-color($color-deep-indigo, 20%);
+$color-deep-indigo-500: $color-deep-indigo;
+$color-deep-indigo-600: shade-color($color-deep-indigo, 20%);
+$color-deep-indigo-700: shade-color($color-deep-indigo, 40%);
+$color-deep-indigo-800: shade-color($color-deep-indigo, 60%);
+$color-deep-indigo-900: shade-color($color-deep-indigo, 80%);
+$color-accent-purple-100: tint-color($color-accent-purple, 80%);
+$color-accent-purple-200: tint-color($color-accent-purple, 60%);
+$color-accent-purple-300: tint-color($color-accent-purple, 40%);
+$color-accent-purple-400: tint-color($color-accent-purple, 20%);
+$color-accent-purple-500: $color-accent-purple;
+$color-accent-purple-600: shade-color($color-accent-purple, 20%);
+$color-accent-purple-700: shade-color($color-accent-purple, 40%);
+$color-accent-purple-800: shade-color($color-accent-purple, 60%);
+$color-accent-purple-900: shade-color($color-accent-purple, 80%);
+$color-accent-pink-100: tint-color($color-accent-pink, 80%);
+$color-accent-pink-200: tint-color($color-accent-pink, 60%);
+$color-accent-pink-300: tint-color($color-accent-pink, 40%);
+$color-accent-pink-400: tint-color($color-accent-pink, 20%);
+$color-accent-pink-500: $color-accent-pink;
+$color-accent-pink-600: shade-color($color-accent-pink, 20%);
+$color-accent-pink-700: shade-color($color-accent-pink, 40%);
+$color-accent-pink-800: shade-color($color-accent-pink, 60%);
+$color-accent-pink-900: shade-color($color-accent-pink, 80%);
+$color-alert-red-100: tint-color($color-alert-red, 80%);
+$color-alert-red-200: tint-color($color-alert-red, 60%);
+$color-alert-red-300: tint-color($color-alert-red, 40%);
+$color-alert-red-400: tint-color($color-alert-red, 20%);
+$color-alert-red-500: $color-alert-red;
+$color-alert-red-600: shade-color($color-alert-red, 20%);
+$color-alert-red-700: shade-color($color-alert-red, 40%);
+$color-alert-red-800: shade-color($color-alert-red, 60%);
+$color-alert-red-900: shade-color($color-alert-red, 80%);
+$color-warn-orange-100: tint-color($color-warn-orange, 80%);
+$color-warn-orange-200: tint-color($color-warn-orange, 60%);
+$color-warn-orange-300: tint-color($color-warn-orange, 40%);
+$color-warn-orange-400: tint-color($color-warn-orange, 20%);
+$color-warn-orange-500: $color-warn-orange;
+$color-warn-orange-600: shade-color($color-warn-orange, 20%);
+$color-warn-orange-700: shade-color($color-warn-orange, 40%);
+$color-warn-orange-800: shade-color($color-warn-orange, 60%);
+$color-warn-orange-900: shade-color($color-warn-orange, 80%);
+$color-warn-yellow-100: tint-color($color-warn-yellow, 80%);
+$color-warn-yellow-200: tint-color($color-warn-yellow, 60%);
+$color-warn-yellow-300: tint-color($color-warn-yellow, 40%);
+$color-warn-yellow-400: tint-color($color-warn-yellow, 20%);
+$color-warn-yellow-500: $color-warn-yellow;
+$color-warn-yellow-600: shade-color($color-warn-yellow, 20%);
+$color-warn-yellow-700: shade-color($color-warn-yellow, 40%);
+$color-warn-yellow-800: shade-color($color-warn-yellow, 60%);
+$color-warn-yellow-900: shade-color($color-warn-yellow, 80%);
+$color-success-green-100: tint-color($color-success-green, 80%);
+$color-success-green-200: tint-color($color-success-green, 60%);
+$color-success-green-300: tint-color($color-success-green, 40%);
+$color-success-green-400: tint-color($color-success-green, 20%);
+$color-success-green-500: $color-success-green;
+$color-success-green-600: shade-color($color-success-green, 20%);
+$color-success-green-700: shade-color($color-success-green, 40%);
+$color-success-green-800: shade-color($color-success-green, 60%);
+$color-success-green-900: shade-color($color-success-green, 80%);
+$color-teal-100: tint-color($color-teal, 80%);
+$color-teal-200: tint-color($color-teal, 60%);
+$color-teal-300: tint-color($color-teal, 40%);
+$color-teal-400: tint-color($color-teal, 20%);
+$color-teal-500: $color-teal;
+$color-teal-600: shade-color($color-teal, 20%);
+$color-teal-700: shade-color($color-teal, 40%);
+$color-teal-800: shade-color($color-teal, 60%);
+$color-teal-900: shade-color($color-teal, 80%);
+$color-info-cyan-100: tint-color($color-info-cyan, 80%);
+$color-info-cyan-200: tint-color($color-info-cyan, 60%);
+$color-info-cyan-300: tint-color($color-info-cyan, 40%);
+$color-info-cyan-400: tint-color($color-info-cyan, 20%);
+$color-info-cyan-500: $color-info-cyan;
+$color-info-cyan-600: shade-color($color-info-cyan, 20%);
+$color-info-cyan-700: shade-color($color-info-cyan, 40%);
+$color-info-cyan-800: shade-color($color-info-cyan, 60%);
+$color-info-cyan-900: shade-color($color-info-cyan, 80%);
+$color-primary-blues: (
+  "blue-100": $color-primary-blue-100,
+  "blue-200": $color-primary-blue-200,
+  "blue-300": $color-primary-blue-300,
+  "blue-400": $color-primary-blue-400,
+  "blue-500": $color-primary-blue-500,
+  "blue-600": $color-primary-blue-600,
+  "blue-700": $color-primary-blue-700,
+  "blue-800": $color-primary-blue-800,
+  "blue-900": $color-primary-blue-900
+);
+$color-deep-indigos: (
+  "indigo-100": $color-deep-indigo-100,
+  "indigo-200": $color-deep-indigo-200,
+  "indigo-300": $color-deep-indigo-300,
+  "indigo-400": $color-deep-indigo-400,
+  "indigo-500": $color-deep-indigo-500,
+  "indigo-600": $color-deep-indigo-600,
+  "indigo-700": $color-deep-indigo-700,
+  "indigo-800": $color-deep-indigo-800,
+  "indigo-900": $color-deep-indigo-900
+);
+$color-accent-purples: (
+  "purple-100": $color-accent-purple-100,
+  "purple-200": $color-accent-purple-200,
+  "purple-300": $color-accent-purple-300,
+  "purple-400": $color-accent-purple-400,
+  "purple-500": $color-accent-purple-500,
+  "purple-600": $color-accent-purple-600,
+  "purple-700": $color-accent-purple-700,
+  "purple-800": $color-accent-purple-800,
+  "purple-900": $color-accent-purple-900
+);
+$color-accent-pinks: (
+  "pink-100": $color-accent-pink-100,
+  "pink-200": $color-accent-pink-200,
+  "pink-300": $color-accent-pink-300,
+  "pink-400": $color-accent-pink-400,
+  "pink-500": $color-accent-pink-500,
+  "pink-600": $color-accent-pink-600,
+  "pink-700": $color-accent-pink-700,
+  "pink-800": $color-accent-pink-800,
+  "pink-900": $color-accent-pink-900
+);
+$color-alert-reds: (
+  "red-100": $color-alert-red-100,
+  "red-200": $color-alert-red-200,
+  "red-300": $color-alert-red-300,
+  "red-400": $color-alert-red-400,
+  "red-500": $color-alert-red-500,
+  "red-600": $color-alert-red-600,
+  "red-700": $color-alert-red-700,
+  "red-800": $color-alert-red-800,
+  "red-900": $color-alert-red-900
+);
+$color-warn-oranges: (
+  "orange-100": $color-warn-orange-100,
+  "orange-200": $color-warn-orange-200,
+  "orange-300": $color-warn-orange-300,
+  "orange-400": $color-warn-orange-400,
+  "orange-500": $color-warn-orange-500,
+  "orange-600": $color-warn-orange-600,
+  "orange-700": $color-warn-orange-700,
+  "orange-800": $color-warn-orange-800,
+  "orange-900": $color-warn-orange-900
+);
+$color-warn-yellows: (
+  "yellow-100": $color-warn-yellow-100,
+  "yellow-200": $color-warn-yellow-200,
+  "yellow-300": $color-warn-yellow-300,
+  "yellow-400": $color-warn-yellow-400,
+  "yellow-500": $color-warn-yellow-500,
+  "yellow-600": $color-warn-yellow-600,
+  "yellow-700": $color-warn-yellow-700,
+  "yellow-800": $color-warn-yellow-800,
+  "yellow-900": $color-warn-yellow-900
+);
+$color-success-greens: (
+  "green-100": $color-success-green-100,
+  "green-200": $color-success-green-200,
+  "green-300": $color-success-green-300,
+  "green-400": $color-success-green-400,
+  "green-500": $color-success-green-500,
+  "green-600": $color-success-green-600,
+  "green-700": $color-success-green-700,
+  "green-800": $color-success-green-800,
+  "green-900": $color-success-green-900
+);
+$color-teals: (
+  "teal-100": $color-teal-100,
+  "teal-200": $color-teal-200,
+  "teal-300": $color-teal-300,
+  "teal-400": $color-teal-400,
+  "teal-500": $color-teal-500,
+  "teal-600": $color-teal-600,
+  "teal-700": $color-teal-700,
+  "teal-800": $color-teal-800,
+  "teal-900": $color-teal-900
+);
+$color-info-cyans: (
+  "cyan-100": $color-info-cyan-100,
+  "cyan-200": $color-info-cyan-200,
+  "cyan-300": $color-info-cyan-300,
+  "cyan-400": $color-info-cyan-400,
+  "cyan-500": $color-info-cyan-500,
+  "cyan-600": $color-info-cyan-600,
+  "cyan-700": $color-info-cyan-700,
+  "cyan-800": $color-info-cyan-800,
+  "cyan-900": $color-info-cyan-900
+);
+$primary-text-emphasis:   shade-color($primary, 60%);
+$secondary-text-emphasis: shade-color($secondary, 60%);
+$success-text-emphasis:   shade-color($success, 60%);
+$info-text-emphasis:      shade-color($info, 60%);
+$warning-text-emphasis:   shade-color($warning, 60%);
+$danger-text-emphasis:    shade-color($danger, 60%);
+$light-text-emphasis:     $color-gray-darkest;
+$dark-text-emphasis:      $color-gray-darkest;
+$primary-bg-subtle:       tint-color($primary, 80%);
+$secondary-bg-subtle:     tint-color($secondary, 80%);
+$success-bg-subtle:       tint-color($success, 80%);
+$info-bg-subtle:          tint-color($info, 80%);
+$warning-bg-subtle:       tint-color($warning, 80%);
+$danger-bg-subtle:        tint-color($danger, 80%);
+$light-bg-subtle:         mix($color-gray-lightest, $color-white);
+$dark-bg-subtle:          $color-gray;
+$primary-border-subtle:   tint-color($primary, 60%);
+$secondary-border-subtle: tint-color($secondary, 60%);
+$success-border-subtle:   tint-color($success, 60%);
+$info-border-subtle:      tint-color($info, 60%);
+$warning-border-subtle:   tint-color($warning, 60%);
+$danger-border-subtle:    tint-color($danger, 60%);
+$light-border-subtle:     $color-gray-lighter;
+$dark-border-subtle:      $color-gray-dark;
+$escaped-characters: (
+  ("<", "%3c"),
+  (">", "%3e"),
+  ("#", "%23"),
+  ("(", "%28"),
+  (")", "%29"),
+);
+$enable-caret:                false;
+$enable-rounded:              true;
+$enable-shadows:              false;
+$enable-gradients:            false;
+$enable-transitions:          true;
+$enable-reduced-motion:       true;
+$enable-smooth-scroll:        true;
+$enable-grid-classes:         true;
+$enable-container-classes:    true;
+$enable-cssgrid:              true;
+$enable-button-pointers:      true;
+$enable-rfs:                  true;
+$enable-validation-icons:     true;
+$enable-negative-margins:     true;
+$enable-deprecation-messages: true;
+$enable-important-utilities:  true;
+$enable-dark-mode:            true;
+$color-mode-type:             data;
+$gradient: linear-gradient(180deg, rgba($color-white, .15), rgba($color-white, 0));
+$spacer: 1.25rem;
+$spacers: (
+  0: 0,
+  1: $spacer * .25,
+  2: $spacer * .5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+);
+$position-values: (
+  0: 0,
+  50: 50%,
+  100: 100%
+);
+
+$body-bg:                   #f8fafc;
+
+$body-color:                #5d7186;
+$body-text-align:           null;
+$body-dark-bg:              #22282e;
+$body-dark-color:           #aab8c5;
+$body-secondary-color:      $color-gray-darker;
+$body-secondary-bg:         $color-white;
+$body-tertiary-color:       $color-gray-darkest;
+$body-tertiary-bg:          $color-gray-lightest;
+$body-emphasis-color:       rgba($body-color, .75);
+$link-color:                              $color-gray-dark;
+$link-decoration:                         none;
+$link-shade-percentage:                   15%;
+$link-hover-color:                        shade-color($primary, $link-shade-percentage);
+$link-hover-decoration:                   none;
+$stretched-link-pseudo-element:           after;
+$stretched-link-z-index:                  1;
+$icon-link-gap:               .375rem;
+$icon-link-underline-offset:  .25em;
+$icon-link-icon-size:         1em;
+$icon-link-icon-transition:   .2s ease-in-out transform;
+$icon-link-icon-transform:    translate3d(.25em, 0, 0);
+$paragraph-margin-bottom:   1rem;
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+@include _assert-ascending($grid-breakpoints, "$grid-breakpoints");
+@include _assert-starts-at-zero($grid-breakpoints, "$grid-breakpoints");
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+);
+@include _assert-ascending($container-max-widths, "$container-max-widths");
+$grid-columns:                12;
+$grid-gutter-width:           $spacer;
+$grid-row-columns:            6;
+$gutters: $spacers;
+$container-padding-x: $grid-gutter-width * 1;
+$border-width:                1px;
+$border-widths: (
+  1: 1px,
+  2: 2px,
+  3: 3px,
+  4: 4px,
+  5: 5px
+);
+$border-style:                solid;
+$border-color:                #eaedf1;
+$border-color-translucent:    rgba($color-black, .175);
+$border-radius:               .25rem;
+$border-radius-sm:            .15rem;
+$border-radius-lg:            .5rem;
+$border-radius-xl:             1rem;
+$border-radius-xxl:           2rem;
+$border-radius-pill:          50rem;
+$border-radius-2xl:           $border-radius-xxl;
+//$box-shadow:                                0px 3px 4px 0px rgba(0, 0, 0, 0.03);
+$box-shadow:                                0 0.1875rem 0.75rem 0 rgba(47, 43, 61, 0.048);
+$box-shadow-sm:                             0 .125rem .25rem rgba($color-black, .075);
+$box-shadow-lg:                             0 5px 10px rgba(30, 32, 37, 0.12);
+$box-shadow-inset:                          inset 0 1px 2px rgba($color-black, .075);
+$component-active-color:      $color-white;
+$component-active-bg:         $primary;
+$focus-ring-width:      .15rem;
+$focus-ring-opacity:    .25;
+$focus-ring-color:      rgba($primary, $focus-ring-opacity);
+$focus-ring-blur:       0;
+$focus-ring-box-shadow: 0 0 $focus-ring-blur $focus-ring-width $focus-ring-color;
+$caret-width:                 .3em;
+$caret-vertical-align:        $caret-width * .85;
+$caret-spacing:               $caret-width * .85;
+$transition-base:             all .2s ease-in-out;
+$transition-fade:             opacity .15s linear;
+$transition-collapse:         height .35s ease;
+$transition-collapse-width:   width .35s ease;
+$aspect-ratios: (
+  "1x1": 100%,
+  "4x3": calc(3 / 4 * 100%),
+  "16x9": calc(9 / 16 * 100%),
+  "21x9": calc(9 / 21 * 100%)
+);
+$font-family-sans-serif:      $primary-font-family;
+$font-family-monospace:       SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+$font-family-base:            var(--#{$namespace-prefix}font-sans-serif);
+$font-family-code:            var(--#{$namespace-prefix}font-monospace);
+$font-size-root:              null;
+$font-size-base:              0.8125rem;
+$font-size-sm:                $font-size-base * 0.9;
+$font-size-lg:                1rem;
+$font-weight-lighter:         lighter;
+$font-weight-light:           300;
+$font-weight-normal:          400;
+$font-weight-medium:          500;
+$font-weight-semibold:        600;
+$font-weight-bold:            700;
+$font-weight-bolder:          bolder;
+$font-weight-base:            $font-weight-normal;
+$line-height-base:            1.5;
+$line-height-sm:              1.25;
+$line-height-lg:              2;
+$h1-font-size:                2.25rem;
+$h2-font-size:                1.875rem;
+$h3-font-size:                1.5rem;
+$h4-font-size:                1.125rem;
+$h5-font-size:                0.9375rem;
+$h6-font-size:                0.75rem;
+$font-sizes: (
+  1: $h1-font-size,
+  2: $h2-font-size,
+  3: $h3-font-size,
+  4: $h4-font-size,
+  5: $h5-font-size,
+  6: $h6-font-size
+);
+$headings-margin-bottom:      10px;
+$headings-font-family:        $secondary-font-family;
+$headings-font-style:         null;
+$headings-font-weight:        500;
+$headings-line-height:        1.1;
+$headings-color:              var(--#{$namespace-prefix}headings-color);
+$display-font-sizes: (
+  1: 5rem,
+  2: 4.5rem,
+  3: 4rem,
+  4: 3.5rem,
+  5: 3rem,
+  6: 2.5rem
+);
+$display-font-family: null;
+$display-font-style:  null;
+$display-font-weight: 300;
+$display-line-height: $headings-line-height;
+$lead-font-size:              $font-size-base * 1.25;
+$lead-font-weight:            300;
+$small-font-size:             0.75rem;
+$sub-sup-font-size:           .75em;
+$text-muted:                  var(--#{$namespace-prefix}secondary-color);
+$initialism-font-size:        $small-font-size;
+$blockquote-margin-y:         $spacer;
+$blockquote-font-size:        $font-size-base * 1.25;
+$blockquote-footer-color:     var(--#{$namespace-prefix}tertiary-color);
+$blockquote-footer-font-size: $small-font-size;
+$hr-margin-y:                 $spacer * 0.667;
+$hr-color:                    inherit;
+$hr-bg-color:                 null;
+$hr-height:                   null;
+$hr-border-color:             var(--#{$namespace-prefix}border-color);
+$hr-border-width:             var(--#{$namespace-prefix}border-width);
+$hr-opacity:                  1;
+$vr-border-width:             var(--#{$namespace-prefix}border-width);
+$legend-margin-bottom:        .5rem;
+$legend-font-size:            $spacer;
+$legend-font-weight:          null;
+$dt-font-weight:              $font-weight-bold;
+$list-inline-padding:         .5rem;
+$mark-padding:                .1875em;
+$mark-color:                  $body-color;
+$mark-bg:                     $color-warn-yellow-100;
+$table-cell-padding-y:        .85rem;
+$table-cell-padding-x:        .85rem;
+$table-cell-padding-y-sm:     .5rem;
+$table-cell-padding-x-sm:     .5rem;
+$table-cell-vertical-align:   top;
+$table-color:                 var(--#{$namespace-prefix}body-color);
+$table-bg:                    transparent;
+$table-accent-bg:             transparent;
+$table-th-font-weight:        null;
+$table-striped-color:         $table-color;
+$table-striped-bg-factor:     0.02;
+$table-striped-bg:            rgba(var(--#{$namespace-prefix}black-rgb), $table-striped-bg-factor);
+$table-active-color:          $table-color;
+$table-active-bg-factor:      0.02;
+$table-active-bg:             rgba(var(--#{$namespace-prefix}black-rgb), $table-active-bg-factor);
+$table-hover-color:           $table-color;
+$table-hover-bg-factor:       0.02;
+$table-hover-bg:              rgba(var(--#{$namespace-prefix}black-rgb), $table-hover-bg-factor);
+$table-border-factor:         .1;
+$table-border-width:          var(--#{$namespace-prefix}border-width);
+$table-border-color:          var(--#{$namespace-prefix}border-color);
+$table-striped-order:         odd;
+$table-striped-columns-order: even;
+$table-group-separator-color: currentcolor;
+$table-caption-color:         var(--#{$namespace-prefix}secondary-color);
+$table-bg-scale:              -80%;
+$table-variants: (
+  "primary":    shift-color($primary, $table-bg-scale),
+  "secondary":  shift-color($secondary, $table-bg-scale),
+  "success":    shift-color($success, $table-bg-scale),
+  "info":       shift-color($info, $table-bg-scale),
+  "warning":    shift-color($warning, $table-bg-scale),
+  "danger":     shift-color($danger, $table-bg-scale),
+  "light":      $light,
+  "dark":       $dark,
+);
+$input-btn-padding-y:         .5rem;
+$input-btn-padding-x:         1rem;
+$input-btn-font-family:       null;
+$input-btn-font-size:         $font-size-base;
+$input-btn-line-height:       $line-height-base;
+$input-btn-focus-width:         $focus-ring-width;
+$input-btn-focus-color-opacity: $focus-ring-opacity;
+$input-btn-focus-color:         $focus-ring-color;
+$input-btn-focus-blur:          $focus-ring-blur;
+$input-btn-focus-box-shadow:    $focus-ring-box-shadow;
+$input-btn-padding-y-sm:      .348rem;
+$input-btn-padding-x-sm:      $spacer * .5;
+$input-btn-font-size-sm:      $font-size-sm;
+$input-btn-padding-y-lg:      .625rem;
+$input-btn-padding-x-lg:      $spacer;
+$input-btn-font-size-lg:      $font-size-lg;
+$input-btn-border-width:      var(--#{$namespace-prefix}border-width);
+$btn-color:                   var(--#{$namespace-prefix}body-color);
+$btn-padding-y:               $input-btn-padding-y;
+$btn-padding-x:               $input-btn-padding-x;
+$btn-font-family:             $input-btn-font-family;
+$btn-font-size:               $input-btn-font-size;
+$btn-line-height:             $input-btn-line-height;
+$btn-white-space:             null;
+$btn-padding-y-sm:            $input-btn-padding-y-sm;
+$btn-padding-x-sm:            $input-btn-padding-x-sm;
+$btn-font-size-sm:            $input-btn-font-size-sm;
+$btn-padding-y-lg:            $input-btn-padding-y-lg;
+$btn-padding-x-lg:            $input-btn-padding-x-lg;
+$btn-font-size-lg:            $input-btn-font-size-lg;
+$btn-border-width:            $input-btn-border-width;
+$btn-font-weight:             $font-weight-medium;
+$btn-box-shadow:              0px 2px 6px 0px;
+$btn-focus-width:             $input-btn-focus-width;
+$btn-focus-box-shadow:        $input-btn-focus-box-shadow;
+$btn-disabled-opacity:        .65;
+$btn-active-box-shadow:       inset 0 3px 5px #{rgba($color-black, .125)};
+$btn-link-color:              var(--#{$namespace-prefix}link-color);
+$btn-link-hover-color:        var(--#{$namespace-prefix}link-hover-color);
+$btn-link-disabled-color:     $color-gray-darker;
+$btn-link-focus-shadow-rgb:   to-rgb(mix(color-contrast($link-color), $link-color, 15%));
+$btn-border-radius:           $border-radius;
+$btn-border-radius-sm:        $border-radius-sm;
+$btn-border-radius-lg:        $border-radius-lg;
+$btn-transition:              color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+$btn-hover-bg-shade-amount:       10%;
+$btn-hover-bg-tint-amount:        10%;
+$btn-hover-border-shade-amount:   10%;
+$btn-hover-border-tint-amount:    10%;
+$btn-active-bg-shade-amount:      20%;
+$btn-active-bg-tint-amount:       20%;
+$btn-active-border-shade-amount:  25%;
+$btn-active-border-tint-amount:   10%;
+$form-text-margin-top:                  .25rem;
+$form-text-font-size:                   $font-size-base;
+$form-text-font-style:                  null;
+$form-text-font-weight:                 null;
+$form-text-color:                       $text-muted;
+$form-label-margin-bottom:              .4rem;
+$form-label-font-size:                  $font-size-base;
+$form-label-font-style:                 null;
+$form-label-font-weight:                $font-weight-medium;
+$form-label-color:                      var(--#{$namespace-prefix}body-color);
+$input-padding-y:                       $btn-padding-y;
+$input-padding-x:                       $btn-padding-x;
+$input-font-family:                     $input-btn-font-family;
+$input-font-size:                       $input-btn-font-size;
+$input-font-weight:                     $font-weight-base;
+$input-line-height:                     $input-btn-line-height;
+$input-padding-y-sm:                    $input-btn-padding-y-sm;
+$input-padding-x-sm:                    $input-btn-padding-x-sm;
+$input-font-size-sm:                    $input-btn-font-size-sm;
+$input-padding-y-lg:                    $input-btn-padding-y-lg;
+$input-padding-x-lg:                    $input-btn-padding-x-lg;
+$input-font-size-lg:                    $input-btn-font-size-lg;
+$input-bg:                              var(--#{$namespace-prefix}secondary-bg);
+$input-disabled-bg:                     var(--#{$namespace-prefix}body-bg);
+$input-disabled-border-color:           null;
+$input-color:                           var(--#{$namespace-prefix}body-color);
+$input-border-color:                    var(--#{$namespace-prefix}input-border-color);
+$input-border-width:                    $input-btn-border-width;
+$input-box-shadow:                      $box-shadow-inset;
+$input-border-radius:                   $border-radius;
+$input-border-radius-sm:                $border-radius-sm;
+$input-border-radius-lg:                $border-radius-lg;
+$input-focus-bg:                        $input-bg;
+$input-focus-border-color:              var(--#{$namespace-prefix}input-focus-border-color);
+$input-focus-color:                     $input-color;
+$input-focus-width:                     $input-btn-focus-width;
+$input-focus-box-shadow:                none;
+$input-placeholder-color:               var(--#{$namespace-prefix}primary-color);
+$input-plaintext-color:                 var(--#{$namespace-prefix}body-color);
+$input-height-border:                   calc($input-border-width * 2);
+$input-height-inner:                    add($input-line-height * 1em, $input-padding-y * 2);
+$input-height-inner-half:               add($input-line-height * .5em, $input-padding-y);
+$input-height-inner-quarter:            add($input-line-height * .25em, $input-padding-y * .5);
+$input-height:                          add($input-line-height * 1em, add($input-padding-y * 2, $input-height-border, false));
+$input-height-sm:                       add($input-line-height * 1em, add($input-padding-y-sm * 2, $input-height-border, false));
+$input-height-lg:                       add($input-line-height * 1em, add($input-padding-y-lg * 2, $input-height-border, false));
+$input-transition:                      border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+$form-color-width:                      3rem;
+$form-check-input-width:                  1.112em;
+$form-check-min-height:                   $font-size-base * $line-height-base;
+$form-check-padding-start:                $form-check-input-width + .5em;
+$form-check-margin-bottom:                0;
+$form-check-label-color:                  null;
+$form-check-label-cursor:                 null;
+$form-check-transition:                   null;
+$form-check-input-active-filter:          brightness(90%);
+$form-check-input-bg:                     var(--#{$namespace-prefix}secondary-bg);
+$form-check-input-border:                 var(--#{$namespace-prefix}border-width) solid var(--#{$namespace-prefix}border-color-translucent);
+$form-check-input-border-radius:          .25em;
+$form-check-radio-border-radius:          50%;
+$form-check-input-focus-border:           $input-focus-border-color;
+$form-check-input-focus-box-shadow:       $input-btn-focus-box-shadow;
+$form-check-input-checked-color:          $component-active-color;
+$form-check-input-checked-bg-color:       $component-active-bg;
+$form-check-input-checked-border-color:   $form-check-input-checked-bg-color;
+$form-check-input-indeterminate-color:          $component-active-color;
+$form-check-input-indeterminate-bg-color:       $component-active-bg;
+$form-check-input-indeterminate-border-color:   $form-check-input-indeterminate-bg-color;
+$form-check-input-disabled-opacity:        .5;
+$form-check-label-disabled-opacity:        $form-check-input-disabled-opacity;
+$form-check-btn-check-disabled-opacity:    $btn-disabled-opacity;
+$form-check-inline-margin-end:    1rem;
+$form-switch-color:               rgba($color-black, .25);
+$form-switch-width:               2em;
+$form-switch-padding-start:       $form-switch-width + .5em;
+$form-switch-border-radius:       $form-switch-width;
+$form-switch-transition:          background-position .15s ease-in-out;
+$input-group-addon-padding-y:           $input-padding-y;
+$input-group-addon-padding-x:           $input-padding-x;
+$input-group-addon-font-weight:         $input-font-weight;
+$input-group-addon-color:               $input-color;
+$input-group-addon-bg:                  var(--#{$namespace-prefix}tertiary-bg);
+$input-group-addon-border-color:        $input-border-color;
+$form-select-padding-y:             $input-padding-y;
+$form-select-padding-x:             $input-padding-x;
+$form-select-font-family:           $input-font-family;
+$form-select-font-size:             $input-font-size;
+$form-select-indicator-padding:     $form-select-padding-x * 3;
+$form-select-font-weight:           $input-font-weight;
+$form-select-line-height:           $input-line-height;
+$form-select-color:                 $input-color;
+$form-select-bg:                    $input-bg;
+$form-select-disabled-color:        null;
+$form-select-disabled-bg:           $input-disabled-bg;
+$form-select-disabled-border-color: $input-disabled-border-color;
+$form-select-bg-position:           right $form-select-padding-x center;
+$form-select-bg-size:               14px 10px;
+$form-select-indicator-color:       $color-gray-ultradark;
+$form-select-feedback-icon-position:    center right $form-select-indicator-padding;
+$form-select-feedback-icon-size:        $input-height-inner-half $input-height-inner-half;
+$form-select-border-width:        $input-border-width;
+$form-select-border-color:        $input-border-color;
+$form-select-border-radius:       $input-border-radius;
+$form-select-box-shadow:          $box-shadow-inset;
+$form-select-focus-border-color:  $input-focus-border-color;
+$form-select-focus-width:         $input-focus-width;
+$form-select-focus-box-shadow:    none;
+$form-select-padding-y-sm:        $input-padding-y-sm;
+$form-select-padding-x-sm:        $input-padding-x-sm;
+$form-select-font-size-sm:        $input-font-size-sm;
+$form-select-border-radius-sm:    $input-border-radius-sm;
+$form-select-padding-y-lg:        $input-padding-y-lg;
+$form-select-padding-x-lg:        $input-padding-x-lg;
+$form-select-font-size-lg:        $input-font-size-lg;
+$form-select-border-radius-lg:    $input-border-radius-lg;
+$form-select-transition:          $input-transition;
+$form-range-track-width:          100%;
+$form-range-track-height:         .5rem;
+$form-range-track-cursor:         pointer;
+$form-range-track-bg:             var(--#{$namespace-prefix}tertiary-bg);
+$form-range-track-border-radius:  1rem;
+$form-range-track-box-shadow:     var(--#{$namespace-prefix}box-shadow-inset);
+$form-range-thumb-width:                   1rem;
+$form-range-thumb-height:                  $form-range-thumb-width;
+$form-range-thumb-bg:                      $component-active-bg;
+$form-range-thumb-border:                  0;
+$form-range-thumb-border-radius:           $border-radius-lg;
+$form-range-thumb-box-shadow:              0 .1rem .25rem rgba($color-black, .1);
+$form-range-thumb-focus-box-shadow:        0 0 0 1px $body-bg, $input-focus-box-shadow;
+$form-range-thumb-focus-box-shadow-width:  $input-focus-width;
+$form-range-thumb-active-bg:               tint-color($component-active-bg, 70%);
+$form-range-thumb-disabled-bg:             var(--#{$namespace-prefix}secondary-color);
+$form-range-thumb-transition:              background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+$form-file-button-color:          $input-color;
+$form-file-button-bg:             var(--#{$namespace-prefix}tertiary-bg);
+$form-file-button-hover-bg:       var(--#{$namespace-prefix}secondary-bg);
+$form-floating-height:                  add(3.5rem, $input-height-border);
+$form-floating-line-height:             1.25;
+$form-floating-padding-x:               $input-padding-x;
+$form-floating-padding-y:               1rem;
+$form-floating-input-padding-t:         1.625rem;
+$form-floating-input-padding-b:         .625rem;
+$form-floating-label-height:            1.875em;
+$form-floating-label-opacity:           .65;
+$form-floating-label-transform:         scale(.85) translateY(-.5rem) translateX(.15rem);
+$form-floating-label-disabled-color:    $color-gray-darker;
+$form-floating-transition:              opacity .1s ease-in-out, transform .1s ease-in-out;
+$form-feedback-margin-top:          $form-text-margin-top;
+$form-feedback-font-size:           $form-text-font-size;
+$form-feedback-font-style:          $form-text-font-style;
+$form-feedback-valid-color:         $success;
+$form-feedback-invalid-color:       $danger;
+$form-valid-color:                  $form-feedback-valid-color;
+$form-valid-border-color:           $form-feedback-valid-color;
+$form-invalid-color:                $form-feedback-invalid-color;
+$form-invalid-border-color:         $form-feedback-invalid-color;
+$form-validation-states: (
+  "valid": (
+    "color": var(--#{$namespace-prefix}form-valid-color),
+    "icon": $form-feedback-icon-valid,
+    "tooltip-color": #fff,
+    "tooltip-bg-color": var(--#{$namespace-prefix}success),
+    "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba(var(--#{$namespace-prefix}success-rgb), $input-btn-focus-color-opacity),
+    "border-color": var(--#{$namespace-prefix}form-valid-border-color),
+  ),
+  "invalid": (
+    "color": var(--#{$namespace-prefix}form-invalid-color),
+    "icon": $form-feedback-icon-invalid,
+    "tooltip-color": #fff,
+    "tooltip-bg-color": var(--#{$namespace-prefix}danger),
+    "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba(var(--#{$namespace-prefix}danger-rgb), $input-btn-focus-color-opacity),
+    "border-color": var(--#{$namespace-prefix}form-invalid-border-color),
+  )
+);
+$zindex-dropdown:                   1000;
+$zindex-sticky:                     1020;
+$zindex-fixed:                      1030;
+$zindex-offcanvas-backdrop:         1040;
+$zindex-offcanvas:                  1045;
+$zindex-modal-backdrop:             1050;
+$zindex-modal:                      1055;
+$zindex-popover:                    1070;
+$zindex-tooltip:                    1080;
+$zindex-toast:                      1090;
+$zindex-levels: (
+  n1: -1,
+  0: 0,
+  1: 1,
+  2: 2,
+  3: 3
+);
+$nav-link-padding-y:                .5rem;
+$nav-link-padding-x:                1rem;
+$nav-link-font-size:                null;
+$nav-link-font-weight:              null;
+$nav-link-color:                    var(--#{$namespace-prefix}link-color);
+$nav-link-hover-color:              var(--#{$namespace-prefix}link-hover-color);
+$nav-link-transition:               color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out;
+$nav-link-disabled-color:           var(--#{$namespace-prefix}secondary-color);
+$nav-link-focus-box-shadow:         $focus-ring-box-shadow;
+$nav-tabs-border-color:             var(--#{$namespace-prefix}border-color);
+$nav-tabs-border-width:             0px;
+$nav-tabs-border-radius:            var(--#{$namespace-prefix}border-radius);
+$nav-tabs-link-hover-border-color:  var(--#{$namespace-prefix}secondary-bg) var(--#{$namespace-prefix}secondary-bg) $nav-tabs-border-color;
+$nav-tabs-link-active-color:        var(--#{$namespace-prefix}primary);
+$nav-tabs-link-active-bg:           var(--#{$namespace-prefix}secondary-bg);
+$nav-tabs-link-active-border-color: var(--#{$namespace-prefix}border-color) var(--#{$namespace-prefix}border-color) $nav-tabs-link-active-bg;
+$nav-pills-border-radius:           $border-radius;
+$nav-pills-link-active-color:       $component-active-color;
+$nav-pills-link-active-bg:          $component-active-bg;
+$nav-underline-gap:                 1rem;
+$nav-underline-border-width:        .125rem;
+$nav-underline-link-active-color:   var(--#{$namespace-prefix}emphasis-color);
+$navbar-padding-y:                  $spacer * .5;
+$navbar-padding-x:                  null;
+$navbar-nav-link-padding-x:         .5rem;
+$navbar-brand-font-size:            $font-size-lg;
+$nav-link-height:                   $font-size-base * $line-height-base + $nav-link-padding-y * 2;
+$navbar-brand-height:               $navbar-brand-font-size * $line-height-base;
+$navbar-brand-padding-y:            ($nav-link-height - $navbar-brand-height) * 0.5;
+$navbar-brand-margin-end:           1rem;
+$navbar-toggler-padding-y:          .25rem;
+$navbar-toggler-padding-x:          .75rem;
+$navbar-toggler-font-size:          $font-size-lg;
+$navbar-toggler-border-radius:      $btn-border-radius;
+$navbar-toggler-focus-width:        $btn-focus-width;
+$navbar-toggler-transition:         box-shadow .15s ease-in-out;
+$navbar-light-color:                rgba(var(--#{$namespace-prefix}emphasis-color-rgb), .65);
+$navbar-light-hover-color:          rgba(var(--#{$namespace-prefix}emphasis-color-rgb), .8);
+$navbar-light-active-color:         rgba(var(--#{$namespace-prefix}emphasis-color-rgb), 1);
+$navbar-light-disabled-color:       rgba(var(--#{$namespace-prefix}emphasis-color-rgb), .3);
+$navbar-light-icon-color:           rgba($body-color, .75);
+$navbar-light-toggler-border-color: rgba(var(--#{$namespace-prefix}emphasis-color-rgb), .15);
+$navbar-light-brand-color:          $navbar-light-active-color;
+$navbar-light-brand-hover-color:    $navbar-light-active-color;
+$navbar-dark-color:                 rgba($color-white, .55);
+$navbar-dark-hover-color:           rgba($color-white, .75);
+$navbar-dark-active-color:          $color-white;
+$navbar-dark-disabled-color:        rgba($color-white, .25);
+$navbar-dark-icon-color:            $navbar-dark-color;
+$navbar-dark-toggler-border-color:  rgba($color-white, .1);
+$navbar-dark-brand-color:           $navbar-dark-active-color;
+$navbar-dark-brand-hover-color:     $navbar-dark-active-color;
+$dropdown-min-width:                10rem;
+$dropdown-padding-x:                0;
+$dropdown-padding-y:                .25rem;
+$dropdown-spacer:                   .125rem;
+$dropdown-font-size:                $font-size-base;
+$dropdown-color:                    var(--#{$namespace-prefix}body-color);
+$dropdown-bg:                       var(--#{$namespace-prefix}secondary-bg);
+$dropdown-border-color:             var(--#{$namespace-prefix}border-color);
+$dropdown-border-radius:            $border-radius-sm;
+$dropdown-border-width:             var(--#{$namespace-prefix}border-width);
+$dropdown-inner-border-radius:      calc($dropdown-border-radius - $dropdown-border-width);
+$dropdown-divider-bg:               $dropdown-border-color;
+$dropdown-divider-margin-y:         $spacer * .5;
+$dropdown-box-shadow:               var(--#{$namespace-prefix}box-shadow);
+$dropdown-link-color:               var(--#{$namespace-prefix}body-color);
+$dropdown-link-hover-color:         var(--#{$namespace-prefix}body-color);
+$dropdown-link-hover-bg:            var(--#{$namespace-prefix}tertiary-bg);
+$dropdown-link-active-color:        var(--#{$namespace-prefix}body-color);
+$dropdown-link-active-bg:           var(--#{$namespace-prefix}tertiary-bg);
+$dropdown-link-disabled-color:      var(--#{$namespace-prefix}emphasis-color);
+$dropdown-item-padding-y:           $spacer * .25;
+$dropdown-item-padding-x:           $spacer;
+$dropdown-header-color:             inherit;
+$dropdown-header-padding-x:         $dropdown-item-padding-x * .75;
+$dropdown-header-padding-y:         $dropdown-padding-y * 2;
+$dropdown-header-padding:           $dropdown-header-padding-y $dropdown-header-padding-x;
+$dropdown-dark-color:               $color-gray-light;
+$dropdown-dark-bg:                  $color-gray-ultradark;
+$dropdown-dark-border-color:        $dropdown-border-color;
+$dropdown-dark-divider-bg:          $dropdown-divider-bg;
+$dropdown-dark-box-shadow:          null;
+$dropdown-dark-link-color:          $dropdown-dark-color;
+$dropdown-dark-link-hover-color:    $color-white;
+$dropdown-dark-link-hover-bg:       rgba($color-white, .15);
+$dropdown-dark-link-active-color:   $dropdown-link-active-color;
+$dropdown-dark-link-active-bg:      $dropdown-link-active-bg;
+$dropdown-dark-link-disabled-color: $color-gray-dark;
+$dropdown-dark-header-color:        $color-gray-dark;
+$pagination-padding-y:              .375rem;
+$pagination-padding-x:              .75rem;
+$pagination-padding-y-sm:           .25rem;
+$pagination-padding-x-sm:           .5rem;
+$pagination-padding-y-lg:           .75rem;
+$pagination-padding-x-lg:           1.5rem;
+$pagination-font-size:              $font-size-base;
+$pagination-color:                  var(--#{$namespace-prefix}tertiary-color);
+$pagination-bg:                     var(--#{$namespace-prefix}secondary-bg);
+$pagination-border-radius:          var(--#{$namespace-prefix}border-radius);
+$pagination-border-width:           var(--#{$namespace-prefix}border-width);
+$pagination-margin-start:           calc(#{$pagination-border-width} * -1);
+$pagination-border-color:           var(--#{$namespace-prefix}border-color);
+$pagination-focus-color:            var(--#{$namespace-prefix}link-hover-color);
+$pagination-focus-bg:               var(--#{$namespace-prefix}secondary-bg);
+$pagination-focus-box-shadow:       none;
+$pagination-focus-outline:          0;
+$pagination-hover-color:            var(--#{$namespace-prefix}link-hover-color);
+$pagination-hover-bg:               var(--#{$namespace-prefix}tertiary-bg);
+$pagination-hover-border-color:     var(--#{$namespace-prefix}border-color);
+$pagination-active-color:           $component-active-color;
+$pagination-active-bg:              $component-active-bg;
+$pagination-active-border-color:    $component-active-bg;
+$pagination-disabled-color:         var(--#{$namespace-prefix}secondary-color);
+$pagination-disabled-bg:            var(--#{$namespace-prefix}secondary-bg);
+$pagination-disabled-border-color:  var(--#{$namespace-prefix}border-color);
+$pagination-transition:              color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+$pagination-border-radius-sm:       var(--#{$namespace-prefix}border-radius-sm);
+$pagination-border-radius-lg:       var(--#{$namespace-prefix}border-radius-lg);
+$placeholder-opacity-max:           .5;
+$placeholder-opacity-min:           .2;
+$card-spacer-y:                     $spacer;
+$card-spacer-x:                     $spacer;
+$card-title-spacer-y:               $spacer * .5;
+$card-title-color:                  var(--#{$namespace-prefix}headings-color);
+$card-subtitle-color:               null;
+$card-border-width:                 var(--#{$namespace-prefix}border-width);
+$card-border-radius:                $border-radius;
+$card-border-color:                 var(--#{$namespace-prefix}border-color);
+$card-border-radius:                var(--#{$namespace-prefix}border-radius);
+$card-box-shadow:                   var(--#{$namespace-prefix}box-shadow);
+$card-inner-border-radius:          subtract($card-border-radius, $card-border-width);
+$card-cap-padding-y:                $card-spacer-y * .75;
+$card-cap-padding-x:                $card-spacer-x;
+$card-cap-bg:                       transparent;
+$card-cap-color:                    null;
+$card-height:                       null;
+$card-color:                        null;
+$card-bg:                           var(--#{$namespace-prefix}secondary-bg);
+$card-img-overlay-padding:          $spacer;
+$card-group-margin:                 $grid-gutter-width * .5;
+$accordion-padding-y:                     1rem;
+$accordion-padding-x:                     1.25rem;
+$accordion-color:                         var(--#{$namespace-prefix}body-color);
+$accordion-bg:                            var(--#{$namespace-prefix}secondary-bg);
+$accordion-border-width:                  var(--#{$namespace-prefix}border-width);
+$accordion-border-color:                  var(--#{$namespace-prefix}border-color);
+$accordion-border-radius:                 var(--#{$namespace-prefix}border-radius);
+$accordion-inner-border-radius:           subtract($accordion-border-radius, $accordion-border-width);
+$accordion-body-padding-y:                $accordion-padding-y;
+$accordion-body-padding-x:                $accordion-padding-x;
+$accordion-button-padding-y:              $accordion-padding-y;
+$accordion-button-padding-x:              $accordion-padding-x;
+$accordion-button-color:                  var(--#{$namespace-prefix}body-color);
+$accordion-button-bg:                     var(--#{$namespace-prefix}accordion-bg);
+$accordion-transition:                    $btn-transition, border-radius .15s ease;
+$accordion-button-active-bg:              var(--#{$namespace-prefix}tertiary-bg);
+$accordion-button-active-color:           var(--#{$namespace-prefix}primary);
+$accordion-button-focus-border-color:     $input-focus-border-color;
+$accordion-button-focus-box-shadow:       none;
+$accordion-icon-width:                    1rem;
+$accordion-icon-color:                    $accordion-color;
+$accordion-icon-active-color:             $accordion-button-active-color;
+$accordion-icon-transition:               transform .2s ease-in-out;
+$accordion-icon-transform:                rotate(-180deg);
+$tooltip-font-size:                 $font-size-sm;
+$tooltip-max-width:                 200px;
+$tooltip-color:                     var(--#{$namespace-prefix}body-bg);
+$tooltip-bg:                        var(--#{$namespace-prefix}body-color);
+$tooltip-border-radius:             var(--#{$namespace-prefix}border-radius);
+$tooltip-opacity:                   1;
+$tooltip-padding-y:                 $spacer * .25;
+$tooltip-padding-x:                 $spacer * .5;
+$tooltip-margin:                    null;
+$tooltip-arrow-width:               .8rem;
+$tooltip-arrow-height:              .4rem;
+$tooltip-arrow-color:               null;
+$form-feedback-tooltip-padding-y:     $tooltip-padding-y;
+$form-feedback-tooltip-padding-x:     $tooltip-padding-x;
+$form-feedback-tooltip-font-size:     $tooltip-font-size;
+$form-feedback-tooltip-line-height:   $line-height-base;
+$form-feedback-tooltip-opacity:       $tooltip-opacity;
+$form-feedback-tooltip-border-radius: $tooltip-border-radius;
+$popover-font-size:                 $font-size-sm;
+$popover-bg:                        var(--#{$namespace-prefix}secondary-bg);
+$popover-max-width:                 276px;
+$popover-border-width:              var(--#{$namespace-prefix}border-width);
+$popover-border-color:              var(--#{$namespace-prefix}border-color);
+$popover-border-radius:             var(--#{$namespace-prefix}border-radius-lg);
+$popover-inner-border-radius:       calc($popover-border-radius - $popover-border-width);
+$popover-box-shadow:                $box-shadow;
+$popover-header-font-size:          $font-size-base;
+$popover-header-bg:                 var(--#{$namespace-prefix}tertiary-bg);
+$popover-header-color:              $headings-color;
+$popover-header-padding-y:          .7rem;
+$popover-header-padding-x:          .8rem;
+$popover-body-color:                var(--#{$namespace-prefix}body-color);
+$popover-body-padding-y:            $popover-header-padding-y;
+$popover-body-padding-x:            $popover-header-padding-x;
+$popover-arrow-width:               1rem;
+$popover-arrow-height:              .5rem;
+$popover-arrow-color:               $popover-bg;
+$popover-arrow-outer-color:         var(--#{$namespace-prefix}border-color);
+$toast-max-width:                   350px;
+$toast-padding-x:                   .75rem;
+$toast-padding-y:                   .75rem;
+$toast-font-size:                   .875rem;
+$toast-color:                       null;
+$toast-background-color:            var(--#{$namespace-prefix}secondary-bg);
+$toast-border-width:                var(--#{$namespace-prefix}border-width);
+$toast-border-color:                var(--#{$namespace-prefix}border-color);
+$toast-border-radius:               var(--#{$namespace-prefix}border-radius);
+$toast-box-shadow:                  var(--#{$namespace-prefix}box-shadow);
+$toast-spacing:                     $container-padding-x;
+$toast-header-color:                var(--#{$namespace-prefix}secondary-color);
+$toast-header-background-color:     rgba(var(--#{$namespace-prefix}body-bg-rgb), .85);
+$toast-header-border-color:         $toast-border-color;
+$badge-font-size:                   0.75em;
+$badge-font-weight:                 $font-weight-semibold;
+$badge-color:                       $color-white;
+$badge-padding-y:                   3px;
+$badge-padding-x:                   6px;
+$badge-border-radius:               4px;
+$modal-inner-padding:               $spacer;
+$modal-footer-margin-between:       .5rem;
+$modal-dialog-margin:               .5rem;
+$modal-dialog-margin-y-sm-up:       1.75rem;
+$modal-title-line-height:           $line-height-base;
+$modal-content-color:               null;
+$modal-content-bg:                  var(--#{$namespace-prefix}secondary-bg);
+$modal-content-border-color:        transparent;
+$modal-content-border-width:        var(--#{$namespace-prefix}border-width);
+$modal-content-border-radius:       var(--#{$namespace-prefix}border-radius-lg);
+$modal-content-inner-border-radius: subtract($modal-content-border-radius, $modal-content-border-width);
+$modal-content-box-shadow-xs:       $box-shadow-sm;
+$modal-content-box-shadow-sm-up:    var(--#{$namespace-prefix}box-shadow);
+$modal-backdrop-bg:                 var(--#{$namespace-prefix}emphasis-color);
+$modal-backdrop-opacity:            .5;
+$modal-header-border-color:         var(--#{$namespace-prefix}border-color);
+$modal-header-border-width:         $modal-content-border-width;
+$modal-header-padding-y:            $modal-inner-padding;
+$modal-header-padding-x:            $modal-inner-padding;
+$modal-header-padding:              $modal-header-padding-y $modal-header-padding-x;
+$modal-footer-bg:                   null;
+$modal-footer-border-color:         $modal-header-border-color;
+$modal-footer-border-width:         $modal-header-border-width;
+$modal-sm:                          300px;
+$modal-md:                          500px;
+$modal-lg:                          800px;
+$modal-xl:                          1140px;
+$modal-fade-transform:              translate(0, -50px);
+$modal-show-transform:              none;
+$modal-transition:                  transform .3s ease-out;
+$modal-scale-transform:             scale(1.02);
+$alert-border-width: var(--#{$namespace-prefix}border-width);
+$progress-height:                   .75rem;
+$progress-font-size:                $font-size-base * .75;
+$progress-bg:                       var(--#{$namespace-prefix}light);
+$progress-border-radius:            var(--#{$namespace-prefix}border-radius);
+$progress-box-shadow:               var(--#{$namespace-prefix}box-shadow-inset);
+$progress-bar-color:                $color-white;
+$progress-bar-bg:                   $primary;
+$progress-bar-animation-timing:     1s linear infinite;
+$progress-bar-transition:           width .6s ease;
+$list-group-color:                  var(--#{$namespace-prefix}tertiary-color);
+$list-group-bg:                     var(--#{$namespace-prefix}secondary-bg);
+$list-group-border-color:           var(--#{$namespace-prefix}border-color);
+$list-group-border-width:           var(--#{$namespace-prefix}border-width);
+$list-group-border-radius:          var(--#{$namespace-prefix}border-radius);
+$list-group-item-padding-y:         .75rem;
+$list-group-item-padding-x:         $spacer;
+$list-group-item-bg-scale:          -70%;
+$list-group-item-color-scale:       40%;
+$list-group-hover-bg:               var(--#{$namespace-prefix}tertiary-bg);
+$list-group-active-color:           $component-active-color;
+$list-group-active-bg:              $component-active-bg;
+$list-group-active-border-color:    $list-group-active-bg;
+$list-group-disabled-color:         var(--#{$namespace-prefix}secondary-color);
+$list-group-disabled-bg:            var(--#{$namespace-prefix}tertiary-bg);
+$list-group-action-color:           var(--#{$namespace-prefix}secondary-color);
+$list-group-action-hover-color:     var(--#{$namespace-prefix}tertiary-color);
+$list-group-action-active-color:    var(--#{$namespace-prefix}body-color);
+$list-group-action-active-bg:       var(--#{$namespace-prefix}secondary-bg);
+$thumbnail-padding:                 .25rem;
+$thumbnail-bg:                      transparent;
+$thumbnail-border-width:            var(--#{$namespace-prefix}border-width);
+$thumbnail-border-color:            var(--#{$namespace-prefix}border-color);
+$thumbnail-border-radius:           var(--#{$namespace-prefix}border-radius);
+$thumbnail-box-shadow:              var(--#{$namespace-prefix}box-shadow-sm);
+$figure-caption-font-size:          $small-font-size;
+$figure-caption-color:              var(--#{$namespace-prefix}secondary-color);
+$breadcrumb-font-size:              null;
+$breadcrumb-padding-y:              0;
+$breadcrumb-padding-x:              0;
+$breadcrumb-item-padding-x:         .5rem;
+$breadcrumb-margin-bottom:          1rem;
+$breadcrumb-bg:                     transparent;
+$breadcrumb-divider-color:          var(--#{$namespace-prefix}secondary-color);
+$breadcrumb-active-color:           var(--#{$namespace-prefix}secondary-color);
+$breadcrumb-divider:                quote("\ea50");
+$breadcrumb-divider-flipped:        $breadcrumb-divider;
+$breadcrumb-border-radius:          $border-radius;
+$spinner-width:           2rem;
+$spinner-height:          $spinner-width;
+$spinner-vertical-align:  -.125em;
+$spinner-border-width:    .25em;
+$spinner-animation-speed: .75s;
+$spinner-width-sm:        1rem;
+$spinner-height-sm:       $spinner-width-sm;
+$spinner-border-width-sm: .2em;
+$btn-close-width:            .8em;
+$btn-close-height:           $btn-close-width;
+$btn-close-padding-x:        .25em;
+$btn-close-padding-y:        $btn-close-padding-x;
+$btn-close-color:            var(--#{$namespace-prefix}secondary-color);
+$btn-close-focus-shadow:     $input-btn-focus-box-shadow;
+$btn-close-opacity:          1;
+$btn-close-hover-opacity:    .75;
+$btn-close-focus-opacity:    1;
+$btn-close-disabled-opacity: .25;
+$btn-close-white-filter:     invert(1) grayscale(100%) brightness(200%);
+$offcanvas-padding-y:               $modal-inner-padding;
+$offcanvas-padding-x:               $modal-inner-padding;
+$offcanvas-horizontal-width:        700px;
+$offcanvas-vertical-height:         30vh;
+$offcanvas-transition-duration:     .3s;
+$offcanvas-border-color:            $modal-content-border-color;
+$offcanvas-border-width:            $modal-content-border-width;
+$offcanvas-title-line-height:       $modal-title-line-height;
+$offcanvas-bg-color:                var(--#{$namespace-prefix}secondary-bg);
+$offcanvas-color:                   var(--#{$namespace-prefix}body-color);
+$offcanvas-box-shadow:              $modal-content-box-shadow-xs;
+$offcanvas-backdrop-bg:             $modal-backdrop-bg;
+$offcanvas-backdrop-opacity:        $modal-backdrop-opacity;
+$code-font-size:                    $small-font-size !default;
+$code-color:                        $color-accent-pink;
+$kbd-padding-y:                     .2rem;
+$kbd-padding-x:                     .4rem;
+$kbd-font-size:                     $code-font-size;
+$kbd-color:                         var(--#{$namespace-prefix}body-bg);
+$kbd-bg:                            var(--#{$namespace-prefix}body-color);
+$nested-kbd-font-weight:            null !default;
+$pre-color:                         var(--#{$namespace-prefix}body-color);
+
+/* ===================================== */
+/* 2. Custom Variables */
+/* ===================================== */
+
+$logo-lg-height:                                   var(--#{$namespace-prefix}logo-lg-height);
+$logo-sm-height:                                   var(--#{$namespace-prefix}logo-sm-height);
+$main-nav-width:                                  var(--#{$namespace-prefix}main-nav-width);
+$main-nav-width-sm:                               var(--#{$namespace-prefix}main-nav-width-sm);
+$main-nav-item-icon-size:                         var(--#{$namespace-prefix}main-nav-item-icon-size);
+$main-nav-item-icon-color:                         var(--#{$namespace-prefix}main-nav-item-icon-color);
+$main-nav-item-font-size:                         var(--#{$namespace-prefix}main-nav-item-font-size);
+$main-nav-item-padding-x:                         var(--#{$namespace-prefix}main-nav-item-padding-x);
+$main-nav-item-padding-y:                         var(--#{$namespace-prefix}main-nav-item-padding-y);
+$main-nav-item-margin-y:                         var(--#{$namespace-prefix}main-nav-item-margin-y);
+$main-nav-bg:                                     var(--#{$namespace-prefix}main-nav-bg);
+$main-nav-item-color:                             var(--#{$namespace-prefix}main-nav-item-color);
+$main-nav-item-hover-bg:                          var(--#{$namespace-prefix}main-nav-item-hover-bg);
+$main-nav-item-active-bg:                          var(--#{$namespace-prefix}main-nav-item-active-bg);
+$main-nav-item-hover-color:                       var(--#{$namespace-prefix}main-nav-item-hover-color);
+$main-nav-border-color:                           var(--#{$namespace-prefix}main-nav-border-color);
+$topbar-height:                                   var(--#{$namespace-prefix}topbar-height);
+$topbar-bg:                                       var(--#{$namespace-prefix}topbar-bg);
+$topbar-item-color:                               var(--#{$namespace-prefix}topbar-item-color);
+$topbar-search-bg:                                var(--#{$namespace-prefix}topbar-search-bg);
+$footer-height:                                   var(--#{$namespace-prefix}footer-height);
+$footer-color:                                    var(--#{$namespace-prefix}link-color);
+$auth-bg-cover:                                   linear-gradient(-45deg, $primary 50%, $success);
+
+/* ===================================== */
+/* 3. Theme Settings */
+/* ===================================== */
+
+:root {
+    --#{$namespace-prefix}logo-lg-height:                15px;
+    --#{$namespace-prefix}logo-sm-height:                24px;
+    --#{$namespace-prefix}main-nav-width:               245px;
+    --#{$namespace-prefix}main-nav-width-sm:             75px;
+    --#{$namespace-prefix}main-nav-item-icon-size:       16px;
+    --#{$namespace-prefix}main-nav-item-font-size:       13px;
+    --#{$namespace-prefix}main-nav-item-icon-color:       #94A3B8;
+    --#{$namespace-prefix}main-nav-item-padding-x:       10px;
+    --#{$namespace-prefix}main-nav-item-padding-y:       6px;
+    --#{$namespace-prefix}main-nav-item-margin-y:       2px;
+    --#{$namespace-prefix}topbar-height:                 70px;
+    --#{$namespace-prefix}footer-height:                 60px;
+    --#{$namespace-prefix}headings-color:                 #69788f;
+    --#{$namespace-prefix}input-border-color:             #d8dfe7;
+    --#{$namespace-prefix}input-focus-border-color:       #BAD4FF;
+}
+html[data-bs-theme="dark"],
+[data-bs-theme="dark"] {
+    --#{$namespace-prefix}border-color:                   #2f3944;
+    --#{$namespace-prefix}light:                           #{$body-tertiary-bg-dark};
+    --#{$namespace-prefix}dark:                            #{$body-tertiary-color-dark};
+    --#{$namespace-prefix}light-rgb:                       #{to-rgb($body-tertiary-bg-dark)};
+    --#{$namespace-prefix}dark-rgb:                        #{to-rgb($body-tertiary-color-dark)};
+    --#{$namespace-prefix}headings-color:                  #{$body-color-dark};
+    --#{$namespace-prefix}input-border-color:             #3a4551;
+    --#{$namespace-prefix}input-focus-border-color:       #4a5663;
+}
+html[data-menu-color="light"]{
+    --#{$namespace-prefix}main-nav-bg:                               #FFFFFF;
+    --#{$namespace-prefix}main-nav-item-color:                       #526490;
+    --#{$namespace-prefix}main-nav-item-hover-bg:                    #F8FAFC;
+    --#{$namespace-prefix}main-nav-item-active-bg:                    #526490;
+    --#{$namespace-prefix}main-nav-item-hover-color:                 #2A6FDB;
+    --#{$namespace-prefix}main-nav-border-color:                     #eaedf1;
+}
+html[data-menu-color="dark"] {
+    --#{$namespace-prefix}main-nav-bg:                               #1E293B;
+    --#{$namespace-prefix}main-nav-item-color:                       #afb9cf;
+    --#{$namespace-prefix}main-nav-item-hover-bg:                    #192231;
+    --#{$namespace-prefix}main-nav-item-hover-color:                 #{$color-white};
+    --#{$namespace-prefix}main-nav-border-color:                     #2f3944;
+}
+html[data-bs-theme="dark"][data-menu-color="dark"],
+html[data-bs-theme="dark"][data-menu-color="light"] {
+    --#{$namespace-prefix}main-nav-bg:                               #282f36;
+    --#{$namespace-prefix}main-nav-item-color:                       #afb9cf;
+    --#{$namespace-prefix}main-nav-item-hover-bg:                    #303943;
+    --#{$namespace-prefix}main-nav-item-hover-color:                 #{$color-white};
+    --#{$namespace-prefix}main-nav-border-color:                     #2f3944;
+}
+html[data-topbar-color="light"] {
+    --#{$namespace-prefix}topbar-bg:                                 #{$color-white};
+    --#{$namespace-prefix}topbar-item-color:                         #707793;
+    --#{$namespace-prefix}topbar-search-bg:                          #f3f3f9;
+}
+html[data-topbar-color="dark"] {
+    --#{$namespace-prefix}topbar-bg:                                 #2d3d4d;
+    --#{$namespace-prefix}topbar-item-color:                         #afb9cf;
+    --#{$namespace-prefix}topbar-search-bg:                          #283643;
+}
+html[data-bs-theme="dark"][data-topbar-color="dark"],
+html[data-bs-theme="dark"][data-topbar-color="light"] {
+    --#{$namespace-prefix}topbar-bg:                                 #282f36;
+    --#{$namespace-prefix}topbar-item-color:                         #afb9cf;
+    --#{$namespace-prefix}topbar-search-bg:                          #303943;
+}

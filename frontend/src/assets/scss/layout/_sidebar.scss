@@ -1,0 +1,717 @@
+[data-simplebar] {
+  position: relative !important;
+  flex-direction: column !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-content: flex-start !important;
+  align-items: flex-start !important;
+}
+
+.simplebar-wrapper {
+  overflow: hidden !important;
+  width: inherit !important;
+  height: inherit !important;
+  max-width: inherit !important;
+  max-height: inherit !important;
+}
+
+.simplebar-mask {
+  direction: inherit !important;
+  position: absolute !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 0 !important;
+}
+
+.simplebar-offset {
+  direction: inherit !important;
+  box-sizing: inherit !important;
+  resize: none !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.simplebar-content-wrapper {
+  direction: inherit !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  display: block !important;
+  height: 100% !important;
+  width: auto !important;
+  visibility: visible !important;
+  overflow: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  scrollbar-width: none !important;
+}
+
+.simplebar-content-wrapper::-webkit-scrollbar,
+.simplebar-hide-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+.simplebar-content:before,
+.simplebar-content:after {
+  content: ' ' !important;
+  display: table !important;
+}
+
+.simplebar-placeholder {
+  max-height: 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  pointer-events: none !important;
+}
+
+.simplebar-height-auto-observer-wrapper {
+  box-sizing: inherit !important;
+  height: 100% !important;
+  width: 100% !important;
+  max-width: 1px !important;
+  position: relative !important;
+  float: left !important;
+  max-height: 1px !important;
+  overflow: hidden !important;
+  z-index: -1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  flex-grow: inherit !important;
+  flex-shrink: 0 !important;
+  flex-basis: 0 !important;
+}
+
+.simplebar-height-auto-observer {
+  box-sizing: inherit !important;
+  display: block !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 1000% !important;
+  width: 1000% !important;
+  min-height: 1px !important;
+  min-width: 1px !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+.simplebar-track {
+  z-index: 1 !important;
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+[data-simplebar].simplebar-dragging .simplebar-content {
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+[data-simplebar].simplebar-dragging .simplebar-track {
+  pointer-events: all !important;
+}
+
+.simplebar-scrollbar {
+  position: absolute !important;
+  right: 2px !important;
+  width: 5px !important;
+  min-height: 10px !important;
+}
+
+.simplebar-scrollbar:before {
+  position: absolute !important;
+  content: '' !important;
+  background: #a2adb7 !important;
+  border-radius: 7px !important;
+  left: 0 !important;
+  right: 0 !important;
+  opacity: 0 !important;
+  transition: opacity 0.1s linear !important;
+}
+
+.simplebar-scrollbar.simplebar-visible:before {
+  opacity: 0.5 !important;
+  transition: opacity 0s linear !important;
+}
+
+.simplebar-track.simplebar-vertical {
+  top: 0 !important;
+  width: 11px !important;
+}
+
+.simplebar-track.simplebar-vertical .simplebar-scrollbar:before {
+  top: 2px !important;
+  bottom: 2px !important;
+}
+
+
+// ─── Logo Box ────────────────────────────────────────────────────────────────
+
+.logo-box {
+     position: sticky;
+     overflow: hidden;
+     text-align: center;
+     white-space: nowrap;
+     transition: all 0.1s ease-in-out;
+     line-height: $topbar-height;
+     padding: 5px calc($main-nav-width-sm * 0.1 - $logo-sm-height * 0.5) 10px;
+
+     .logo-sm {
+          display: inline-block;
+          height: $logo-sm-height;
+     }
+
+     .logo-lg {
+          margin-top: 15px;
+          height: 50px;
+     }
+
+     .logo-light {
+          display: none;
+     }
+
+     .logo-dark {
+          display: block;
+     }
+}
+
+
+// ─── Main Nav ────────────────────────────────────────────────────────────────
+
+.wrapper {
+     .main-nav {
+          top: 0;
+          bottom: 0;
+          z-index: 1010;
+          margin-left: 0;
+          position: fixed;
+          transition: all 0.3s ease-in-out;
+          width: $main-nav-width;
+          font-family: $secondary-font-family;
+          background: $main-nav-bg;
+          min-width: $main-nav-width;
+          padding-bottom: $spacer;
+          //box-shadow: 0 0.1875rem 0.75rem 0 rgba(47, 43, 61, 0.048);
+          border-right: $card-border-width solid #E2E8F0;
+          transition: margin-left 0.3s ease-in-out;
+
+          .navbar-nav {
+               padding: 0 10px;
+          }
+
+          .scrollbar {
+               height: calc(100% - $topbar-height);
+          }
+
+          .menu-arrow {
+               &[aria-expanded="true"] {
+                    &::after {
+                         transform: rotate(-180deg);
+                         color: $main-nav-item-hover-color;
+                    }
+
+                    &::before {
+                         opacity: 1;
+                         color: $main-nav-item-hover-color;
+                    }
+               }
+          }
+
+          .menu-title {
+               cursor: default;
+               font-size: 11px;
+               letter-spacing: 0.05em;
+               text-transform: uppercase;
+               color: $main-nav-item-color;
+               opacity: .6;
+               font-weight: $font-weight-semibold;
+               padding: $main-nav-item-padding-y calc($main-nav-item-padding-x * 1.25);
+               transition: all 0.1s ease-in-out;
+               height: 36px;
+          }
+
+          .navbar-nav {
+               .nav-item {
+                    padding: calc($main-nav-item-padding-y * 0.1) 0;
+                    .nav-link {
+                         display: flex;
+                         gap: 12px;
+                         line-height: 1;
+                         font-weight: 700;
+                         align-items: center;
+                         white-space: nowrap;
+                         border-radius: 5px;
+                         transition: all 0.1s ease-in-out;
+                         color: $main-nav-item-color;
+                         font-size: $main-nav-item-font-size;
+                         padding: $main-nav-item-padding-y $main-nav-item-padding-x;
+                         margin: $main-nav-item-margin-y 0;
+                         &.show,
+                         &.active,
+                         &:active,
+                         &:hover,
+                         &:focus {
+                              font-weight: 600;
+                              color: $main-nav-item-hover-color;
+                              background-color: $main-nav-item-hover-bg;
+                              &::after {
+                                   color: $main-nav-item-hover-color;
+                              }
+                         }
+
+                         .nav-icon {
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              font-size: 20px;
+                              color: $main-nav-item-color;
+                         }
+
+                         .badge {
+                              margin-left: auto;
+                         }
+                    }
+               }
+
+               .sub-navbar-nav {
+                    flex-direction: column;
+                    padding-left: 10px;
+                    margin-top: 2px;
+
+                    .sub-nav-item {
+                         padding: 2px 0;
+
+                         .sub-nav-link {
+                              display: flex;
+                              text-decoration: none;
+                              align-items: center;
+                              line-height: 1;
+                              position: relative;
+                              white-space: nowrap;
+                              border-radius: 5px;
+                              font-size: calc($main-nav-item-font-size * 0.95);
+                              font-weight: $font-weight-medium;
+                              padding: 10px 10px 10px 5px;
+                              transition: background-color 0.15s ease, color 0.15s ease;
+                              color: $main-nav-item-color;
+                              background-color: transparent;
+
+                              // Bullet prefix
+                              &::before {
+                                   content: '-';
+                                   font-size: 14px;
+                                   line-height: 1;
+                                   margin-right: 8px;
+                                   opacity: 0.45;
+                                   flex-shrink: 0;
+                              }
+
+                              .badge {
+                                   margin-left: auto;
+                              }
+
+                              &:hover,
+                              &.active {
+                                   color: $main-nav-item-hover-color;
+                                   background-color: #f8fafc;
+
+                                   &::before {
+                                        opacity: 1;
+                                   }
+                              }
+                         }
+                    }
+               }
+
+               .disabled {
+                    opacity: 0.5;
+                    pointer-events: none;
+                    cursor: default;
+               }
+          }
+     }
+}
+
+// sub-nav-link padding is set inside .wrapper above — no override needed.
+
+
+// ─── Nav Arrow (Lucide chevron) ───────────────────────────────────────────────
+
+.nav-arrow {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  opacity: 0.6;
+  transition: opacity 0.1s ease;
+}
+
+
+// ─── Submenu items ───────────────────────────────────────────
+
+// Remove dash pseudo-element
+.navbar-nav .sub-navbar-nav .sub-nav-link::before {
+  content: none;
+}
+
+// Base color — hover/active handled in the nested .wrapper block above
+.navbar-nav .sub-navbar-nav .sub-nav-link {
+  color: $main-nav-item-color !important;
+  background-color: transparent;
+}
+
+
+// ─── Button sm-hover ─────────────────────────────────────────────────────────
+
+.button-sm-hover {
+     border: 0;
+     top: 17px;
+     z-index: 1;
+     right: 10px;
+     display: none;
+     text-align: end;
+     position: absolute;
+     border-radius: 50%;
+     background: transparent;
+     transition: all 0.2s ease-in-out;
+     color: $main-nav-item-color;
+     padding: 0;
+
+     .button-sm-hover-icon {
+          width: 35px;
+          height: 35px;
+          display: flex;
+          font-size: 22px;
+          border-radius: 50%;
+          align-items: center;
+          justify-content: center;
+     }
+
+     &.show,
+     &.active,
+     &:active,
+     &:hover,
+     &:focus {
+          color: $main-nav-item-hover-color;
+          background-color: $main-nav-item-hover-bg;
+     }
+}
+
+
+
+// ─── SideNav Hidden (Mobile View) ────────────────────────────────────────────
+html[data-menu-size="hidden"] {
+  .main-nav {
+    margin-left: calc($main-nav-width * -1);
+    z-index: 1055;
+  }
+
+  &.sidebar-enable {
+    .main-nav {
+      margin-left: 0;
+    }
+  }
+}
+
+// ─── Sidenav Dark and Brand ───────────────────────────────────────────────────
+
+html[data-bs-theme="dark"],
+html[data-menu-color="dark"],
+html[data-menu-color="brand"] {
+     .main-nav {
+          .logo-box {
+               .logo-light {
+                    display: block;
+               }
+
+               .logo-dark {
+                    display: none;
+               }
+          }
+     }
+}
+
+
+// ─── Sidebar Footer ───────────────────────────────────────────────────────────
+
+html[data-menu-color="light"] {
+  .sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px;
+    background-color: #f8fafc;
+    border-radius: 0;
+    border-top: 1px solid #ebecf0;
+
+    .footer-button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      color: $main-nav-item-color;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background-color: #eff3f7;
+      }
+
+      // ── Avatar circle ──────────────────────────────────────────────────
+      .avatar-initials {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        // Use the primary brand colour so initials are always readable
+        background-color: $primary;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        // Lucide icon fallback inherits the same white colour
+        lucide-icon { color: #ffffff; }
+      }
+
+      // ── Text block ─────────────────────────────────────────────────────
+      .user-info {
+        flex: 1;
+        min-width: 0;           // allow text truncation inside flex child
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+
+        .username {
+          font-weight: 600;
+          font-size: 13px;
+          color: $main-nav-item-color;
+          margin-bottom: 1px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .fullname {
+          font-size: 11px;
+          color: $main-nav-item-color;
+          opacity: 0.65;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+
+      .footer-icon {
+        font-size: 18px;
+        color: $main-nav-item-color;
+      }
+    }
+  }
+}
+
+.sidebar-footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background-color: $main-nav-bg;
+  border-radius: 0;
+  border-top: 1px solid $main-nav-border-color;
+
+  .footer-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    color: $main-nav-item-color;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: $main-nav-item-hover-bg;
+    }
+
+    // ── Avatar circle ────────────────────────────────────────────────────
+    .avatar-initials {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: $primary;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      lucide-icon { color: #ffffff; }
+    }
+
+    // ── Text block ───────────────────────────────────────────────────────
+    .user-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+
+      .username {
+        font-weight: 600;
+        font-size: 13px;
+        color: $main-nav-item-color;
+        margin-bottom: 1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .fullname {
+        font-size: 11px;
+        color: $main-nav-item-color;
+        opacity: 0.65;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .footer-icon {
+      font-size: 18px;
+      color: $main-nav-item-color;
+    }
+  }
+}
+
+
+// ─── Custom Dropdown ─────────────────────────────────────────────────────────
+
+.custom-dropdown {
+  width: 250px;
+  padding: 10px 0;
+  background-color: $dropdown-bg;
+  box-shadow: $box-shadow;
+  border: 1px solid $main-nav-border-color;
+
+  .dropdown-item {
+    font-size: 14px;
+    font-weight: 400;
+    .dropdown-icon {
+      margin-right: 10px;
+      font-size: 18px;
+      color: $main-nav-item-color;
+    }
+  }
+
+  .dropdown-divider {
+    height: 1px;
+    margin: 8px 0;
+    background-color: $main-nav-border-color;
+  }
+
+  .dropdown-info {
+    font-size: 14px;
+    color: $main-nav-item-color;
+    opacity: 0.7;
+
+    strong {
+      color: $main-nav-item-hover-color;
+    }
+  }
+}
+
+
+
+// ─── Category nav action buttons ─────────────────────────────────────────────
+// Add this to your existing sidebar.component.scss
+
+// Wraps the nav-link and the + button side by side
+.nav-item-header {
+  display: flex;
+  align-items: center;
+
+  .nav-link {
+    flex: 1; // link takes all available space
+  }
+}
+
+// Shared base for + and pencil icon buttons
+.btn-nav-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: $main-nav-item-color;
+  opacity: 0;                           // hidden by default
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $main-nav-item-hover-bg;
+    color: $main-nav-item-hover-color;
+    opacity: 1 !important;
+  }
+}
+
+// Show + when hovering the parent nav-link row
+.nav-item:hover .btn-nav-action,
+.nav-item-header:hover .btn-nav-action {
+  opacity: 0.6;
+}
+
+// Edit pencil — sits to the right of each category sub-item
+.category-item {
+  display: flex;
+  align-items: center;
+
+  .sub-nav-link {
+    flex: 1;
+  }
+
+  .btn-edit-category {
+    margin-right: 4px;
+    width: 22px;
+    height: 22px;
+  }
+
+  // Show edit button only on row hover
+  &:hover .btn-edit-category {
+    opacity: 0.6;
+  }
+}
